@@ -128,8 +128,10 @@ section:not(.polos) .kosong{background:var(--lapis)}
 .cip button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--lapis);font-weight:500;font-size:15px;flex:none}
 .cip.geser button{background:var(--kartu)}
 .cip [aria-pressed=true],.cip.geser [aria-pressed=true]{background:var(--pilih);color:var(--pilih-ink);font-weight:600}
-.kat{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px 6px}
-.kat button{text-align:center;font-size:13px;line-height:1.2;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:16px}
+.isi .baris>span{font-size:15px;font-weight:600}
+.kat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}
+.kat button{text-align:center;font-size:13px;line-height:1.2;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:16px;overflow-wrap:anywhere}
+@media (max-width:350px){.kat{gap:12px 2px}.kat button{font-size:11.5px}}
 .kat span{width:58px;height:58px;border-radius:50%;background:var(--lapis);display:grid;place-items:center;font-size:27px}
 .kat [aria-pressed=true]{color:var(--utama);font-weight:700}
 .kat [aria-pressed=true] span{background:var(--pilih);box-shadow:0 0 0 3px var(--kartu),0 0 0 6px var(--aksen)}
@@ -659,6 +661,20 @@ function lembarTrx(t) {
   gambarTrx();
   if (!F.edit) $('#jumlah').focus();
 }
+const RINGKAS_KAT = 8; // dua baris isi empat
+function pilihKategori() {
+  const semua = D.kategori.filter(function (k) { return k.jenis === F.jenis && (k.aktif || k.nama === F.kategori); });
+  let tampil = semua;
+  if (semua.length > RINGKAS_KAT && !F.katBuka) {
+    tampil = semua.slice(0, RINGKAS_KAT);
+    // Yang terpilih selalu terlihat, walau urutannya di luar dua baris.
+    const pilih = semua.findIndex(function (k) { return k.nama === F.kategori; });
+    if (pilih >= RINGKAS_KAT) tampil[RINGKAS_KAT - 1] = semua[pilih];
+  }
+  return '<div class="isi"><div class="baris"><span>Kategori</span>' + (semua.length > RINGKAS_KAT ? '<button type="button" class="tautan" data-aksi="set" data-k="katBuka" data-v="' + (F.katBuka ? '' : '1') + '" aria-expanded="' + !!F.katBuka + '">' +
+    (F.katBuka ? 'Ciutkan' : 'Lihat semua (' + semua.length + ')') + '</button>' : '') + '</div><div class="kat">' + tampil.map(function (k) {
+      return '<button type="button" data-aksi="set" data-k="kategori" data-v="' + esc(k.nama) + '" aria-pressed="' + (F.kategori === k.nama) + '"><span>' + esc(k.ikon) + '</span>' + esc(k.nama) + '</button>'; }).join('') + '</div></div>';
+}
 function gambarTrx() {
   const cipDompet = function (nama) {
     return '<div class="cip">' + D.dompet.filter(function (d) { return d.aktif || d.nama === F[nama]; }).map(function (d) {
@@ -670,9 +686,7 @@ function gambarTrx() {
     (F.edit || F.jenis !== KELUAR ? '' : panelStruk()) +
     '<label class="isi"><span>Jumlah</span>' + uang('jumlah', F.jumlah, true) + '</label>' +
     (F.jenis === TRANSFER ? '<div class="isi"><span>Dari dompet</span>' + cipDompet('dompet') + '</div><div class="isi"><span>Ke dompet</span>' + cipDompet('keDompet') + '</div>'
-      : '<div class="isi"><span>Kategori</span><div class="kat">' + D.kategori.filter(function (k) { return k.jenis === F.jenis && (k.aktif || k.nama === F.kategori); }).map(function (k) {
-        return '<button type="button" data-aksi="set" data-k="kategori" data-v="' + esc(k.nama) + '" aria-pressed="' + (F.kategori === k.nama) + '"><span>' + esc(k.ikon) + '</span>' + esc(k.nama) + '</button>'; }).join('') +
-        '</div></div><div class="isi"><span>' + (F.jenis === MASUK ? 'Masuk ke' : 'Dibayar dari') + '</span>' + cipDompet('dompet') + '</div>') +
+      : pilihKategori() + '<div class="isi"><span>' + (F.jenis === MASUK ? 'Masuk ke' : 'Dibayar dari') + '</span>' + cipDompet('dompet') + '</div>') +
     '<div class="isi"><span>Tanggal</span><div class="cip" style="margin-bottom:8px">' + tgl.map(function (x) {
       return '<button type="button" data-aksi="set" data-k="tanggal" data-v="' + x[0] + '" aria-pressed="' + (F.tanggal === x[0]) + '">' + x[1] + '</button>'; }).join('') +
     '</div><input id="tanggal" type="date" aria-label="Tanggal" value="' + esc(F.tanggal) + '"></div>' +
