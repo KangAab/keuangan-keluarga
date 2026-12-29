@@ -227,6 +227,12 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .pilihan{display:flex;width:100%;align-items:center;gap:12px;padding:10px 0;min-height:66px}
 .pilihan>span:nth-child(2){flex:1}
 .pilihan b{display:block;font-weight:600}
+.urut{display:flex;align-items:center;gap:8px;min-height:60px;background:var(--kartu);border-bottom:1px solid var(--garis);border-radius:0}
+.urut .nama{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.urut.mati .nama,.urut.mati .ikon{opacity:.55}
+.urut.angkat{background:var(--lapis);border-radius:16px;position:relative;z-index:1}
+.geret{width:44px;height:52px;flex:none;display:grid;place-items:center;color:var(--redup);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.urut [role=switch]{min-width:64px;min-height:48px;display:grid;place-items:center;flex:none}
 </style>
 </head>
 <body>
@@ -582,9 +588,11 @@ function laporan() {
 
 function atur() {
   const kat = function (jenis) {
+    const mati = D.kategori.filter(function (k) { return k.jenis === jenis && !k.aktif; }).map(function (k) { return k.nama; });
     return '<section><div class="baris"><h2>Kategori ' + jenis.toLowerCase() + '</h2><button class="tautan" data-aksi="kategori" data-jenis="' + jenis + '">+ Tambah</button></div>' +
-      D.kategori.map(function (k, i) { return k.jenis !== jenis ? '' : '<button class="pilihan" data-aksi="kategori" data-i="' + i + '"><span class="ikon">' + esc(k.ikon) + '</span><span><b>' + esc(k.nama) + '</b>' +
-        (k.aktif ? (jenis === KELUAR ? '<span class="redup">' + (k.anggaran ? 'Anggaran ' + rp(k.anggaran) : 'Tanpa anggaran') + '</span>' : '') : '<span class="redup">Disembunyikan</span>') + '</span></button>'; }).join('') + '</section>';
+      '<button class="pilihan" data-aksi="urut" data-jenis="' + jenis + '"><span class="ikon">↕️</span><span><b>Atur urutan dan aktif</b><span class="redup">' + (mati.length ? 'Nonaktif: ' + esc(mati.join(', ')) : 'Semua kategori aktif') + '</span></span></button>' +
+      D.kategori.map(function (k, i) { return k.jenis !== jenis || !k.aktif ? '' : '<button class="pilihan" data-aksi="kategori" data-i="' + i + '"><span class="ikon">' + esc(k.ikon) + '</span><span><b>' + esc(k.nama) + '</b>' +
+        (jenis === KELUAR ? '<span class="redup">' + (k.anggaran ? 'Anggaran ' + rp(k.anggaran) : 'Tanpa anggaran') + '</span>' : '') + '</span></button>'; }).join('') + '</section>';
   };
   return '<div class="kepala">' + PANGGUNG + '<h1 style="font-size:28px">Atur</h1><p class="redup">' + esc(D.pengaturan.keluarga) + '</p></div>' +
     '<section><button class="pilihan" data-aksi="oleh"><span class="ikon">✍️</span><span><b>Pencatat di HP ini</b><span class="redup">' + esc(ambil('oleh') || 'Belum dipilih') + '</span></span></button>' +
@@ -740,6 +748,49 @@ function lembarKategori(k, jenis) {
   buka(k ? 'Ubah kategori' : 'Kategori ' + jenis.toLowerCase() + ' baru', isian('nama', 'Nama', k ? k.nama : '', 'maxlength="40"') + isian('ikon', 'Ikon (satu emoji)', k ? k.ikon : '', 'maxlength="8" placeholder="🏷️"') +
     (F.jenis === KELUAR ? '<label class="isi"><span>Anggaran per bulan (boleh kosong)</span>' + uang('anggaran', k ? k.anggaran : 0) + '</label>' : '') + (k ? centang(k.aktif) : ''), '<button class="tbl">Simpan</button>');
 }
+function lembarUrut(jenis) {
+  F = { form: 'urut', jenis: jenis, daftar: D.kategori.filter(function (k) { return k.jenis === jenis; }) };
+  buka('Kategori ' + jenis.toLowerCase(), '<p class="redup" style="margin-bottom:6px">Geser pegangan di kiri untuk mengubah urutan. Matikan yang tidak dipakai supaya tidak muncul; catatan lamanya tetap ada.</p><div id="urut">' +
+    F.daftar.map(function (k, i) {
+      return '<div class="urut' + (k.aktif ? '' : ' mati') + '" data-i="' + i + '"><button type="button" class="geret" aria-label="Pindahkan ' + esc(k.nama) + ', pakai panah atas atau bawah"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>' +
+        '<span class="ikon">' + esc(k.ikon) + '</span><span class="nama">' + esc(k.nama) + '</span><button type="button" role="switch" aria-checked="' + k.aktif + '" aria-label="' + esc(k.nama) + ' aktif" data-aksi="aktifKat"><span class="sakelar"></span></button></div>';
+    }).join('') + '</div>', '<button class="tbl">Simpan</button>');
+}
+/** Tetangganya yang dipindah, bukan baris yang dipegang, supaya sentuhan jari tidak terputus. */
+function geserBaris(baris, arah) {
+  const t = arah < 0 ? baris.previousElementSibling : baris.nextElementSibling;
+  if (!t) return false;
+  if (arah < 0) baris.after(t); else baris.before(t);
+  F.berubah = true;
+  return true;
+}
+document.addEventListener('pointerdown', function (e) {
+  const g = e.target.closest('.geret');
+  if (!g || e.button) return;
+  const baris = g.closest('.urut'), badan = $('.badan'), id = e.pointerId;
+  let y = e.clientY, jalan = true;
+  e.preventDefault(); baris.classList.add('angkat');
+  const gerak = function (v) { if (v.pointerId === id) y = v.clientY; };
+  const lepas = function (v) {
+    if (v.pointerId !== id) return;
+    jalan = false; baris.classList.remove('angkat');
+    removeEventListener('pointermove', gerak); removeEventListener('pointerup', lepas); removeEventListener('pointercancel', lepas);
+  };
+  addEventListener('pointermove', gerak); addEventListener('pointerup', lepas); addEventListener('pointercancel', lepas);
+  (function langkah() {
+    if (!jalan || !baris.isConnected) return;
+    const k = badan.getBoundingClientRect();
+    if (y < k.top + 50) badan.scrollTop -= 7; else if (y > k.bottom - 50) badan.scrollTop += 7;
+    for (let r = baris.getBoundingClientRect(); y < r.top && geserBaris(baris, -1); r = baris.getBoundingClientRect());
+    for (let r = baris.getBoundingClientRect(); y > r.bottom && geserBaris(baris, 1); r = baris.getBoundingClientRect());
+    requestAnimationFrame(langkah);
+  })();
+});
+document.addEventListener('keydown', function (e) {
+  const g = e.target.closest && e.target.closest('.geret');
+  if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+  e.preventDefault(); geserBaris(g.closest('.urut'), e.key === 'ArrowUp' ? -1 : 1); g.scrollIntoView({ block: 'nearest' });
+});
 function lembarDompet(d) {
   F = { form: 'dompet', lama: d ? d.nama : '' };
   buka(d ? 'Ubah dompet' : 'Dompet baru', isian('nama', 'Nama', d ? d.nama : '', 'maxlength="40" placeholder="Contoh: BCA, GoPay"') + isian('ikon', 'Ikon (satu emoji)', d ? d.ikon : '', 'maxlength="8" placeholder="👛"') +
@@ -759,6 +810,11 @@ function simpanForm() {
   const f = F, aktif = $('#aktif') ? $('#aktif').checked : true;
   const beres = function (d) { tutup(); terima(d); kabar('Tersimpan.'); };
   if (f.form === 'kategori') kirim('simpanKategori', { lama: f.lama, jenis: f.jenis, nama: nilai('nama'), ikon: nilai('ikon'), anggaran: angka(nilai('anggaran')), aktif: aktif }, beres);
+  if (f.form === 'urut') {
+    const daftar = [...document.querySelectorAll('#urut .urut')].map(function (b) { return { nama: f.daftar[b.dataset.i].nama, aktif: !b.classList.contains('mati') }; });
+    if (!daftar.some(function (k) { return k.aktif; })) return salah('Sisakan minimal satu kategori yang aktif.');
+    kirim('aturKategori', { jenis: f.jenis, daftar: daftar }, beres);
+  }
   if (f.form === 'dompet') kirim('simpanDompet', { lama: f.lama, nama: nilai('nama'), ikon: nilai('ikon'), saldoAwal: angka(nilai('saldoAwal')), aktif: aktif }, beres);
   if (f.form === 'keluarga') kirim('simpanPengaturan', { keluarga: nilai('keluarga'), pencatat: nilai('pencatat') }, beres);
   if (f.form === 'pin') {
@@ -815,13 +871,18 @@ const AKSI = {
   },
   keluarga: lembarKeluarga, pin: lembarPin,
   kategori: function (b) { lembarKategori(b.dataset.i ? D.kategori[b.dataset.i] : null, b.dataset.jenis); },
+  urut: function (b) { lembarUrut(b.dataset.jenis); },
+  aktifKat: function (b) {
+    const nyala = b.getAttribute('aria-checked') !== 'true';
+    b.setAttribute('aria-checked', nyala); b.closest('.urut').classList.toggle('mati', !nyala); F.berubah = true; salah('');
+  },
   dompet: function (b) { lembarDompet(b.dataset.i ? D.dompet[b.dataset.i] : null); },
   keluar: function () { simpan('token', null); simpan('oleh', null); gambarMasuk(); },
   gantiAlamat: function () { simpan('server', null); gambarAlamat(); },
   muatUlang: function () { muat(); }
 };
 document.addEventListener('click', function (e) {
-  if (e.target === tirai && !tirai.dataset.kunci && !(F && F.jumlah)) return tutup();
+  if (e.target === tirai && !tirai.dataset.kunci && !(F && (F.jumlah || F.berubah))) return tutup();
   const b = e.target.closest('[data-aksi],[data-ke]');
   if (!b || b.disabled) return;
   if (b.dataset.ke) { layar = b.dataset.ke; gambar(); scrollTo(0, 0); } else AKSI[b.dataset.aksi](b);
