@@ -431,14 +431,16 @@ function gambar() {
 
 function beranda() {
   const m = jumlahkan(D.transaksi, MASUK), k = jumlahkan(D.transaksi, KELUAR);
-  const dompet = D.dompet.filter(function (d) { return d.aktif || d.saldo; });
+  const terlihat = D.dompet.filter(function (d) { return d.aktif || d.saldo; });
+  const dompet = terlihat.filter(function (d) { return d.masukTotal !== false; }), tabungan = terlihat.filter(function (d) { return d.masukTotal === false; });
+  const kartu = function (l) { return '<div class="dompet">' + l.map(function (d) { return '<div class="foto"><i>' + esc(d.ikon) + '</i><span>' + esc(d.nama) + '</span><b class="angka">' + rp(d.saldo) + '</b></div>'; }).join('') + '</div></section>'; };
   const ang = perKategori().filter(function (k) { return k.aktif && k.anggaran > 0; })
     .sort(function (a, b) { return b.pakai / b.anggaran - a.pakai / a.anggaran; });
   return '<div class="kepala utama">' + PANGGUNG + '<p class="sapa">Halo, ' + esc(ambil('oleh') || D.pengaturan.keluarga) + '! 💜</p>' +
     '<p class="redup" style="margin-top:14px">Total saldo</p><p class="sisa angka">' + rp(dompet.reduce(function (a, d) { return a + d.saldo; }, 0)) + '</p>' +
     '</div><div class="ringkas">' + pilihBulan() + '<div class="dua"><div><span class="redup" style="--w:var(--masuk)">Pemasukan</span><b class="angka">' + rp(m) + '</b></div><div><span class="redup" style="--w:var(--keluar)">Pengeluaran</span><b class="angka">' + rp(k) + '</b></div></div><div class="baris"><span>' + (m >= k ? 'Sisa bulan ini' : 'Kurang bulan ini') + '</span><b class="angka">' + rp(m - k) + '</b></div></div>' +
-    '<section class="polos"><div class="baris"><h2>Saldo dompet</h2></div><div class="dompet">' +
-    dompet.map(function (d) { return '<div class="foto"><i>' + esc(d.ikon) + '</i><span>' + esc(d.nama) + '</span><b class="angka">' + rp(d.saldo) + '</b></div>'; }).join('') + '</div></section>' +
+    '<section class="polos"><div class="baris"><h2>Saldo dompet</h2></div>' + kartu(dompet) +
+    (tabungan.length ? '<section class="polos" id="tabungan"><h2>Tabungan</h2><p class="redup" style="margin:2px 0 10px">Tidak dihitung di Total saldo</p>' + kartu(tabungan) : '') +
     ringkasUtang() +
     (ang.length ? '<section><div class="baris"><h2>Anggaran</h2><button class="tautan" data-ke="laporan">Lihat semua</button></div>' + ang.slice(0, 3).map(barisAnggaran).join('') + '</section>' : '') +
     '<section class="polos"><div class="baris"><h2>Transaksi terbaru</h2>' + (D.transaksi.length ? '<button class="tautan" data-ke="riwayat">Lihat semua</button>' : '') + '</div>' +
@@ -603,7 +605,7 @@ function atur() {
     '<button class="pilihan" role="switch" aria-checked="' + D.strukAktif + '" data-aksi="sakelarStruk"><span class="ikon">📷</span><span><b>Foto struk</b><span class="redup">' +
     (D.strukAktif ? 'Nyala. Foto dikirim ke Google Gemini untuk dibaca' : D.strukAdaKunci ? 'Mati. Tidak ada foto yang dikirim' : 'Mati. Kunci belum dipasang') + '</span></span><span class="sakelar"></span></button></section>' +
     '<section><div class="baris"><h2>Dompet</h2><button class="tautan" data-aksi="dompet">+ Tambah</button></div>' + D.dompet.map(function (d, i) {
-      return '<button class="pilihan" data-aksi="dompet" data-i="' + i + '"><span class="ikon">' + esc(d.ikon) + '</span><span><b>' + esc(d.nama) + '</b><span class="redup">' + (d.aktif ? 'Saldo awal ' + rp(d.saldoAwal) : 'Disembunyikan') +
+      return '<button class="pilihan" data-aksi="dompet" data-i="' + i + '"><span class="ikon">' + esc(d.ikon) + '</span><span><b>' + esc(d.nama) + '</b><span class="redup">' + (d.aktif ? 'Saldo awal ' + rp(d.saldoAwal) : 'Disembunyikan') + (d.masukTotal === false ? '. Di luar Total saldo' : '') +
         '</span></span><span class="angka">' + rp(d.saldo) + '</span></button>'; }).join('') + '</section>' + kat(KELUAR) + kat(MASUK) +
     '<section class="polos"><button class="tbl dua-warna" data-aksi="keluar">Keluar dari HP ini</button></section>';
 }
@@ -808,7 +810,8 @@ document.addEventListener('keydown', function (e) {
 function lembarDompet(d) {
   F = { form: 'dompet', lama: d ? d.nama : '' };
   buka(d ? 'Ubah dompet' : 'Dompet baru', isian('nama', 'Nama', d ? d.nama : '', 'maxlength="40" placeholder="Contoh: BCA, GoPay"') + isian('ikon', 'Ikon (satu emoji)', d ? d.ikon : '', 'maxlength="8" placeholder="👛"') +
-    '<label class="isi"><span>Saldo awal</span>' + uang('saldoAwal', d ? d.saldoAwal : 0) + '</label><p class="redup" style="margin-top:6px">Uang yang sudah ada sebelum mulai mencatat di aplikasi ini.</p>' + (d ? centang(d.aktif) : ''), '<button class="tbl">Simpan</button>');
+    '<label class="isi"><span>Saldo awal</span>' + uang('saldoAwal', d ? d.saldoAwal : 0) + '</label><p class="redup" style="margin-top:6px">Uang yang sudah ada sebelum mulai mencatat di aplikasi ini.</p>' +
+    '<label class="centang"><input type="checkbox" id="masukTotal"' + (d && d.masukTotal === false ? '' : ' checked') + '>Hitung di Total saldo</label><p class="redup">Matikan untuk tabungan yang tidak dipakai belanja.</p>' + (d ? centang(d.aktif) : ''), '<button class="tbl">Simpan</button>');
 }
 function lembarKeluarga() {
   F = { form: 'keluarga' };
@@ -829,7 +832,7 @@ function simpanForm() {
     if (!daftar.some(function (k) { return k.aktif; })) return salah('Sisakan minimal satu kategori yang aktif.');
     kirim('aturKategori', { jenis: f.jenis, daftar: daftar }, beres);
   }
-  if (f.form === 'dompet') kirim('simpanDompet', { lama: f.lama, nama: nilai('nama'), ikon: nilai('ikon'), saldoAwal: angka(nilai('saldoAwal')), aktif: aktif }, beres);
+  if (f.form === 'dompet') kirim('simpanDompet', { lama: f.lama, nama: nilai('nama'), ikon: nilai('ikon'), saldoAwal: angka(nilai('saldoAwal')), aktif: aktif, masukTotal: $('#masukTotal').checked }, beres);
   if (f.form === 'keluarga') kirim('simpanPengaturan', { keluarga: nilai('keluarga'), pencatat: nilai('pencatat') }, beres);
   if (f.form === 'pin') {
     if (nilai('baru') !== nilai('ulang')) return salah('PIN baru yang diulang belum sama.');
