@@ -31,10 +31,11 @@
   --aksen:#ff6fae; --bahaya:#ff9cc6;
   --masuk:#9066f0; --keluar:#e8569a; --tirai:rgba(8,2,20,.7); --bayang:none;
 }}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Plus Jakarta Sans',system-ui,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Plus Jakarta Sans',system-ui,Roboto,sans-serif;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere;padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 button:disabled{opacity:.55;cursor:default}
@@ -44,7 +45,7 @@ h1,h2,.sisa,.foto b,.bulan b{font-family:Outfit,'Plus Jakarta Sans',sans-serif}
 h2{font-size:20px;font-weight:600}
 .angka{font-variant-numeric:tabular-nums;white-space:nowrap}
 .redup{color:var(--redup);font-size:14px}
-#app{max-width:560px;margin:auto;min-height:100%;padding-bottom:128px}
+#app{max-width:560px;margin:auto;min-height:100%;padding-bottom:128px;overflow-x:clip}
 
 /* Kepala: tujuh idola */
 .kepala{position:relative;overflow:hidden;background:var(--kepala);color:var(--kepala-ink);padding:calc(16px + env(safe-area-inset-top,0px)) 20px min(21.5vw,120px);border-radius:0 0 32px 32px}
@@ -55,17 +56,19 @@ h2{font-size:20px;font-weight:600}
 .kepala:not(.utama) .anggota{transform:translateY(34px)}
 .hiasan{fill:var(--hiasan)}
 .tepi *{fill:#fff!important;stroke:#fff!important;stroke-width:7px!important;stroke-linejoin:round}
-.baris{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.baris{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+/* --n = banyaknya huruf angka: angka panjang mengecil supaya tetap muat satu baris */
+.sisa,.dua b{--lebar:min(100vw,560px)}
 .sapa{font:600 22px/1.2 Outfit,sans-serif;margin-bottom:10px}
 .bulan{display:flex;align-items:center;background:var(--pil);border-radius:24px;height:48px}
 .bulan b{font-size:17px;font-weight:600;flex:1;text-align:center}
 .bulan button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
-.sisa{font-size:clamp(36px,11.5vw,50px);font-weight:700;line-height:1.08;letter-spacing:-.02em}
+.sisa{font-size:min(clamp(34px,11vw,48px),calc((var(--lebar) - 42px)/var(--n,10)/.53));font-weight:700;line-height:1.08;letter-spacing:-.02em}
 .dua{position:relative;margin:-38px 16px 0;background:var(--kartu);border-radius:26px;box-shadow:var(--bayang);display:grid;grid-template-columns:1fr 1fr;padding:16px 4px}
 .dua>div{padding:0 14px}
 .dua>div+div{border-left:1px solid var(--garis)}
 .dua .redup::before,.leg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--w);margin-right:6px}
-.dua b{display:block;font-size:17px;margin-top:2px}
+.dua b{display:block;font-size:min(17px,calc((var(--lebar) - 112px)/2/var(--n,10)/.66));margin-top:2px}
 
 .ringkas{position:relative;margin:-38px 16px 0;background:var(--kartu);border-radius:26px;box-shadow:var(--bayang);padding:10px}
 .ringkas .bulan{background:var(--lapis)}
@@ -87,9 +90,9 @@ section>.baris{margin-bottom:8px}
 .foto b{font-size:16px;font-weight:600;padding:0 5px}
 
 /* Daftar transaksi */
-.hari{display:flex;justify-content:space-between;gap:12px;color:var(--redup);font-size:14px;font-weight:600;padding:14px 4px 8px}
+.hari{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;color:var(--redup);font-size:14px;font-weight:600;padding:14px 4px 8px}
 .kelompok{background:var(--kartu);border-radius:24px;padding:4px 14px;box-shadow:var(--bayang)}
-.trx{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 0;min-height:66px}
+.trx{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 0;min-height:66px}
 .trx+.trx,.pilihan+.pilihan{border-top:1px solid var(--garis)}
 .ikon{width:46px;height:46px;border-radius:50%;background:var(--lapis);display:grid;place-items:center;font-size:22px}
 .trx b{display:block;font-weight:600}
@@ -117,7 +120,7 @@ section:not(.polos) .kosong{background:var(--lapis)}
 .nama-bulan{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:13px;color:var(--redup);padding-top:6px}
 .leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--redup);margin:4px 0 10px}
 .baca{background:var(--lapis);border-radius:18px;padding:14px 16px;margin-top:14px;display:grid;gap:3px}
-.baca div{display:flex;justify-content:space-between;gap:10px}
+.baca div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px}
 
 /* Pilihan */
 .ruas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--lapis);border-radius:26px;padding:4px}
@@ -125,8 +128,8 @@ section:not(.polos) .kosong{background:var(--lapis)}
 .ruas [aria-pressed=true]{background:var(--utama);color:var(--utama-ink)}
 .cip{display:flex;flex-wrap:wrap;gap:8px}
 .cip.geser{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:2px 20px;scrollbar-width:none}
-.cip button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--lapis);font-weight:500;font-size:15px;flex:none}
-.cip.geser button{background:var(--kartu)}
+.cip button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--lapis);font-weight:500;font-size:15px;flex:none;max-width:100%}
+.cip.geser button{max-width:none;background:var(--kartu)}
 .cip [aria-pressed=true],.cip.geser [aria-pressed=true]{background:var(--pilih);color:var(--pilih-ink);font-weight:600}
 .isi .baris>span{font-size:15px;font-weight:600}
 .kat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}
@@ -146,8 +149,8 @@ section:not(.polos) .kosong{background:var(--lapis)}
 .tempo.gawat{background:#ffd9e9;color:#7d0f40}
 .dua-tbl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .info{display:grid;gap:8px;background:var(--lapis);border-radius:20px;padding:14px 16px;margin-top:14px}
-.info div{display:flex;justify-content:space-between;gap:14px}
-.info div>:last-child{text-align:right;overflow-wrap:anywhere}
+.info div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}
+.info div>:last-child{text-align:right;margin-left:auto;overflow-wrap:anywhere}
 .byr{display:flex;align-items:center;gap:10px;min-height:58px;border-top:1px solid var(--garis)}
 .byr>span:first-child{flex:1}
 .byr button{color:var(--bahaya);font-weight:600;font-size:14px;min-height:44px;padding:0 6px}
@@ -156,6 +159,9 @@ section:not(.polos) .kosong{background:var(--lapis)}
 .isi{display:block;margin-top:18px}
 .isi>span,.judul-isi{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
 input:not([type=checkbox]){width:100%;height:52px;border:1.5px solid var(--garis);background:var(--kartu);border-radius:18px;padding:0 16px;font-size:16px}
+/* iPhone memberi kolom tanggal lebar bawaan sendiri, sehingga formulir melebar melewati layar */
+input[type=date]{-webkit-appearance:none;appearance:none;display:flex;align-items:center;max-width:100%;overflow:hidden}
+input[type=date]::-webkit-date-and-time-value{margin:0;text-align:left}
 input:focus{outline:0;border-color:var(--utama)}
 .uang{position:relative}
 .uang::before{content:'Rp';position:absolute;left:18px;top:50%;transform:translateY(-50%);font-weight:600;color:var(--redup)}
@@ -188,9 +194,9 @@ section.polos .tbl.dua-warna{background:var(--kartu)}
 [aria-checked=true] .sakelar::after{transform:translateX(24px)}
 
 /* Navigasi */
-nav{position:fixed;inset:auto 14px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+nav{position:fixed;inset:auto calc(14px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));z-index:5}
 nav>div{max-width:528px;margin:auto;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;background:var(--kartu);border-radius:34px;padding:0 6px;box-shadow:0 10px 30px rgba(60,20,130,.24)}
-nav button{min-height:68px;display:grid;place-items:center;align-content:center;gap:3px;font-size:13px;font-weight:500;color:var(--redup)}
+nav button{min-height:68px;display:grid;place-items:center;align-content:center;gap:3px;font-size:13px;font-weight:500;color:var(--redup);white-space:nowrap}
 nav [aria-current=page]{color:var(--utama);font-weight:700}
 nav [aria-current=page] svg{fill:color-mix(in srgb,var(--utama) 22%,transparent)}
 nav .tambah{width:84px;height:80px;min-height:0;margin:-34px -4px 0;color:#fff;filter:drop-shadow(0 6px 10px rgba(255,95,168,.45))}
@@ -201,8 +207,8 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .tirai{position:fixed;inset:0;background:var(--tirai);z-index:10;display:flex;align-items:flex-end;justify-content:center}
 .lembar{background:var(--kartu);width:100%;max-width:560px;max-height:94%;border-radius:32px 32px 0 0;display:flex;flex-direction:column}
 .lembar>header{display:flex;align-items:center;justify-content:space-between;padding:14px 10px 6px 20px}
-.lembar>header button{width:44px;height:44px;display:grid;place-items:center;background:var(--lapis);border-radius:50%;margin-right:8px}
-.badan{overflow-y:auto;padding:6px 20px 20px;overscroll-behavior:contain}
+.lembar>header button{flex:none;width:44px;height:44px;display:grid;place-items:center;background:var(--lapis);border-radius:50%;margin-right:8px}
+.badan{overflow-x:hidden;overflow-y:auto;padding:6px 20px 20px;overscroll-behavior:contain}
 .kaki{padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--garis);display:grid;gap:8px}
 .kaki .salah{margin:0}
 .kaki .jajar{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
@@ -215,7 +221,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 @media (prefers-reduced-motion:reduce){#muat{animation:none}.hati{display:none}}
 
 /* Masuk */
-.pintu{position:relative;overflow:hidden;min-height:100vh;background:var(--kepala);color:var(--kepala-ink);display:flex;flex-direction:column;justify-content:center;padding:calc(28px + env(safe-area-inset-top,0px)) 24px min(66vw,360px);margin-bottom:-128px}
+.pintu{position:relative;overflow:hidden;min-height:100vh;min-height:100dvh;background:var(--kepala);color:var(--kepala-ink);display:flex;flex-direction:column;justify-content:center;padding:calc(28px + env(safe-area-inset-top,0px)) 24px min(66vw,360px);margin-bottom:-128px}
 .pintu .panggung{inset:auto 0 0;margin:auto;height:auto;max-width:560px;aspect-ratio:400/260}
 .pintu .anggota{transform:translateY(34px)}
 .pintu form{position:relative;width:100%;max-width:360px;margin:auto}
@@ -235,6 +241,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .urut.angkat{background:var(--lapis);border-radius:16px;position:relative;z-index:1}
 .geret{width:44px;height:52px;flex:none;display:grid;place-items:center;color:var(--redup);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .urut [role=switch]{min-width:64px;min-height:48px;display:grid;place-items:center;flex:none}
+@media (max-width:350px){nav button{font-size:12px}.ruas button{font-size:13px}section{padding:16px 14px}.kelompok{padding-inline:12px}}
 </style>
 </head>
 <body>
@@ -429,6 +436,7 @@ function gambar() {
   app.innerHTML = ({ beranda: beranda, riwayat: riwayat, laporan: laporan, atur: atur, utang: utang })[layar]();
 }
 
+const besar = function (n) { return '<p class="sisa angka" style="--n:' + rp(n).length + '">' + rp(n) + '</p>'; };
 function beranda() {
   const m = jumlahkan(D.transaksi, MASUK), k = jumlahkan(D.transaksi, KELUAR);
   const terlihat = D.dompet.filter(function (d) { return d.aktif || d.saldo; });
@@ -437,8 +445,8 @@ function beranda() {
   const ang = perKategori().filter(function (k) { return k.aktif && k.anggaran > 0; })
     .sort(function (a, b) { return b.pakai / b.anggaran - a.pakai / a.anggaran; });
   return '<div class="kepala utama">' + PANGGUNG + '<p class="sapa">Halo, ' + esc(ambil('oleh') || D.pengaturan.keluarga) + '! 💜</p>' +
-    '<p class="redup" style="margin-top:14px">Total saldo</p><p class="sisa angka">' + rp(dompet.reduce(function (a, d) { return a + d.saldo; }, 0)) + '</p>' +
-    '</div><div class="ringkas">' + pilihBulan() + '<div class="dua"><div><span class="redup" style="--w:var(--masuk)">Pemasukan</span><b class="angka">' + rp(m) + '</b></div><div><span class="redup" style="--w:var(--keluar)">Pengeluaran</span><b class="angka">' + rp(k) + '</b></div></div><div class="baris"><span>' + (m >= k ? 'Sisa bulan ini' : 'Kurang bulan ini') + '</span><b class="angka">' + rp(m - k) + '</b></div></div>' +
+    '<p class="redup" style="margin-top:14px">Total saldo</p>' + besar(dompet.reduce(function (a, d) { return a + d.saldo; }, 0)) + '' +
+    '</div><div class="ringkas">' + pilihBulan() + '<div class="dua"><div><span class="redup" style="--w:var(--masuk)">Pemasukan</span><b class="angka" style="--n:' + rp(m).length + '">' + rp(m) + '</b></div><div><span class="redup" style="--w:var(--keluar)">Pengeluaran</span><b class="angka" style="--n:' + rp(k).length + '">' + rp(k) + '</b></div></div><div class="baris"><span>' + (m >= k ? 'Sisa bulan ini' : 'Kurang bulan ini') + '</span><b class="angka">' + rp(m - k) + '</b></div></div>' +
     '<section class="polos"><div class="baris"><h2>Saldo dompet</h2></div>' + kartu(dompet) +
     (tabungan.length ? '<section class="polos" id="tabungan"><h2>Tabungan</h2><p class="redup" style="margin:2px 0 10px">Tidak dihitung di Total saldo</p>' + kartu(tabungan) : '') +
     ringkasUtang() +
@@ -474,7 +482,7 @@ function ringkasUtang() {
 function utang() {
   const l = urutUtang(D.utang.filter(function (u) { return u.jenis === jenisUtang; })), p = jenisUtang === PIUTANG;
   return '<div class="kepala utama">' + PANGGUNG + '<div class="kembali"><button data-ke="beranda" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p class="sapa">Utang piutang</p></div></div>' +
-    '<div class="dua"><div><span class="redup" style="--w:var(--masuk)">Piutang kita</span><b class="angka">' + rp(totalUtang(PIUTANG)) + '</b></div><div><span class="redup" style="--w:var(--keluar)">Utang kita</span><b class="angka">' + rp(totalUtang(UTANG)) + '</b></div></div>' +
+    '<div class="dua"><div><span class="redup" style="--w:var(--masuk)">Piutang kita</span><b class="angka" style="--n:' + rp(totalUtang(PIUTANG)).length + '">' + rp(totalUtang(PIUTANG)) + '</b></div><div><span class="redup" style="--w:var(--keluar)">Utang kita</span><b class="angka" style="--n:' + rp(totalUtang(UTANG)).length + '">' + rp(totalUtang(UTANG)) + '</b></div></div>' +
     '<section class="polos"><div class="ruas" style="background:var(--kartu)">' + [PIUTANG, UTANG].map(function (j) {
       return '<button data-aksi="jenisUtang" data-v="' + j + '" aria-pressed="' + (j === jenisUtang) + '">' + j + '</button>'; }).join('') + '</div>' +
     '<button class="tbl" style="margin-top:12px" data-aksi="utangBaru" data-v="' + jenisUtang + '">+ Catat ' + jenisUtang.toLowerCase() + '</button>' +
@@ -486,7 +494,7 @@ function lihatUtang(u) {
   const p = u.jenis === PIUTANG;
   const isi = [[p ? 'Dipinjamkan' : 'Dipinjam', rp(u.jumlah)], ['Sudah dibayar', rp(u.terbayar)], ['Tanggal', tglPendek(u.tanggal)],
     [p ? 'Sumber dana' : 'Uang masuk ke', lewatKas(u, 'Kas istri,', 'Bukan kas istri')], ['Catatan', u.catatan], ['Dicatat oleh', u.oleh]].filter(function (x) { return x[1]; });
-  buka(u.jenis + ': ' + u.nama, '<p class="redup">' + (u.sisa ? 'Sisa yang belum dibayar' : 'Sudah dibayar semua') + '</p><p class="sisa angka" style="margin-bottom:10px">' + rp(u.sisa) + '</p>' + tempo(u) +
+  buka(u.jenis + ': ' + u.nama, '<p class="redup">' + (u.sisa ? 'Sisa yang belum dibayar' : 'Sudah dibayar semua') + '</p>' + besar(u.sisa) + '<div style="height:10px"></div>' + tempo(u) +
     '<div class="info">' + isi.map(function (x) { return '<div><span class="redup">' + x[0] + '</span><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>' +
     (u.bayar.length ? '<h2 style="margin:20px 0 8px;font-size:17px">Pembayaran</h2>' + u.bayar.map(function (b) {
       return '<div class="byr"><span><b class="angka">' + rp(b.jumlah) + '</b><span class="redup" style="display:block">' + esc([tglPendek(b.tanggal), lewatKas(b, p ? 'ke' : 'dari', 'bukan kas istri'), b.catatan].filter(Boolean).join(' · ')) +
