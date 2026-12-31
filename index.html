@@ -592,6 +592,8 @@ const DI_APPSCRIPT = !!(window.google && google.script && google.script.run);
 const kodeServer = function (s) { const m = /(?:^|\/s\/|#s=)(AKf[\w-]{30,120})(?:\/exec)?(?:[?#].*)?$/.exec(String(s).trim()); return m ? m[1] : ''; };
 // Alamat yang sudah tersimpan tidak bisa diganti oleh tautan orang lain; hanya lewat "Ganti alamat".
 if (!DI_APPSCRIPT && !ambil('server') && kodeServer(location.hash)) simpan('server', kodeServer(location.hash));
+// Ikon layar utama menyimpan alamat halaman, jadi alamat server harus selalu ikut (hilang sepulang dari halaman video).
+if (!DI_APPSCRIPT && ambil('server') && !location.hash) try { history.replaceState(null, '', '#s=' + ambil('server')); } catch (x) {}
 function kirimJauh(fungsi, arg) {
   const batas = new AbortController(), jam = setTimeout(function () { batas.abort(); }, 90000);
   // Badan berupa teks biasa supaya browser tidak mengirim permintaan OPTIONS, yang tidak dilayani Apps Script.
