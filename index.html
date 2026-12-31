@@ -2,16 +2,20 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Keuanganku</title>
+<title>UangKu</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#c4a5f6">
+<meta name="theme-color" content="#ffdcc2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Keuangan">
+<meta name="apple-mobile-web-app-title" content="UangKu">
 <link rel="apple-touch-icon" sizes="180x180" href="ikon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="ikon-512.png">
+<script>
+// Hanya Android: di iPhone, manifest akan membuang alamat server (#s=...) dari ikon layar utama.
+if (/Android/i.test(navigator.userAgent)) document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.webmanifest">');
+</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +35,44 @@
   --aksen:#ff6fae; --bahaya:#ff9cc6;
   --masuk:#9066f0; --keluar:#e8569a; --tirai:rgba(8,2,20,.7); --bayang:none;
 }}
+.cuplik[data-tema=idola]{--kepala:linear-gradient(#c4a5f6,#ffd0e2);--hiasan:rgba(255,255,255,.55)}
+/* Tema lain. Bagian badan mengikuti mode gelap HP; kepala tetap sesuai tema. */
+:root[data-tema=awan],.cuplik[data-tema=awan]{--kepala:linear-gradient(#b99af0,#ffc7dd);--kepala-ink:#2c1250;--kepala-redup:#4c2f78;--pil:rgba(255,255,255,.5)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=awan]{--bg:#fbf3ff}}
+:root[data-tema=lilac],.cuplik[data-tema=lilac]{--kepala:#e6dafb;--kepala-ink:#2a1450;--kepala-redup:#5a4482;--pil:rgba(255,255,255,.6)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=lilac]{--bg:#f8f5fd}}
+:root[data-tema=bunga],.cuplik[data-tema=bunga]{--kepala:#ffdbe7;--kepala-ink:#4a1230;--kepala-redup:#7c3f5a;--pil:rgba(255,255,255,.6)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=bunga]{--bg:#fff5f8;--lapis:#ffeaf1;--garis:#fbdbe6;--ink:#3d1329;--redup:#7d5468;--utama:#b8336f;--pilih:#b8336f;--aksen:#ff7fa9;--masuk:#8b5cf6;--keluar:#ff7fa9;--bayang:0 8px 24px rgba(184,51,111,.10)}}
+:root[data-tema=malam],.cuplik[data-tema=malam]{--kepala:linear-gradient(#17144a,#5a3f9e);--kepala-ink:#fff;--kepala-redup:#cfcbff;--pil:rgba(255,255,255,.16)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=malam]{--bg:#f3f2ff;--lapis:#eae8ff;--garis:#dcd8fa;--ink:#191643;--redup:#5d5a86;--utama:#4b3fc4;--pilih:#4b3fc4;--masuk:#5b4be0}}
+:root[data-tema=retro],.cuplik[data-tema=retro]{--kepala:#ffe3d3;--kepala-ink:#3a1c4d;--kepala-redup:#67406e;--pil:rgba(255,255,255,.6)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=retro]{--bg:#fffaf3;--lapis:#fdf0e6;--garis:#f3e0d2;--ink:#33204a;--redup:#6d5a78;--utama:#7a4bc9;--pilih:#7a4bc9;--aksen:#ff7d8f;--masuk:#7a4bc9;--keluar:#ff7d8f;--bayang:0 8px 24px rgba(140,80,60,.10)}}
+:root[data-tema=mentega],.cuplik[data-tema=mentega]{--kepala:#ffd95e;--kepala-ink:#3a2305;--kepala-redup:#64440f;--pil:rgba(255,255,255,.5)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=mentega]{--bg:#fffbee;--lapis:#fff3cf;--garis:#f4e5b6;--ink:#33210a;--redup:#715c36;--utama:#7a3fd0;--pilih:#7a3fd0;--aksen:#ff7fb0;--bayang:0 8px 24px rgba(150,110,20,.12)}}
+:root[data-tema=kopi],.cuplik[data-tema=kopi]{--kepala:#ead9c5;--kepala-ink:#3b2417;--kepala-redup:#6b4c39;--pil:rgba(255,255,255,.55)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=kopi]{--bg:#fbf6ef;--lapis:#f3e8da;--garis:#eadccb;--ink:#33221a;--redup:#725c4e;--utama:#8a4b2a;--pilih:#8a4b2a;--aksen:#f2a07b;--masuk:#8a5a3c;--keluar:#f0a27e;--bayang:0 8px 24px rgba(110,70,40,.10)}}
+@media (prefers-color-scheme:dark){:root[data-tema=kopi]{--bg:#1a110c;--kartu:#291c15;--lapis:#3a291f;--garis:#4d392c;--ink:#fbf1e8;--redup:#cdb4a2;--utama:#ecb58f;--utama-ink:#2b1509;--pilih:#ecb58f;--pilih-ink:#2b1509;--aksen:#f2a07b;--masuk:#c08a64;--keluar:#f0a27e}}
+:root[data-tema=pantai],.cuplik[data-tema=pantai]{--kepala:linear-gradient(#a8e0f2,#e6f6f4);--kepala-ink:#0d3550;--kepala-redup:#2a566f;--pil:rgba(255,255,255,.55)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=pantai]{--bg:#f3fafd;--lapis:#e2f2f8;--garis:#d0e7f0;--ink:#12303f;--redup:#4b6877;--utama:#0f6c91;--pilih:#0f6c91;--aksen:#ff9b85;--masuk:#1787b0;--keluar:#ff9b85;--bayang:0 8px 24px rgba(20,100,140,.10)}}
+@media (prefers-color-scheme:dark){:root[data-tema=pantai]{--bg:#07161f;--kartu:#0f2737;--lapis:#17384c;--garis:#234a61;--ink:#eef9ff;--redup:#a3c3d3;--utama:#86d2f0;--utama-ink:#06283a;--pilih:#86d2f0;--pilih-ink:#06283a;--aksen:#ff9b85;--masuk:#3fa3cb;--keluar:#ff9b85}}
+:root[data-tema=tulip],.cuplik[data-tema=tulip]{--kepala:linear-gradient(#bfdcff,#e9f4ff);--kepala-ink:#1b2d5a;--kepala-redup:#3f5386;--pil:rgba(255,255,255,.6)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=tulip]{--bg:#f7faff;--lapis:#e8f0fe;--garis:#d8e3f8;--ink:#1d2747;--redup:#566189;--utama:#3558b8;--pilih:#3558b8;--aksen:#ff8fa0;--masuk:#4a72dd;--keluar:#ff8fa0;--bayang:0 8px 24px rgba(50,90,180,.10)}}
+@media (prefers-color-scheme:dark){:root[data-tema=tulip]{--bg:#0b1226;--kartu:#152040;--lapis:#20305a;--garis:#2d4072;--ink:#f0f5ff;--redup:#a9b8df;--utama:#9dbcff;--utama-ink:#0d1f4b;--pilih:#9dbcff;--pilih-ink:#0d1f4b;--aksen:#ff8fa0;--masuk:#6a90f0;--keluar:#ff8fa0}}
+:root[data-tema=kucing],.cuplik[data-tema=kucing]{--kepala:#ffdcc2;--kepala-ink:#4a2414;--kepala-redup:#784630;--pil:rgba(255,255,255,.6)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=kucing]{--bg:#fff8f2;--lapis:#ffecdf;--garis:#f8dccb;--ink:#3d2319;--redup:#7d5d4e;--utama:#b3481f;--pilih:#b3481f;--aksen:#ff9d76;--masuk:#c05a2e;--keluar:#ffb35c;--bayang:0 8px 24px rgba(180,80,40,.10)}}
+@media (prefers-color-scheme:dark){:root[data-tema=kucing]{--bg:#1c0f09;--kartu:#2d1a11;--lapis:#40271a;--garis:#563726;--ink:#fff3ea;--redup:#d8b5a2;--utama:#ffb491;--utama-ink:#3a1404;--pilih:#ffb491;--pilih-ink:#3a1404;--aksen:#ff9d76;--masuk:#e07a4c;--keluar:#ffb35c}}
+:root[data-tema=hujan],.cuplik[data-tema=hujan]{--kepala:#cbd8e8;--kepala-ink:#22324a;--kepala-redup:#43546f;--pil:rgba(255,255,255,.55)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=hujan]{--bg:#f5f8fb;--lapis:#e7eef6;--garis:#d6e0ec;--ink:#1f2c40;--redup:#566579;--utama:#3a5788;--pilih:#3a5788;--aksen:#ffc94d;--masuk:#4d72ad;--keluar:#f5b52e;--bayang:0 8px 24px rgba(50,80,130,.10)}}
+@media (prefers-color-scheme:dark){:root[data-tema=hujan]{--bg:#0e141d;--kartu:#19222f;--lapis:#253144;--garis:#344358;--ink:#f0f5fb;--redup:#aebccf;--utama:#a5c3f0;--utama-ink:#10233f;--pilih:#a5c3f0;--pilih-ink:#10233f;--aksen:#ffc94d;--masuk:#6f97d6;--keluar:#ffc94d}}
+:root[data-tema=ramadan],.cuplik[data-tema=ramadan]{--kepala:linear-gradient(#14264d,#47689c);--kepala-ink:#fff;--kepala-redup:#e6eefd;--pil:rgba(255,255,255,.16)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=ramadan]{--bg:#f5f8fd;--lapis:#e6edf8;--garis:#d5dff0;--ink:#142443;--redup:#53617d;--utama:#234a86;--pilih:#234a86;--aksen:#ffc861;--masuk:#3a6cb5;--keluar:#f3ae3a;--bayang:0 8px 24px rgba(30,60,120,.10)}}
+@media (prefers-color-scheme:dark){:root[data-tema=ramadan]{--bg:#070e1d;--kartu:#111c35;--lapis:#1b2a4c;--garis:#2a3c64;--ink:#f2f6ff;--redup:#aabbdc;--utama:#ffd27d;--utama-ink:#33220a;--pilih:#ffd27d;--pilih-ink:#33220a;--aksen:#ffc861;--masuk:#5e8fd8;--keluar:#ffc861}}
+:root[data-tema=batik],.cuplik[data-tema=batik]{--kepala:#7a2e2a;--kepala-ink:#fff6e4;--kepala-redup:#f6dcb9;--pil:rgba(255,255,255,.16)}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=batik]{--bg:#fdf7ee;--lapis:#f7eada;--garis:#ecdac4;--ink:#38201a;--redup:#765a4c;--utama:#8f3530;--pilih:#8f3530;--aksen:#f0b860;--masuk:#a5443d;--keluar:#eeb04f;--bayang:0 8px 24px rgba(120,50,40,.10)}}
+@media (prefers-color-scheme:dark){:root[data-tema=batik]{--bg:#170b09;--kartu:#271512;--lapis:#39211c;--garis:#50312a;--ink:#fff3e6;--redup:#d6b7a4;--utama:#f2c078;--utama-ink:#35190a;--pilih:#f2c078;--pilih-ink:#35190a;--aksen:#f0b860;--masuk:#cf6a60;--keluar:#f0b860}}
+:root[data-tema=polos],.cuplik[data-tema=polos]{--kepala:#ffffff;--kepala-ink:#1c1c22;--kepala-redup:#5c5c68;--pil:#f0f0f2}
+@media not all and (prefers-color-scheme:dark){:root[data-tema=polos]{--bg:#f5f5f6;--lapis:#eeeef1;--garis:#e2e2e7;--ink:#1c1c22;--redup:#5f5f6b;--utama:#2a2a33;--pilih:#2a2a33;--aksen:#ff8a7a;--masuk:#4b4b58;--keluar:#ff8a7a;--bayang:0 8px 24px rgba(20,20,40,.07)}}
+@media (prefers-color-scheme:dark){:root[data-tema=polos]{--kepala:#1f1f25;--kepala-ink:#fff;--kepala-redup:#c4c4cd;--pil:#2e2e36;--bg:#101013;--kartu:#1b1b20;--lapis:#2a2a31;--garis:#3a3a43;--ink:#f6f6f8;--redup:#b2b2bd;--utama:#f0f0f4;--utama-ink:#1c1c22;--pilih:#f0f0f4;--pilih-ink:#1c1c22;--aksen:#ff8a7a;--masuk:#a6a6b5;--keluar:#ff8a7a}}
 *{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 [hidden]{display:none!important}
@@ -45,7 +87,7 @@ h1,h2,.sisa,.foto b,.bulan b{font-family:Outfit,'Plus Jakarta Sans',sans-serif}
 h2{font-size:20px;font-weight:600}
 .angka{font-variant-numeric:tabular-nums;white-space:nowrap}
 .redup{color:var(--redup);font-size:14px}
-#app{max-width:560px;margin:auto;min-height:100%;padding-bottom:128px;overflow-x:clip}
+#app{max-width:560px;margin:auto;min-height:100%;padding-bottom:172px;overflow-x:clip}
 
 /* Kepala: tujuh idola */
 .kepala{position:relative;overflow:hidden;background:var(--kepala);color:var(--kepala-ink);padding:calc(16px + env(safe-area-inset-top,0px)) 20px min(21.5vw,120px);border-radius:0 0 32px 32px}
@@ -53,6 +95,7 @@ h2{font-size:20px;font-weight:600}
 .kepala .redup{color:var(--kepala-redup)}
 .panggung{position:absolute!important;inset:0;width:100%;height:100%;stroke:none}
 .kepala.utama{padding-bottom:min(33.4vw,187px)}
+.panggung{overflow:visible}
 .kepala:not(.utama) .anggota{transform:translateY(34px)}
 .hiasan{fill:var(--hiasan)}
 .tepi *{fill:#fff!important;stroke:#fff!important;stroke-width:7px!important;stroke-linejoin:round}
@@ -85,7 +128,15 @@ section>.baris{margin-bottom:8px}
 .dompet{display:flex;gap:12px;overflow-x:auto;margin-inline:-20px;padding:4px 20px 10px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:20px}
 .foto{flex:0 0 138px;height:176px;border-radius:20px;padding:7px 7px 10px;background:#fff;color:#25113f;box-shadow:0 6px 18px rgba(92,42,180,.16);display:flex;flex-direction:column;scroll-snap-align:start}
 .foto i{flex:1;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:44px;background:linear-gradient(118deg,transparent 36%,rgba(255,255,255,.6) 37% 46%,transparent 47% 52%,rgba(255,255,255,.4) 53% 57%,transparent 58%),var(--f)}
-.foto:nth-child(4n+1){--f:#cdb4ff}.foto:nth-child(4n+2){--f:#ffb8d9}.foto:nth-child(4n+3){--f:#b3d8ff}.foto:nth-child(4n){--f:#ffd9a8}
+.foto:nth-child(4n+1){--f:var(--f1,#cdb4ff)}.foto:nth-child(4n+2){--f:var(--f2,#ffb8d9)}.foto:nth-child(4n+3){--f:var(--f3,#b3d8ff)}.foto:nth-child(4n){--f:var(--f4,#ffd9a8)}
+:root[data-tema=kopi]{--f1:#e6c9a8;--f2:#f3b99a;--f3:#d8b48c;--f4:#f0d9a8}
+:root[data-tema=pantai]{--f1:#a9dff0;--f2:#ffc3b3;--f3:#bfe8dc;--f4:#ffe3a6}
+:root[data-tema=tulip]{--f1:#bcd4ff;--f2:#ffc2cc;--f3:#cdeac6;--f4:#ffe5a3}
+:root[data-tema=kucing]{--f1:#ffcfae;--f2:#ffdf9e;--f3:#f6bfb4;--f4:#e9d3c3}
+:root[data-tema=hujan]{--f1:#bfd0e8;--f2:#ffe09a;--f3:#c9dce0;--f4:#f6c1b6}
+:root[data-tema=ramadan]{--f1:#b4c8ee;--f2:#ffdf9c;--f3:#bfdcd6;--f4:#f6c6a8}
+:root[data-tema=batik]{--f1:#ecc0a4;--f2:#f7d99c;--f3:#dba89a;--f4:#e9d8b8}
+:root[data-tema=polos]{--f1:#e6e6ec;--f2:#ffd6cf;--f3:#dcdce4;--f4:#f3e6d8}
 .foto span{font-size:13px;color:#6d5b88;padding:7px 5px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .foto b{font-size:16px;font-weight:600;padding:0 5px}
 
@@ -186,6 +237,29 @@ section.polos .tbl.dua-warna{background:var(--kartu)}
 .centang{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:12px}
 .centang input{width:22px;height:22px;accent-color:var(--utama)}
 
+.tema{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding-top:4px}
+.tema>*{display:block;text-align:center;cursor:pointer;position:relative}
+.tema b{display:block;font-size:14px;font-weight:600;line-height:1.25;margin-top:8px}
+.cuplik{display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:400/260;border-radius:20px;border:1px solid var(--garis);background:var(--kepala)}
+.tema [aria-pressed=true] .cuplik{box-shadow:0 0 0 3px var(--kartu),0 0 0 6px var(--utama)}
+.tema [aria-pressed=true] b::before{content:'✓ '}
+.gantiFoto input{position:absolute;opacity:0;width:1px!important;height:1px!important;padding:0!important}
+.gantiFoto{display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.atas{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.atas .sapa{padding-top:18px;margin:0}
+.wajah{flex:none;width:65px;height:65px;border-radius:50%;border:3px solid #fff;overflow:hidden;display:grid;place-items:center;background:var(--kartu);color:var(--utama);font:600 22px/1 Outfit,sans-serif;box-shadow:0 2px 10px rgba(30,15,60,.2)}
+.wajah img{width:100%;height:100%;object-fit:cover;display:block}
+.fotoProfil{display:grid;justify-items:center;padding:4px 0 10px}
+.fotoProfil .wajah{width:104px;height:104px;font-size:42px;background:var(--lapis)}
+.fotoProfil div{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
+.potong{position:relative;overflow:hidden;width:min(270px,72vw,46vh);aspect-ratio:1;margin:14px auto 16px;border-radius:50%;background:var(--lapis);box-shadow:0 0 0 4px var(--kartu),0 0 0 6px var(--utama);touch-action:none;cursor:grab}
+.potong img{position:absolute;max-width:none;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
+.zoom{display:flex;align-items:center;gap:10px;max-width:330px;margin:auto}
+.zoom button{flex:none;width:44px;height:44px;border-radius:50%;background:var(--lapis);font-size:24px;line-height:1;text-align:center}
+.zoom input{flex:1;padding:0!important;border:0!important;background:none!important;height:44px!important;accent-color:var(--utama);touch-action:none}
+.batalFoto{display:block;margin:4px auto 0;text-align:center}
+.gantiFoto:focus-within{outline:3px solid var(--aksen);outline-offset:2px;border-radius:20px}
+
 /* Foto struk */
 .struk{display:flex;align-items:center;gap:14px;background:var(--lapis);border-radius:22px;padding:12px 14px;margin-top:14px;min-height:72px;cursor:pointer}
 .struk>span:first-child{font-size:28px}
@@ -229,9 +303,88 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .hati{position:fixed;bottom:110px;z-index:19;width:26px;height:26px;stroke:none;pointer-events:none;animation:naik 1.5s ease-out forwards}
 @keyframes naik{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translateY(-46vh) scale(1.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){#muat{animation:none}.hati{display:none}}
+/* Panduan interaktif */
+#tanya{position:fixed;z-index:6;right:max(16px + env(safe-area-inset-right,0px),50% - 264px);bottom:calc(98px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:var(--utama);color:var(--utama-ink);border:3px solid var(--kartu);font:700 26px/1 Outfit,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(60,20,130,.32)}
+#nav[hidden]~#tanya{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#panduan{position:fixed;inset:0;z-index:18;background:var(--bg);display:flex;justify-content:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.pandu{width:100%;max-width:560px;display:flex;flex-direction:column;min-height:0}
+.pandu header{display:flex;align-items:center;gap:12px;padding:12px 16px 8px 20px}
+.pandu.main header{padding-left:12px}
+.pandu h2{flex:1;outline:0}
+.pandu header button{flex:none;width:44px;height:44px;display:grid;place-items:center;background:var(--lapis);border-radius:50%}
+.panduDaftar{overflow-y:auto;padding:0 20px 24px}
+.panduDaftar>.redup{margin-bottom:8px}
+.panduVideo{display:grid;place-items:center;text-decoration:none;margin:12px 0 6px}
+.panduOk{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--utama);color:var(--utama-ink);font-weight:700;font-size:15px}
+.panduBar{display:flex;gap:4px;padding:0 20px 10px}
+.panduBar i{flex:1;height:4px;border-radius:2px;background:var(--garis)}
+.panduBar .lewat,.panduBar .kini{background:var(--utama)}
+.panduBar .kini{animation:isiBar .5s ease-out}
+@keyframes isiBar{from{opacity:.2}}
+.panduLayar{flex:1;min-height:0;margin:0 16px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+.hp{flex:none;position:relative;overflow:hidden;transform-origin:top center;border-radius:30px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--garis)}
+.hpIsi{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:30px;transform:translateZ(0)}
+.hpApp{height:100%;overflow:hidden;padding-bottom:128px}
+.hpIsi nav{inset:auto 14px 12px}
+.hpIsi .kepala{padding-top:16px}
+.hpIsi .kaki{padding-bottom:14px}
+.hp::after{content:'';position:absolute;inset:0;border:2px solid var(--garis);border-radius:30px;pointer-events:none}
+.hpIsi .muncul{animation:redupMasuk .3s}
+.hpIsi .muncul .lembar{animation:naikLembar .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes redupMasuk{from{background:transparent}}
+@keyframes naikLembar{from{transform:translateY(100%)}}
+.hpKabar{position:absolute;left:16px;right:16px;bottom:112px;z-index:20;background:var(--ink);color:var(--bg);border-radius:26px;padding:14px 20px;font-weight:500;display:flex;justify-content:space-between;animation:naikKabar .35s}
+.hpKabar b{text-decoration:underline}
+@keyframes naikKabar{from{transform:translateY(30px);opacity:0}}
+.sorot{position:absolute;z-index:3;box-shadow:0 0 0 3px var(--aksen),0 0 0 3px var(--aksen);animation:denyut 1.5s infinite;transition:left .3s,top .3s}
+.sorot span{position:absolute;right:max(-6px,calc(50% - 60px));bottom:-26px;font-size:34px;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));animation:tunjuk 1.5s infinite}
+.sorot.dalam span{bottom:0;right:4px}
+.sorot.tekan{background:color-mix(in srgb,var(--aksen) 35%,transparent)}
+@keyframes denyut{0%{box-shadow:0 0 0 3px var(--aksen),0 0 0 3px var(--aksen)}70%,100%{box-shadow:0 0 0 3px var(--aksen),0 0 0 16px transparent}}
+@keyframes tunjuk{0%,100%{transform:translateY(8px)}45%{transform:none}}
+.panduKet{padding:12px 20px 14px}
+.panduKet p{min-height:92px;font-weight:600;font-size:17px;line-height:1.35}
+.panduKet p .redup{display:block;font-weight:500;margin-bottom:2px}
+.panduKet>div{display:grid;grid-template-columns:1fr 54px 1.2fr;gap:10px}
+.panduKet .tbl{padding:0 4px;overflow-wrap:normal}
+.pandu.tamat{justify-content:center;text-align:center;padding:24px;gap:12px}
+.pandu.tamat h2{flex:none;font-size:30px}
+.pandu.tamat .redup{margin-bottom:10px}
+.panduHati{font-size:72px;line-height:1;animation:detak 1.1s infinite}
+@keyframes detak{0%,100%{transform:none}30%{transform:scale(1.16)}}
+.sf{height:100%;background:var(--lapis);display:flex;flex-direction:column;justify-content:flex-end}
+.sfIsi{flex:1;min-height:0;overflow:hidden;background:var(--kepala);color:var(--kepala-ink);padding:64px 24px;display:grid;align-content:start;gap:12px}
+.sfIsi b{font:700 38px Outfit,sans-serif}
+.sfIsi i{height:54px;border-radius:27px;background:#fff}
+.sfIsi .p{background:var(--aksen)}
+.sfBar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px 26px;background:var(--kartu);font-size:26px}
+.sfAlamat{flex:1;background:var(--lapis);border-radius:20px;padding:9px;text-align:center;font-size:15px}
+.sfBagi{width:44px;height:44px;display:grid;place-items:center;color:var(--utama)}
+.sfLembar{background:var(--kartu);border-radius:28px 28px 0 0;padding:16px 20px 28px}
+.sfLembar.tinggi{flex:1;margin-top:60px}
+.sfLembar p{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid var(--garis)}
+.sfAtas{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;font-size:15px}
+.sfOke{color:var(--utama);font-weight:700;padding:8px}
+.sfNyala{width:50px;height:30px;border-radius:15px;background:radial-gradient(circle at 34px 15px,#fff 12px,transparent 12.5px),#34c759}
+.sfBar.atas{padding:14px 12px 12px 20px;order:-1}
+.sfTitik{width:44px;height:44px;display:grid;place-items:center;font-weight:700;font-size:28px;line-height:1}
+.sfMenu{position:absolute;top:56px;right:10px;width:270px;background:var(--kartu);border-radius:18px;padding:8px 20px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.sfMenu p{padding:14px 0}
+.redupIsi{filter:brightness(.6)}
+.sfKotak{position:absolute;left:28px;right:28px;top:34%;background:var(--kartu);border-radius:26px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.sfKotak>b{font-size:20px}
+.sfKotak p{padding:18px 0}
+.sfKotak div{display:flex;justify-content:flex-end;gap:20px;align-items:center}
+.bulat i{border-radius:50%!important}
+.rumah{justify-content:flex-start;background:var(--kepala);color:var(--kepala-ink)}
+.sfPetak{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px;padding:70px 26px}
+.sfPetak>i{aspect-ratio:1;border-radius:16px;background:var(--pil)}
+.sfIkon{text-align:center;font-size:13px;font-weight:600}
+.sfIkon i{display:grid;place-items:center;aspect-ratio:1;border-radius:16px;background:#fff;font-size:34px;font-style:normal;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){#panduan *{animation:none!important;transition:none!important}}
 
 /* Masuk */
-.pintu{position:relative;overflow:hidden;min-height:100vh;min-height:100dvh;background:var(--kepala);color:var(--kepala-ink);display:flex;flex-direction:column;justify-content:center;padding:calc(28px + env(safe-area-inset-top,0px)) 24px min(66vw,360px);margin-bottom:-128px}
+.pintu{position:relative;overflow:hidden;min-height:100vh;min-height:100dvh;background:var(--kepala);color:var(--kepala-ink);display:flex;flex-direction:column;justify-content:center;padding:calc(28px + env(safe-area-inset-top,0px)) 24px min(66vw,360px);margin-bottom:-172px}
 .pintu .panggung{inset:auto 0 0;margin:auto;height:auto;max-width:560px;aspect-ratio:400/260}
 .pintu .anggota{transform:translateY(34px)}
 .pintu form{position:relative;width:100%;max-width:360px;margin:auto}
@@ -240,7 +393,19 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .pintu input{background:#fff!important;color:#25113f;border:0!important;height:64px!important;border-radius:32px!important;font-size:26px!important;text-align:center;letter-spacing:.3em;margin:24px 0 12px}
 .pintu .tbl{background:var(--aksen);color:#2d0619;min-height:58px;border-radius:29px}
 .pintu .salah{color:var(--kepala-ink)}
+.pintu .daftar{font-size:14px;text-align:center;margin-top:6px}
+.pintu .daftar button{display:inline-block;padding:12px 2px;color:var(--kepala-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pintu .videoMasuk{width:fit-content;padding:10px 16px;text-decoration:none;border-radius:22px;background:var(--pil)}
 .pintu .tautan{display:block;margin:4px auto 0;color:var(--kepala-ink)}
+:root[data-tema=polos] .pintu input{box-shadow:inset 0 0 0 1.5px #b9b9c4}
+.pintu input.nama{font-size:20px!important;letter-spacing:0;margin:24px 0 0}
+.pintu input.nama+input{margin-top:12px}
+#daftar input{margin-top:12px;margin-bottom:0}
+#daftar .salah{padding:12px 6px 0;text-align:center}
+#daftar .salah:empty{display:none}
+#daftar .tbl{margin-top:16px}
+a.tbl{display:grid;place-items:center;text-decoration:none}
+.pintu input::placeholder{color:#75658c;font-size:18px;letter-spacing:0;opacity:1}
 .pintu input.alamat{font-size:16px!important;letter-spacing:0;text-align:left}
 .pilihan{display:flex;width:100%;align-items:center;gap:12px;padding:10px 0;min-height:66px}
 .pilihan>span:nth-child(2){flex:1}
@@ -260,10 +425,11 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <nav id="nav" hidden><div>
   <button data-ke="beranda"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Beranda</button>
   <button data-ke="riwayat"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6"/></svg>Riwayat</button>
-  <button class="tambah" data-aksi="tambah" aria-label="Catat transaksi"><svg viewBox="0 0 84 80"><path fill="#ff5fa8" d="M42 74C16 56 6 43 6 27 6 14 15 6 26 6c7 0 13 4 16 10C45 10 51 6 58 6c11 0 20 8 20 21 0 16-10 29-36 47z"/><path fill="#ff9cca" d="M15 25c0-6 4-10 10-11" style="fill:none;stroke:#ffc4df;stroke-width:4;stroke-linecap:round"/><path d="M42 25v24M30 37h24" style="stroke:#2d0619;stroke-width:5;stroke-linecap:round"/></svg></button>
+  <button class="tambah" data-aksi="tambah" aria-label="Catat transaksi"><svg viewBox="0 0 84 80"><path style="fill:var(--aksen)" d="M42 74C16 56 6 43 6 27 6 14 15 6 26 6c7 0 13 4 16 10C45 10 51 6 58 6c11 0 20 8 20 21 0 16-10 29-36 47z"/><path fill="#ff9cca" d="M15 25c0-6 4-10 10-11" style="fill:none;stroke:#ffc4df;stroke-width:4;stroke-linecap:round"/><path d="M42 25v24M30 37h24" style="stroke:#2d0619;stroke-width:5;stroke-linecap:round"/></svg></button>
   <button data-ke="laporan"><svg viewBox="0 0 24 24"><path d="M4 21V10M12 21V3M20 21v-7"/></svg>Laporan</button>
   <button data-ke="atur"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Atur</button>
 </div></nav>
+<button id="tanya" data-aksi="panduan" aria-label="Buka panduan">?</button>
 <div id="tirai" class="tirai" hidden></div>
 <div id="pesan" role="status" hidden></div>
 
@@ -316,12 +482,95 @@ const chibi = function (x, y, i, rambut, baju, aksen) {
     + `<ellipse cx="-12" cy="9" rx="3.2" ry="2" fill="#ff9fb8"/><ellipse cx="12" cy="9" rx="3.2" ry="2" fill="#ff9fb8"/><path d="${senyum}" fill="${i % 2 ? '#d9487d' : 'none'}" stroke="#a03c5e" stroke-width="1.6" stroke-linecap="round"/><path d="${PONI[i]}" fill="${rambut}"/><path d="M-10-15q5-4 10-3" fill="none" stroke="#fff" stroke-width="2" opacity=".45" stroke-linecap="round"/>`;
   return `<g transform="translate(${x} ${y}) scale(.92)"><g class="tepi">${isi}</g>${isi}</g>`;
 };
-const PANGGUNG = (function () {
-  const hati = function (x, y, s, r) { return `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="${HATI}"/>`; };
-  return '<svg class="panggung" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="hiasan">' + hati(340, 48, 3.4, 14) + hati(376, 84, 1.8, -10) + hati(290, 40, 1.5, -12) + '</g><g class="anggota">' +
-    [['#4a2f28', '#7a4bdc', '#fff'], ['#ff8fbe', '#fff', '#ff5fa8'], ['#2a2140', '#ffcf5c', '#7430e0'], ['#8d5cf0', '#2d1b52', '#ff9ccb'], ['#e9bd62', '#ff9ccb', '#fff'], ['#6aa7ea', '#fff', '#7430e0'], ['#8a5236', '#5a3a94', '#ffcf5c']]
-      .map(function (k, i) { return chibi(41 + i * 53, 172 + (i % 2) * 7, i, k[0], k[1], k[2]); }).join('') + '</g></svg>';
-})();
+const st = (x, y, k, r, isi) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><g class="tepi">${isi}</g>${isi}</g>`;
+const stiker = isi => `<g class="anggota">${isi}</g>`;
+const c = (x, y, r, f, o = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`;
+const awan = (x, y, s, f, o = 1) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${f}" opacity="${o}"><circle cx="0" cy="0" r="20"/><circle cx="26" cy="-13" r="27"/><circle cx="58" cy="-4" r="22"/><circle cx="80" cy="4" r="15"/><rect x="-20" y="0" width="115" height="20" rx="10"/></g>`;
+const hati = (x, y, s, f, r = 0, o = 1) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${f}" opacity="${o}" d="${HATI}"/>`;
+const bintang = (x, y, s, f) => `<path transform="translate(${x} ${y}) scale(${s})" fill="${f}" d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10z"/>`;
+const bunga = (x, y, s, f, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">` + [0, 72, 144, 216, 288].map(a => `<path transform="rotate(${a})" fill="${f}" d="M0 0C-9-5-8-16-2-17L0-14 2-17C8-16 9-5 0 0z"/>`).join('') + `<circle r="3.4" fill="#d9487d"/></g>`;
+const S = {
+  lampu: `<rect x="-6" y="18" width="12" height="36" rx="5" fill="#3b2466"/><rect x="-6" y="30" width="12" height="5" fill="#a77bf3"/><rect x="-11" y="13" width="22" height="9" rx="4" fill="#5a3a94"/><circle cy="-6" r="22" fill="#d9c6ff"/><circle cy="-6" r="22" fill="#fff" opacity=".35"/><path transform="translate(0 -6) scale(1.15)" fill="#8b4df0" d="${HATI}"/><path d="M-14-14c2-5 5-7 9-8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`,
+  kartu: w => `<rect x="-19" y="-27" width="38" height="54" rx="5" fill="#fff"/><rect x="-15.5" y="-23.5" width="31" height="39" rx="3" fill="${w}"/><path fill="#fff" d="M-15.5 4L4-23.500h8L-15.5 15.500z" opacity=".45"/><path transform="translate(0 -4) scale(.95)" fill="#fff" d="${HATI}"/><rect x="-10" y="19" width="20" height="3.5" rx="1.7" fill="${w}"/>`,
+  mik: `<path d="M-7 8h14l-3 38a4 4 0 0 1-8 0z" fill="#4a2f80"/><rect x="-11" y="2" width="22" height="8" rx="3" fill="#ffcf5c"/><circle cy="-12" r="17" fill="#b9a4e6"/><path d="M-15-20l28 16M-17-10l22 14M-8-27l24 14M8-27L-14-4M15-19L-6 4" stroke="#8a70c4" stroke-width="2" fill="none"/>`,
+  paus: `<path d="M-40 4c0-20 18-30 38-30 22 0 34 14 38 28 6-2 10-8 9-16 6 2 8 8 7 13 5-3 11-2 14 3-4 8-14 12-24 12-6 10-20 16-38 16-26 0-44-8-44-26z" fill="#8d5cf0"/><path d="M-39 10c14 6 40 7 56 3-6 11-20 17-32 17-16 0-23-8-24-20z" fill="#e5d6ff"/><circle cx="-22" cy="-2" r="3.2" fill="#26104a"/><circle cx="-14" cy="6" r="3.5" fill="#ff9cc6"/><path d="M-6-28c0-8-6-10-10-8M-6-28c0-8 6-10 10-8" fill="none" stroke="#6bb8ff" stroke-width="4" stroke-linecap="round"/>`,
+  balon: `<path d="M-37-17h74a12 12 0 0 1 12 12V5A12 12 0 0 1 37 17H-14L-26 29V17H-37A12 12 0 0 1-49 5V-5a12 12 0 0 1 12-12z" fill="#7430e0"/><text x="-7" y="8" text-anchor="middle" font-size="22" font-weight="700" font-family="'Noto Sans KR','Noto Sans CJK KR',sans-serif" fill="#fff" style="stroke:none">보라해</text><path transform="translate(35 0) scale(.75)" fill="#ff9ccb" d="${HATI}"/>`,
+  disko: `<path d="M0-60v34" stroke="#8a70c4" stroke-width="2.5"/><circle r="26" fill="#cdb9f7"/><path d="M-26 0h52M-22-13h44M-22 13h44M0-26v52M0-26c-17 12-17 40 0 52M0-26c17 12 17 40 0 52" fill="none" stroke="#fff" stroke-width="2"/><path d="M-10-12h9v11h-10zM2 2h11l-1 10H2zM-20 2h7l1 10h-7z" fill="#ff9ccb"/><path d="M2-12h10l1 11H2z" fill="#ffe08a"/>`,
+  piringan: `<circle r="27" fill="#2d1b52"/><circle r="21" fill="none" stroke="#5b4390" stroke-width="1.5"/><circle r="16" fill="none" stroke="#5b4390" stroke-width="1.5"/><circle r="11" fill="#ff8fbe"/><circle r="2.5" fill="#fff"/><path d="M-19-12A22 22 0 0 1-8-21" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>`,
+  kaset: `<rect x="-32" y="-21" width="64" height="42" rx="6" fill="#ff8fa3"/><rect x="-26" y="-15" width="52" height="22" rx="4" fill="#fff6ea"/><circle cx="-12" cy="-4" r="6" fill="#4a2f80"/><circle cx="12" cy="-4" r="6" fill="#4a2f80"/><circle cx="-12" cy="-4" r="2.2" fill="#fff"/><circle cx="12" cy="-4" r="2.2" fill="#fff"/><path d="M-18 21l4-9h28l4 9z" fill="#c9546c"/>`,
+  mentega: `<path d="M-34-4l14-14h54L20-4z" fill="#ffefa6"/><path d="M20-4l14-14v24L20 20z" fill="#f0b82e"/><rect x="-34" y="-4" width="54" height="24" rx="2" fill="#ffd34d"/><path transform="translate(-7 7) scale(.8)" fill="#ff7fb0" d="${HATI}"/>`,
+  headphone: `<path d="M-25 8v-6a25 25 0 0 1 50 0v6" fill="none" stroke="#7a4bdc" stroke-width="7" stroke-linecap="round"/><rect x="-33" y="2" width="15" height="26" rx="7" fill="#ff8fbe"/><rect x="18" y="2" width="15" height="26" rx="7" fill="#ff8fbe"/>`,
+  planet: `<circle r="19" fill="#a77bf3"/><path d="M-17-8c12 4 24 3 33-3M-18 5c12 5 25 4 36-2" stroke="#c9adfa" stroke-width="4" fill="none"/><path d="M-17 7C-34 16-34 21-24 19-8 16 22 2 31-9 37-17 30-18 17-9" fill="none" stroke="#ffd98a" stroke-width="4.5" stroke-linecap="round"/>`,
+  tujuh: `<path transform="scale(2.6)" fill="#8b4df0" d="${HATI}"/><text y="7" text-anchor="middle" font-size="25" font-weight="700" font-family="Outfit" fill="#fff">7</text>`
+};
+// Stiker untuk tema umum.
+const awanKecil = (x, y, s, o) => `<path transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity="${o}" d="M-34 14a13 13 0 0 1 2-26 20 20 0 0 1 37-6 16 16 0 0 1 25 10 11 11 0 0 1 2 22z"/>`;
+const kucing = (b, p, t) => `<path d="M-30-12L-28-40-10-28h20L28-40l2 28v24a26 26 0 0 1-26 26h-8a26 26 0 0 1-26-26z" fill="${b}"/><path d="M-24-30l1 12 8-7zM24-30l-1 12-8-7z" fill="#ffb3b0"/>${t ? `<path d="M-8-29h16l-3 12h-10zM-30-4l11 3-11 4zM30-4L19-1l11 4z" fill="${t}"/>` : ''}<ellipse cy="12" rx="14" ry="10" fill="${p}"/><circle cx="-13" cy="-2" r="3.4" fill="#3a2119"/><circle cx="13" cy="-2" r="3.4" fill="#3a2119"/><path d="M-3 6h6l-3 4z" fill="#e8747c"/><path d="M0 10c-1 5-7 5-8 1M0 10c1 5 7 5 8 1" fill="none" stroke="#3a2119" stroke-width="1.8" stroke-linecap="round"/><path d="M-20 8l-14-2M-20 13l-13 3M20 8l14-2M20 13l13 3" stroke="#3a2119" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>`;
+const tulip = (x, w, t) => `<g transform="translate(${x} 236)"><path d="M0 0V-${t}" stroke="#5ea86a" stroke-width="5"/><path d="M0-6C-20-14-22-34-20-44-6-36 0-24 0-6zM0-2C18-10 20-26 19-36 6-30 0-18 0-2z" fill="#79c283"/><path transform="translate(0 -${t})" d="M-17-26c6 1 10 5 12 9 1-6 3-10 5-13 2 3 4 7 5 13 2-4 6-8 12-9 3 20-3 34-17 34s-20-14-17-34z" fill="${w}"/><path transform="translate(0 -${t})" d="M-5-17c-2 9-1 17 5 25 6-8 7-16 5-25" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/></g>`;
+const U = {
+  cangkir: '<path d="M22-6h8a12 12 0 0 1 0 24h-8" fill="none" stroke="#fffaf2" stroke-width="7"/><path d="M-28-12h54v18a24 24 0 0 1-24 24h-6a24 24 0 0 1-24-24z" fill="#fffaf2"/><ellipse cx="-1" cy="-12" rx="27" ry="8" fill="#f0e2d0"/><ellipse cx="-1" cy="-11" rx="22" ry="5.500" fill="#8a5433"/><path d="M-28 2h54v6h-54z" fill="#e88f6c"/><path d="M-12-26c-5-6 5-9 0-16M2-26c-5-6 5-9 0-16M15-26c-5-6 5-9 0-16" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".9" style="stroke:#fff"/>',
+  kroisan: '<path d="M-42 12C-42-12-20-26 0-26S42-12 42 12c-9 6-17 2-21-6-10-7-32-7-42 0-4 8-12 12-21 6z" fill="#dd9a4f"/><path d="M-30-14c8 4 12 11 12 19M-12-25c5 7 6 17 5 26M12-25c-5 7-6 17-5 26M30-14c-8 4-12 11-12 19" fill="none" stroke="#b06f2d" stroke-width="3" stroke-linecap="round"/>',
+  kukis: '<circle r="26" fill="#e3ad6b"/><circle r="26" fill="none" stroke="#c98b48" stroke-width="3"/><g fill="#5c3420"><circle cx="-9" cy="-10" r="4.500"/><circle cx="8" cy="-13" r="3.500"/><circle cx="12" cy="4" r="4.500"/><circle cx="-13" cy="7" r="4"/><circle cx="0" cy="14" r="3.500"/><circle cx="0" cy="0" r="3"/></g>',
+  donat: '<circle r="28" fill="#e2ac6e"/><path d="M-26-2a26 26 0 0 1 52 0c0 8-6 5-9 11s-9 2-13 8-10-3-14-1-5-7-10-7-6-4-6-11z" fill="#f59fae"/><circle r="9" fill="#c98b48"/><circle r="6.500" fill="#fff4e6"/><path d="M-17-8l5-4M-4-18l6 1M12-14l3 5M18 0l-2 5M-14 8l5 2" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  perahu: '<path d="M-2-44v56" stroke="#8a5a3c" stroke-width="4"/><path d="M2-42C26-26 32-8 32 6H2z" fill="#fff"/><path d="M-6-32C-22-18-26-6-27 6h21z" fill="#ff9b85"/><path d="M-38 12h76c-4 14-12 20-22 20h-34c-10 0-16-8-20-20z" fill="#1d6f92"/><path d="M-35 18h70" stroke="#fff" stroke-width="3"/>',
+  bola: '<circle r="26" fill="#fff"/><path d="M0 0L-10-24A26 26 0 0 1 14-22zM0 0L26-4A26 26 0 0 1 18 19zM0 0L-6 25.500A26 26 0 0 1-25 7z" fill="#ff8a76"/><path d="M0 0L14-22A26 26 0 0 1 26-4zM0 0L18 19A26 26 0 0 1-6 25.500zM0 0L-25 7A26 26 0 0 1-10-24z" fill="#ffd66b" opacity=".9"/><circle r="5" fill="#fff"/>',
+  kerang: '<path d="M0 26L-8 20C-28 14-34-6-28-14S-14-26-10-24C-6-30 6-30 10-24c4-2 12 2 18 10S28 14 8 20z" fill="#ffc3b3"/><path d="M0 20L-20-10M0 20L-8-20M0 20L8-20M0 20L20-10" stroke="#f0907c" stroke-width="3" stroke-linecap="round"/>',
+  bintangLaut: '<path d="M0-30c5 0 7 14 11 18s19 4 20 9-12 11-14 16 5 18 1 21-13-7-18-7-14 10-18 7 3-16 1-21-16-11-14-16 16-5 20-9S-5-30 0-30z" fill="#ffb14e"/><g fill="#fff" opacity=".8"><circle cy="-14" r="2.500"/><circle cx="-12" cy="-2" r="2.500"/><circle cx="12" cy="-2" r="2.500"/><circle cx="-8" cy="13" r="2.500"/><circle cx="8" cy="13" r="2.500"/><circle r="2.500"/></g>',
+  payungPantai: '<path d="M0-30L10 52" stroke="#a87650" stroke-width="5" stroke-linecap="round"/><path d="M-46-2C-44-32-22-46-2-48 22-46 42-36 44-10z" fill="#fff"/><path d="M-46-2C-44-32-22-46-2-48-14-36-20-20-20-5zM44-10C42-36 22-46-2-48 10-38 18-24 20-8z" fill="#ff8a76"/>',
+  kupu: '<path d="M0-4C-8-26-32-26-30-8-29 4-12 6 0 0-12 4-22 18-10 22-2 24 0 10 0 2 0 10 2 24 10 22 22 18 12 4 0 0 12 6 29 4 30-8 32-26 8-26 0-4z" fill="#ffb84d"/><circle cx="-18" cy="-9" r="4" fill="#fff"/><circle cx="18" cy="-9" r="4" fill="#fff"/><path d="M0-8v26M0-8l-6-10M0-8l6-10" stroke="#4a3320" stroke-width="3" stroke-linecap="round"/>',
+  benang: '<circle r="26" fill="#f08d8d"/><path d="M-24-8C-10-20 10-22 22-12M-26 2C-10-10 14-12 26 0M-22 14C-8 0 12-2 24 10M-8-25c14 12 18 32 10 49M6-25C18-12 24 2 20 16" fill="none" stroke="#fbc0bb" stroke-width="3" stroke-linecap="round"/><path d="M20 18c10 8 18 2 26 8" fill="none" stroke="#f08d8d" stroke-width="4" stroke-linecap="round"/>',
+  ikan: '<path d="M-30 0C-20-18 8-18 20-2L36-16v32L20 2C8 18-20 18-30 0z" fill="#7fb6d6"/><circle cx="-16" cy="-3" r="3" fill="#23425a"/><path d="M-4-10c5 6 5 14 0 20M8-8c4 5 4 11 0 16" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round"/>',
+  payung: '<path d="M0-34V30a10 10 0 0 1-20 0" fill="none" stroke="#6b4a36" stroke-width="5" stroke-linecap="round"/><path d="M-46 0C-44-30-20-42 0-42S44-30 46 0C38-8 26-8 16 0 8-8-8-8-16 0-26-8-38-8-46 0z" fill="#ffc94d"/><path d="M-16 0C-14-20-8-34 0-42 8-34 14-20 16 0" fill="none" stroke="#e59f1f" stroke-width="3"/>',
+  sepatu: '<path d="M-28-34h20v32c10 2 14 6 14 16v8h-34zM6-30h20V0c10 2 14 6 14 16v8H6z" fill="#f07a6a"/><path d="M-28-34h20v8h-20zM6-30h20v8H6z" fill="#fff"/><path d="M-30 20H7v7h-37zM5 22h36v6H5z" fill="#a8443a"/>',
+  siput: '<path d="M-38 24c-2-10 4-16 12-14l8 6h40c8 0 10 8 6 8z" fill="#f4d3a6"/><path d="M-33 10l-4-14M-27 10l3-14" stroke="#f4d3a6" stroke-width="4" stroke-linecap="round"/><circle cx="6" cy="-2" r="22" fill="#7f9fd0"/><path d="M6-2a5 5 0 0 1 5 5 9 9 0 0 1-15-5 13 13 0 0 1 24-3" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>',
+  lentera: w => `<path d="M0-60v24" stroke="#ffd98a" stroke-width="2.500"/><circle cy="-34" r="5" fill="none" stroke="#ffd98a" stroke-width="3"/><path d="M-14-20L0-32l14 12z" fill="#e6a63a"/><path d="M-18-18h36l-5 38h-26z" fill="${w}"/><path d="M0-18v38M-18-18l31 38M18-18l-31 38" stroke="#fff" stroke-width="2" opacity=".55"/><circle r="7" fill="#fff3c4"/><path d="M-15 20h30v7h-30z" fill="#e6a63a"/>`,
+  ketupat: '<path d="M0-32L32 0 0 32-32 0z" fill="#b7d56a"/><path d="M-8-24L24 8M-16-16L16 16M-24-8L8 24M8-24L-24 8M16-16L-16 16M24-8L-8 24" stroke="#f3f7cf" stroke-width="4"/><path d="M-8 30l-5 20M0 32v20M8 30l5 20" stroke="#b7d56a" stroke-width="4" stroke-linecap="round"/>',
+  kurma: '<path d="M-36 4h72c-4 18-16 24-36 24S-32 22-36 4z" fill="#f5e9d2"/><path d="M-30 12h60" stroke="#e6a63a" stroke-width="4"/><g fill="#7a3f24"><ellipse cx="-18" cy="-2" rx="11" ry="8"/><ellipse cx="3" cy="-3" rx="11" ry="8"/><ellipse cx="21" cy="0" rx="10" ry="7"/><ellipse cx="-7" cy="-13" rx="11" ry="8"/><ellipse cx="12" cy="-13" rx="10" ry="7"/></g>',
+  payungGeulis: '<circle r="34" fill="#fff4dd"/><circle r="34" fill="none" stroke="#c4473c" stroke-width="5"/><g stroke="#d9a441" stroke-width="2"><path d="M0-32V32M-32 0H32M-23-23L23 23M23-23L-23 23"/></g><g fill="#c4473c"><circle cy="-19" r="5"/><circle cy="19" r="5"/><circle cx="-19" r="5"/><circle cx="19" r="5"/></g><circle r="6" fill="#d9a441"/>',
+  kipas: '<path d="M0 26L-42-8C-30-34 30-34 42-8z" fill="#f2c063"/><path d="M0 26L-42-8M0 26L-24-23M0 26V-28M0 26L24-23M0 26L42-8" stroke="#a4632a" stroke-width="2.500"/><path d="M-30-1C-18-18 18-18 30-1" fill="none" stroke="#fff" stroke-width="4"/><circle cy="26" r="5" fill="#8f3530"/>',
+  melati: '<g fill="#fff"><ellipse cy="-17" rx="10" ry="15"/><ellipse cy="-17" rx="10" ry="15" transform="rotate(72)"/><ellipse cy="-17" rx="10" ry="15" transform="rotate(144)"/><ellipse cy="-17" rx="10" ry="15" transform="rotate(216)"/><ellipse cy="-17" rx="10" ry="15" transform="rotate(288)"/></g><circle r="7" fill="#f0b860"/>',
+  bakul: '<path d="M-34-4h68l-8 32h-52z" fill="#c98a4b"/><path d="M-31 6h62M-29 16h58M-18-4l4 32M0-4v32M18-4l-4 32" stroke="#8f5b2a" stroke-width="2.500"/><path d="M-28-4C-26-24-10-30 0-30S26-24 28-4z" fill="#fffaf0"/>'
+};
+// Tema disimpan di HP ini saja. Warnanya di CSS (data-tema), gambarnya di sini.
+const TEMA = {
+  idola: ['Tujuh idola', () => { const h = (x, y, s, r) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="${HATI}"/>`; return '<g class="hiasan">' + h(340, 48, 3.4, 14) + h(376, 84, 1.8, -10) + h(290, 40, 1.5, -12) + '</g>' + stiker([['#4a2f28', '#7a4bdc', '#fff'], ['#ff8fbe', '#fff', '#ff5fa8'], ['#2a2140', '#ffcf5c', '#7430e0'], ['#8d5cf0', '#2d1b52', '#ff9ccb'], ['#e9bd62', '#ff9ccb', '#fff'], ['#6aa7ea', '#fff', '#7430e0'], ['#8a5236', '#5a3a94', '#ffcf5c']]
+    .map((k, i) => chibi(41 + i * 53, 172 + (i % 2) * 7, i, k[0], k[1], k[2])).join('')); }],
+  awan: ['Awan senja', () => (c(352, 52, 30, '#fff3e0') + bintang(240, 34, .8, '#fff') + bintang(290, 62, .6, '#fff') + awan(-10, 206, 1.25, '#fff', .7) + awan(120, 222, 1.3, '#fff', .85) + awan(270, 214, 1.5, '#fff', .95) + '<rect y="232" width="400" height="30" fill="#fff"/>') + stiker(st(330, 172, .95, -6, S.paus) + st(196, 176, .92, -4, S.balon) + st(52, 174, .95, -14, S.lampu) + st(106, 188, .85, 12, S.kartu('#ff9ccb')))],
+  lilac: ['Lilac polos', () => (hati(352, 64, 5.5, '#cdb6f6', 14) + st(348, 62, .8, 10, S.tujuh)) + stiker(st(52, 176, .9, -14, S.lampu) + st(118, 186, .95, -8, S.kartu('#b594f5')) + st(150, 188, .95, 9, S.kartu('#ff9ccb')) + st(232, 180, .92, -3, S.balon) + st(340, 176, .95, 24, S.mik))],
+  bunga: ['Bunga musim semi', () => ('<path d="M410 12C360 20 330 34 300 34M356 22c-6 20-2 34 8 50" fill="none" stroke="#8a5a52" stroke-width="5" stroke-linecap="round"/>' + bunga(330, 32, 1.4, '#ff9dbf', 10) + bunga(296, 36, 1.1, '#fff', 40) + bunga(362, 72, 1.35, '#ff9dbf', 20) + bunga(368, 24, 1.3, '#fff', 0) + bunga(390, 54, 1.1, '#fff', 30)
+     + [[20, 150, 20], [94, 150, 70], [168, 146, 120], [262, 152, 10], [384, 150, 80]].map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="7" ry="4" fill="#ff9dbf" transform="rotate(${p[2]} ${p[0]} ${p[1]})"/>`).join('')) + stiker(st(54, 178, .9, -14, S.lampu) + st(118, 188, .92, 8, S.kartu('#c9a8ff')) + st(204, 180, .92, -3, S.balon) + st(292, 186, .95, 6, S.headphone) + st(356, 188, .92, -9, S.kartu('#ff9ccb')))],
+  malam: ['Malam berbintang', () => ('<path d="M352 24a28 28 0 1 0 27 34 24 24 0 1 1-27-34z" fill="#fff1c9"/>' + [[214, 34, .8], [262, 56, .6], [296, 32, .7], [100, 150, .7], [262, 150, .8], [384, 128, .7], [18, 150, .6]].map(p => bintang(p[0], p[1], p[2], '#fff1c9')).join('') + '<path d="M0 214C60 178 110 190 160 208s120-34 240-14v66H0z" fill="#3b2c83"/>'
+     + '') + stiker(c(54, 170, 44, '#d9c6ff', .22) + st(54, 178, .9, -14, S.lampu) + st(134, 178, .95, 0, S.planet) + st(226, 182, .85, -5, S.paus) + st(334, 176, .92, 22, S.mik))],
+  retro: ['Retro pastel', () => ([[112, '#c9b3f2'], [92, '#ffb0bd'], [72, '#ffd58c'], [52, '#a9dfd0'], [32, '#fff3e6']].map(p => c(200, 240, p[0], p[1])).join('')) + st(350, 56, .92, 0, S.disko) + stiker(st(50, 186, .95, -8, S.kaset) + st(122, 188, .92, 9, S.kartu('#b594f5')) + st(200, 192, .95, 0, S.piringan) + st(280, 178, .9, 18, S.mik) + st(350, 178, .9, 12, S.lampu))],
+  mentega: ['Kuning mentega', () => ('<rect width="400" height="260" fill="#fff0b8"/><path d="M0 0h400v128c-10 0-12-14-26-14s-14 42-34 42-16-30-34-30-14 18-30 18-18-14-34-14-14 38-34 38-18-30-36-30-16 14-32 14-16-18-34-18-14 28-32 28-16-22-32-22-14 12-26 12S6 144 0 144z" fill="#ffd95e"/>' + hati(330, 52, 2.6, '#ff9cc0', 14) + hati(368, 78, 1.5, '#fff', -12) + hati(284, 46, 1.2, '#fff', -10)) + stiker(st(54, 190, .98, -5, S.mentega) + st(122, 184, .88, 10, S.lampu) + st(214, 186, .92, -3, S.balon) + st(300, 190, .9, 0, S.piringan) + st(358, 188, .92, 9, S.kartu('#b594f5')))],
+  kopi: ['Kopi dan roti', () => c(350, 62, 46, '#dcc3a6') + [[322, 44, 20], [356, 74, -30], [374, 40, 60], [286, 66, -15]].map(p => `<g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})"><ellipse rx="9" ry="13" fill="#7a4a2e"/><path d="M1-12c-6 8 5 14-1 24" stroke="#ead9c5" stroke-width="2.500" fill="none"/></g>`).join('') + '<path d="M0 222h400v40H0z" fill="#c99f77"/><path d="M0 222h400" stroke="#b38558" stroke-width="4"/>' + stiker(st(62, 192, 1, 0, U.cangkir) + st(158, 196, .95, -4, U.kroisan) + st(246, 194, .95, 0, U.kukis) + st(330, 192, 1, 8, U.donat)), '🤎'],
+  pantai: ['Pantai pagi', () => c(344, 60, 32, '#fff2b8') + c(344, 60, 48, '#fff2b8', .35) + awanKecil(262, 50, .8, .8) + '<path d="M0 158c26-12 44-12 66 0s44 12 68 0 44-12 66 0 44 12 68 0 44-12 66 0 44 12 66 0v104H0z" fill="#6cc3de"/><path d="M0 182c26-10 44-10 66 0s44 10 68 0 44-10 66 0 44 10 68 0 44-10 66 0 44 10 66 0v80H0z" fill="#a9e0ee"/><path d="M0 214c80-20 180-16 400 2v46H0z" fill="#fbe2b0"/>' + stiker(st(58, 176, .92, 0, U.payungPantai) + st(148, 164, .9, -3, U.perahu) + st(226, 202, .85, 0, U.bola) + st(294, 206, .8, -8, U.kerang) + st(354, 204, .8, 10, U.bintangLaut)), '💙'],
+  tulip: ['Kebun tulip', () => awanKecil(336, 56, 1.15, .95) + awanKecil(264, 84, .65, .8) + '<path d="M0 206c70-22 130-18 200-4s140 6 200-8v68H0z" fill="#bfe3b4"/>' + stiker([[30, '#ff8fa0', 44], [76, '#ffd25e', 60], [120, '#ff8fa0', 40], [204, '#fff', 58], [248, '#ff9fc0', 42], [334, '#ffd25e', 48], [376, '#ff8fa0', 62]].map(p => tulip(p[0], p[1], p[2])).join('') + st(160, 156, .85, -12, U.kupu) + st(292, 164, .7, 14, U.kupu)), '🌷'],
+  kucing: ['Kucing manis', () => [[340, 58, 1.3, 14], [290, 40, .8, -14], [376, 92, .8, 24]].map(p => `<g fill="#ffbf98" transform="translate(${p[0]} ${p[1]}) scale(${p[2]}) rotate(${p[3]})"><ellipse cy="7" rx="13" ry="10"/><circle cx="-14" cy="-6" r="5.500"/><circle cx="-5" cy="-13" r="5.500"/><circle cx="6" cy="-13" r="5.500"/><circle cx="15" cy="-6" r="5.500"/></g>`).join('') + '<path d="M0 222h400v40H0z" fill="#ffc6a1"/>' + stiker(st(50, 192, .98, -3, kucing('#f3a25f', '#fff3e6', '#d97f38')) + st(128, 194, .95, 3, kucing('#fffaf4', '#fff', '')) + st(204, 200, .8, 0, U.benang) + st(280, 192, .98, -2, kucing('#6b5a55', '#f3e6de', '')) + st(356, 194, .95, 4, kucing('#fff3e2', '#fff', '#e8a45c'))), '🧡'],
+  hujan: ['Hari hujan', () => awanKecil(330, 52, 1.5, .95) + awanKecil(258, 74, .8, .75) + [[286, 104], [318, 96], [350, 106], [382, 94], [40, 142], [120, 134], [190, 146], [262, 150], [344, 146]].map(p => `<path transform="translate(${p[0]} ${p[1]})" d="M0-9C5-1 6 2 6 4a6 6 0 0 1-12 0c0-2 1-5 6-13z" fill="#7ea6d8"/>`).join('') + '<path d="M0 218h400v44H0z" fill="#a9bfd9"/><ellipse cx="210" cy="232" rx="60" ry="8" fill="#d6e4f3"/><ellipse cx="60" cy="240" rx="40" ry="6" fill="#d6e4f3"/>' + stiker(st(66, 184, .98, -10, U.payung) + st(166, 196, .92, 0, U.sepatu) + st(258, 196, .95, 0, U.siput) + st(346, 192, .95, 0, U.cangkir)), '💛'],
+  ramadan: ['Malam Ramadan', () => '<path d="M352 24a28 28 0 1 0 27 34 24 24 0 1 1-27-34z" fill="#ffe6a3"/>' + [[222, 32, .7], [268, 60, .6], [300, 30, .8], [386, 108, .6], [20, 142, .6], [120, 138, .5]].map(p => bintang(p[0], p[1], p[2], '#ffe6a3')).join('') + '<path d="M0 262v-52h34v-22c0-12 14-16 22-30 8 14 22 18 22 30v22h40v-40h8v-24l6-12 6 12v24h8v40h26c0-34 34-40 46-66 12 26 46 32 46 66h26v-40h8v-24l6-12 6 12v24h8v40h30v-20c0-12 14-16 22-30 8 14 22 18 22 30v20h14v52z" fill="#0f2145" opacity=".55"/>' + stiker(st(56, 180, .95, 0, U.lentera('#ff9b6a')) + st(144, 184, .95, 6, U.ketupat) + st(240, 200, .98, 0, U.kurma) + st(334, 180, .95, 0, U.lentera('#6fb6d9'))), '🌙'],
+  batik: ['Batik kawung', () => { let o = ''; for (let y = 0; y < 5; y++) for (let x = 0; x < 7; x++) o += `<g transform="translate(${x * 64 + 8} ${y * 64 + 4})"><ellipse cx="-16" cy="-16" rx="21" ry="11" transform="rotate(45 -16 -16)"/><ellipse cx="16" cy="-16" rx="21" ry="11" transform="rotate(-45 16 -16)"/><ellipse cx="-16" cy="16" rx="21" ry="11" transform="rotate(-45 -16 16)"/><ellipse cx="16" cy="16" rx="21" ry="11" transform="rotate(45 16 16)"/></g>`; return '<g fill="#f0b860" opacity=".13">' + o + '</g><path d="M0 226h400v36H0z" fill="#5a1f1c"/><path d="M0 226h400" stroke="#f0b860" stroke-width="4"/>' + stiker(st(56, 184, .98, 0, U.payungGeulis) + st(144, 196, .95, 0, U.bakul) + st(214, 200, .85, 12, U.melati) + st(284, 192, .98, 4, U.kipas) + st(356, 200, .85, -10, U.melati)); }, '🤎'],
+  polos: ['Putih polos', () => [[150, .05], [112, .06], [76, .08], [42, .12]].map(p => c(372, 262, p[0], '#ff8a7a', p[1])).join(''), '🤍']
+};
+const temaKini = function () { const t = ambil('tema'); return TEMA[t] ? t : 'kucing'; };
+const gambarTema = function (t) { return '<svg class="panggung" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + TEMA[t][1]() + '</svg>'; };
+const hatiTema = function () { return TEMA[temaKini()][2] || '💜'; };
+const panggung = function () { return gambarTema(temaKini()); };
+function terapkanTema() {
+  document.documentElement.dataset.tema = temaKini();
+  const m = $('meta[name=theme-color]'); if (m) m.content = (getComputedStyle(document.documentElement).getPropertyValue('--kepala').match(/#\w{6}/) || ['#c4a5f6'])[0];
+}
+function lembarTema() {
+  const kini = temaKini();
+  buka('Tema', '<div class="tema">' + Object.keys(TEMA).map(function (k) {
+    return '<button type="button" data-aksi="pilihTema" data-v="' + k + '" aria-pressed="' + (k === kini) + '"><span class="cuplik" data-tema="' + k + '">' + gambarTema(k) + '</span><b>' + TEMA[k][0] + '</b></button>'; }).join('') + '</div>' +
+    '<p class="redup" style="margin-top:12px">Tema hanya tersimpan di HP ini.</p>');
+}
+function pakaiTema(k) {
+  simpan('tema', k); terapkanTema(); gambar();
+  const y = $('.badan').scrollTop; lembarTema(); $('.badan').scrollTop = y;
+}
+
 function taburHati() {
   for (let i = 0; i < 7; i++) {
     const d = document.createElement('div');
@@ -356,7 +605,7 @@ function kirimJauh(fungsi, arg) {
 }
 function gambarAlamat(salah) {
   D = null; $('#nav').hidden = true;
-  app.innerHTML = '<div class="pintu">' + PANGGUNG + '<form id="alamat"><h1>Keuanganku</h1><p>Tempel tautan aplikasi dari Apps Script (berakhiran /exec). Cukup sekali.</p>' +
+  app.innerHTML = '<div class="pintu">' + panggung() + '<form id="alamat"><h1>UangKu</h1><p>Tempel tautan aplikasi dari Apps Script (berakhiran /exec). Cukup sekali.</p>' +
     '<input class="alamat" id="tautan" type="url" autocomplete="off" aria-label="Tautan aplikasi" placeholder="https://script.google.com/…/exec" required><button class="tbl">Lanjut</button><p class="salah" role="alert">' + esc(salah) + '</p></form></div>';
 }
 function server(fungsi) {
@@ -369,7 +618,7 @@ function server(fungsi) {
     } else kirimJauh(fungsi, arg).then(ok, gagal);
   }).catch(function (e) {
     const p = String(e && e.message || e).replace(/^(Error|Exception): /, '');
-    if (p.indexOf('PERLU_MASUK') >= 0) { simpan('token', null); tutup(); gambarMasuk(); throw new Error('Silakan masukkan PIN lagi.'); }
+    if (p.indexOf('PERLU_MASUK') >= 0) { simpan('token', null); tutup(); gambarMasuk(); throw new Error('Silakan masuk lagi.'); }
     throw new Error(/NetworkError|HTTP|connection/i.test(p) ? 'Tidak tersambung. Periksa internet lalu coba lagi.' : p);
   }).finally(function () { if (!--sibuk) $('#muat').hidden = true; });
 }
@@ -409,13 +658,13 @@ function barisTrx(t) {
 }
 /** Mutasi satu dompet, semua bulan. Dibaca dari server karena layar lain hanya memegang satu bulan. */
 let mutasiKini = null;
-function lembarMutasi(nama) {
+function lembarMutasi(nama, contoh) {
   const d = D.dompet.find(function (x) { return x.nama === nama; });
   if (!d) return;
   buka(d.ikon + ' ' + d.nama, '<p class="redup">Saldo sekarang</p>' + besar(d.saldo) + '<button type="button" class="tautan" style="padding-inline:0" data-aksi="ubahDompet">✏️ Ubah nama atau sembunyikan</button><div id="mutasi" style="margin-top:12px"><p class="redup" role="status">Memuat mutasi…</p></div>');
   F = { form: 'mutasi', nama: nama };
   const f = F;
-  api('mutasi', { dompet: nama }).then(function (h) {
+  const tampil = function (h) {
     if (F !== f) return;
     mutasiKini = h;
     let bln = '', isi = '';
@@ -432,7 +681,9 @@ function lembarMutasi(nama) {
     });
     $('#mutasi').innerHTML = (isi || kosong('Belum ada mutasi', 'Uang masuk dan keluar dompet ini akan tampil di sini.')) +
       (h.total > h.transaksi.length ? '<p class="redup" style="margin-top:12px">Menampilkan ' + h.transaksi.length + ' mutasi terbaru dari ' + h.total + '.</p>' : '<div class="info"><div><span class="redup">Saldo awal</span><span class="angka">' + rp(h.saldoAwal) + '</span></div></div>');
-  }).catch(function (e) { if (F === f) $('#mutasi').innerHTML = '<p class="salah" role="alert">' + esc(e.message) + '</p><button type="button" class="tautan" data-aksi="mutasi" data-v="' + esc(nama) + '">Coba lagi</button>'; });
+  };
+  if (contoh) return tampil(contoh);
+  api('mutasi', { dompet: nama }).then(tampil).catch(function (e) { if (F === f) $('#mutasi').innerHTML = '<p class="salah" role="alert">' + esc(e.message) + '</p><button type="button" class="tautan" data-aksi="mutasi" data-v="' + esc(nama) + '">Coba lagi</button>'; });
 }
 function daftarTrx(l) {
   let h = '', tgl = '';
@@ -479,8 +730,8 @@ function beranda() {
   const kartu = function (l) { return '<div class="dompet">' + l.map(function (d) { return '<button class="foto" data-aksi="mutasi" data-v="' + esc(d.nama) + '" aria-label="Lihat mutasi ' + esc(d.nama) + ', saldo ' + rp(d.saldo) + '"><i>' + esc(d.ikon) + '</i><span>' + esc(d.nama) + '</span><b class="angka">' + rp(d.saldo) + '</b></button>'; }).join('') + '</div></section>'; };
   const ang = perKategori().filter(function (k) { return k.aktif && k.anggaran > 0; })
     .sort(function (a, b) { return b.pakai / b.anggaran - a.pakai / a.anggaran; });
-  return '<div class="kepala utama">' + PANGGUNG + '<p class="sapa">Halo, ' + esc(D.pengaturan.pencatat[0]) + '! 💜</p>' +
-    '<p class="redup" style="margin-top:14px">Total saldo</p>' + besar(dompet.reduce(function (a, d) { return a + d.saldo; }, sembunyi)) +
+  return '<div class="kepala utama">' + panggung() + '<div class="atas"><p class="sapa">Halo, ' + esc(D.pengaturan.pencatat[0]) + '! ' + hatiTema() + '</p><button class="wajah" data-aksi="profil" aria-label="Profil saya">' + isiWajah() + '</button></div>' +
+    '<p class="redup" style="margin-top:0">Total saldo</p>' + besar(dompet.reduce(function (a, d) { return a + d.saldo; }, sembunyi)) +
     (sembunyi ? '<p class="redup">Termasuk ' + rp(sembunyi) + ' di dompet yang disembunyikan</p>' : '') +
     '</div><div class="ringkas">' + pilihBulan() + '<div class="dua"><div><span class="redup" style="--w:var(--masuk)">Pemasukan</span><b class="angka" style="--n:' + rp(m).length + '">' + rp(m) + '</b></div><div><span class="redup" style="--w:var(--keluar)">Pengeluaran</span><b class="angka" style="--n:' + rp(k).length + '">' + rp(k) + '</b></div></div><div class="baris"><span>' + (m >= k ? 'Sisa bulan ini' : 'Kurang bulan ini') + '</span><b class="angka">' + rp(m - k) + '</b></div></div>' +
     '<section class="polos"><div class="baris"><h2>Saldo dompet</h2></div>' + kartu(dompet) +
@@ -517,7 +768,7 @@ function ringkasUtang() {
 }
 function utang() {
   const l = urutUtang(D.utang.filter(function (u) { return u.jenis === jenisUtang; })), p = jenisUtang === PIUTANG;
-  return '<div class="kepala utama">' + PANGGUNG + '<div class="kembali"><button data-ke="beranda" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p class="sapa">Utang piutang</p></div></div>' +
+  return '<div class="kepala utama">' + panggung() + '<div class="kembali"><button data-ke="beranda" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p class="sapa">Utang piutang</p></div></div>' +
     '<div class="dua"><div><span class="redup" style="--w:var(--masuk)">Piutang kita</span><b class="angka" style="--n:' + rp(totalUtang(PIUTANG)).length + '">' + rp(totalUtang(PIUTANG)) + '</b></div><div><span class="redup" style="--w:var(--keluar)">Utang kita</span><b class="angka" style="--n:' + rp(totalUtang(UTANG)).length + '">' + rp(totalUtang(UTANG)) + '</b></div></div>' +
     '<section class="polos"><div class="ruas" style="background:var(--kartu)">' + [PIUTANG, UTANG].map(function (j) {
       return '<button data-aksi="jenisUtang" data-v="' + j + '" aria-pressed="' + (j === jenisUtang) + '">' + j + '</button>'; }).join('') + '</div>' +
@@ -608,7 +859,7 @@ function hapusUP(aksi, id, teks) {
 }
 
 function riwayat() {
-  return '<div class="kepala">' + PANGGUNG + '<p class="sapa">Riwayat</p>' + pilihBulan() + '</div><section class="polos" style="padding-top:2px"><input id="kata" type="search" placeholder="Cari di semua bulan" aria-label="Cari transaksi" value="' + esc(kata) + '">' +
+  return '<div class="kepala">' + panggung() + '<p class="sapa">Riwayat</p>' + pilihBulan() + '</div><section class="polos" style="padding-top:2px"><input id="kata" type="search" placeholder="Cari di semua bulan" aria-label="Cari transaksi" value="' + esc(kata) + '">' +
     '<div class="cip geser" style="margin-top:12px">' + [['', 'Semua'], [KELUAR, KELUAR], [MASUK, MASUK], [TRANSFER, TRANSFER], [UP, 'Utang piutang']].map(function (f) {
       return '<button data-aksi="filter" data-v="' + f[0] + '" aria-pressed="' + (filter === f[0]) + '">' + f[1] + '</button>'; }).join('') + '</div><div id="hasil">' + isiRiwayat() + '</div></section>';
 }
@@ -628,7 +879,7 @@ function laporan() {
   const maks = Math.max.apply(null, D.tren.map(function (t) { return Math.max(t.masuk, t.keluar); }).concat(1));
   const p = D.tren.find(function (t) { return t.bulan === bulanPilih; }) || D.tren[5];
   const terbesar = pakai.length ? pakai[0].pakai : 1;
-  return '<div class="kepala">' + PANGGUNG + '<p class="sapa">Laporan</p>' + pilihBulan() + '</div>' +
+  return '<div class="kepala">' + panggung() + '<p class="sapa">Laporan</p>' + pilihBulan() + '</div>' +
     '<section><h2>Arus uang 6 bulan</h2><div class="leg"><span style="--w:var(--masuk)">Pemasukan</span><span style="--w:var(--keluar)">Pengeluaran</span></div><div class="tren">' +
     D.tren.map(function (t) {
       return '<button data-aksi="tren" data-v="' + t.bulan + '" aria-pressed="' + (t === p) + '" aria-label="' + namaBulan(t.bulan) + ', pemasukan ' + rp(t.masuk) + ', pengeluaran ' + rp(t.keluar) + '"><i style="background:var(--masuk);height:' +
@@ -656,21 +907,60 @@ function atur() {
         return (d.masukTotal === false) !== tab ? '' : '<button class="pilihan" data-aksi="dompet" data-i="' + i + '"><span class="ikon">' + esc(d.ikon) + '</span><span><b>' + esc(d.nama) + '</b><span class="redup">' + (d.aktif ? 'Saldo awal ' + rp(d.saldoAwal) : '🙈 Disembunyikan') +
           '</span></span><span class="angka">' + rp(d.saldo) + '</span></button>'; }).join('') + '</section>';
   };
-  return '<div class="kepala">' + PANGGUNG + '<h1 style="font-size:28px">Atur</h1><p class="redup">' + esc(D.pengaturan.keluarga) + '</p></div>' +
-    '<section><button class="pilihan" data-aksi="keluarga"><span class="ikon">💜</span><span><b>Nama panggilan</b><span class="redup">' + esc(D.pengaturan.pencatat[0]) + '</span></span></button>' +
-    '<button class="pilihan" data-aksi="pin"><span class="ikon">🔒</span><span><b>Ganti PIN</b><span class="redup">HP lain harus masuk ulang</span></span></button>' +
-    '<button class="pilihan" role="switch" aria-checked="' + D.strukAktif + '" data-aksi="sakelarStruk"><span class="ikon">📷</span><span><b>Foto struk</b><span class="redup">' +
-    (D.strukAktif ? 'Nyala. Foto dikirim ke Google Gemini untuk dibaca' : D.strukAdaKunci ? 'Mati. Tidak ada foto yang dikirim' : 'Mati. Kunci belum dipasang') + '</span></span><span class="sakelar"></span></button></section>' +
-    kelompokDompet(false) + kelompokDompet(true) + kat(KELUAR) + kat(MASUK) +
-    '<section class="polos"><button class="tbl dua-warna" data-aksi="keluar">Keluar dari HP ini</button></section>';
+  return '<div class="kepala">' + panggung() + '<h1 style="font-size:28px">Atur</h1><p class="redup">' + esc(D.pengaturan.keluarga) + '</p></div>' +
+    '<section><button class="pilihan" data-aksi="profil"><span class="ikon">👤</span><span><b>Profil saya</b><span class="redup">' + esc(D.saya.nama) + (D.saya.admin ? ', admin' : '') + '</span></span></button>' +
+    '<button class="pilihan" data-aksi="tema"><span class="ikon">🎨</span><span><b>Tema</b><span class="redup">' + TEMA[temaKini()][0] + '</span></span></button>' +
+    (D.saya.pengelola ? '<button class="pilihan" role="switch" aria-checked="' + D.strukAktif + '" data-aksi="sakelarStruk"><span class="ikon">📷</span><span><b>Foto struk</b><span class="redup">' +
+    (D.strukAktif ? 'Nyala. Foto dikirim ke Google Gemini untuk dibaca' : D.strukAdaKunci ? 'Mati. Tidak ada foto yang dikirim' : 'Mati. Kunci belum dipasang') + '</span></span><span class="sakelar"></span></button>' : '') + '</section>' + bagianPengguna() +
+    kelompokDompet(false) + kelompokDompet(true) + kat(KELUAR) + kat(MASUK);
 }
 
+/** Nama akun yang ditinggalkan sementara saat memilih Ganti akun. Akun itu baru dilepas setelah akun lain berhasil masuk. */
+let kembaliKe = '';
 function gambarMasuk(salah) {
+  if (!ambil('token')) kembaliKe = '';
   if (!DI_APPSCRIPT && !ambil('server')) return gambarAlamat(salah);
-  D = null; $('#nav').hidden = true;
-  app.innerHTML = '<div class="pintu">' + PANGGUNG + '<form id="masuk"><h1>Keuanganku</h1><p>Masukkan PIN untuk membuka catatan. 💜</p>' +
-    '<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" aria-label="PIN" required>' +
-    '<button class="tbl">Buka</button>' + (DI_APPSCRIPT ? '' : '<button type="button" class="tautan" data-aksi="gantiAlamat">Ganti alamat</button>') + '<p class="salah" role="alert">' + esc(salah) + '</p></form></div>';
+  // Jawaban untuk orang sebelumnya yang datang terlambat tidak boleh muncul di akun berikutnya.
+  D = null; urutMuat++; urutCari++; filter = ''; kata = ''; hasilCari = null; mutasiKini = null; jenisUtang = PIUTANG; bulan = hariIni().slice(0, 7); pesan.hidden = true;
+  $('#nav').hidden = true;
+  app.innerHTML = '<div class="pintu">' + panggung() + '<form id="masuk"><h1>UangKu</h1><p>Masuk untuk membuka catatanmu. ' + hatiTema() + '</p>' +
+    '<input id="namaMasuk" class="nama" autocomplete="username" autocapitalize="words" maxlength="40" aria-label="Nama" placeholder="Nama" value="' + esc(kembaliKe ? '' : ambil('nama') || '') + '" required>' +
+    '<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" aria-label="PIN" placeholder="PIN" required>' +
+    '<button class="tbl">Buka</button>' + (kembaliKe ? '<button type="button" class="tautan" data-aksi="batalGanti">Kembali ke akun ' + esc(kembaliKe) + '</button>' : '') + '<p class="daftar">Belum punya akun? <button type="button" data-aksi="daftar">Daftar di sini</button></p>' + (PLAYLIST ? '<a class="tautan videoMasuk" href="' + esc(PLAYLIST) + '">▶ Tonton video panduan</a>' : '') + (DI_APPSCRIPT ? '' : '<button type="button" class="tautan" data-aksi="gantiAlamat">Ganti alamat</button>') + '<p class="salah" role="alert">' + esc(salah) + '</p></form></div>';
+}
+
+/** Mendaftar sendiri. Akunnya langsung aktif dan langsung masuk. */
+function gambarDaftar() {
+  const pin = 'type="password" inputmode="numeric" autocomplete="new-password" maxlength="12" required';
+  app.innerHTML = '<div class="pintu">' + panggung() + '<form id="daftar" novalidate><h1>Daftar</h1><p>Buat akunmu sendiri. Nomor WhatsApp hanya bisa dilihat admin.</p>' +
+    '<input id="namaDaftar" class="nama" autocomplete="username" autocapitalize="words" maxlength="40" aria-label="Nama" placeholder="Nama" required>' +
+    '<input id="waDaftar" class="nama" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-label="Nomor WhatsApp aktif" placeholder="No. WhatsApp aktif" required>' +
+    '<input id="pinDaftar" ' + pin + ' aria-label="PIN, 6 sampai 12 angka" placeholder="PIN (6-12 angka)"><input id="ulangDaftar" ' + pin + ' aria-label="Ulangi PIN" placeholder="Ulangi PIN"><p class="salah" role="alert"></p>' +
+    '<button class="tbl">Daftar</button><button type="button" class="tautan" data-aksi="keMasuk">Sudah punya akun? Masuk</button></form></div>';
+  scrollTo(0, 0);
+}
+/** Setelah masuk atau mendaftar: simpan tanda masuk, lalu buka Beranda. */
+function bukaAkun(r) { layar = 'beranda'; kembaliKe = ''; simpan('nama', r.nama); simpan('token', r.token); app.innerHTML = '<section><p class="redup">Membuka catatan…</p></section>'; return muat(); }
+function kirimDaftar(form) {
+  const tombol = form.querySelector('.tbl'), gagal = function (p) { form.querySelector('.salah').textContent = p; }, nama = nilai('namaDaftar').trim(), wa = nilai('waDaftar').trim(), pin = nilai('pinDaftar');
+  if (tombol.disabled) return;
+  if (!nama) return gagal('Isi namamu dulu.');
+  if (!wa) return gagal('Nomor WhatsApp wajib diisi.');
+  if (wa.replace(/\D/g, '').length < 10) return gagal('Nomor WhatsApp belum benar. Contoh: 081234567890.');
+  if (!/^\d{6,12}$/.test(pin)) return gagal('PIN harus 6 sampai 12 angka.');
+  if (pin !== nilai('ulangDaftar')) return gagal('Kedua PIN belum sama.');
+  gagal(''); tombol.disabled = true; tombol.textContent = 'Membuat akun…';
+  server('daftar', nama, wa, pin).then(bukaAkun).catch(function (e) { if (!form.isConnected) return gambarMasuk(e.message); tombol.disabled = false; tombol.textContent = 'Daftar'; gagal(e.message); });
+}
+
+/** Daftar pengguna hanya dikirim server kepada admin. Sebelum ada admin, akun pertama melihat tombol membuatnya. */
+function bagianPengguna() {
+  if (!D.adaAdmin) return !D.saya.pengelola ? '' : '<section><button class="pilihan" data-aksi="buatAdmin"><span class="ikon">👑</span><span><b>Buat akun admin</b><span class="redup">Hanya sekali. Admin bisa menambah pengguna</span></span></button></section>';
+  if (!D.saya.admin) return '';
+  return '<section><div class="baris"><h2>Pengguna</h2><button class="tautan" data-aksi="penggunaBaru">+ Tambah pengguna</button></div><p class="redup">Setiap orang hanya melihat catatannya sendiri di aplikasi.</p>' + D.pengguna.map(function (p) {
+    const isi = '<span class="ikon">' + (p.admin ? '👑' : p.aktif ? '👤' : '🔒') + '</span><span><b>' + esc(p.nama) + '</b><span class="redup">' + (p.admin ? 'Admin' : p.aktif ? (p.wa ? 'WhatsApp +' + esc(p.wa) : 'Bisa masuk') : 'Ditutup, tidak bisa masuk') + '</span></span>';
+    return p.id === D.saya.id ? '<div class="pilihan">' + isi + '</div>' : '<button class="pilihan" data-aksi="pengguna" data-id="' + esc(p.id) + '">' + isi + '</button>';
+  }).join('') + '</section>';
 }
 
 /* ---------- lembar ---------- */
@@ -768,11 +1058,11 @@ function panelStruk() {
   return '<label class="struk"><span>📷</span><span><b>Foto struk</b><span class="redup">Isian terisi otomatis, Anda tinggal memeriksa</span></span><input type="file" id="foto" accept="image/*"></label>';
 }
 /** Mengecilkan foto di HP supaya cepat terkirim. */
-function kecilkan(berkas) {
+function kecilkan(berkas, batas) {
   return new Promise(function (ok, gagal) {
     const url = URL.createObjectURL(berkas), img = new Image();
     img.onload = function () {
-      const s = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      const s = Math.min(1, (batas || 1800) / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
       const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .82));
@@ -896,14 +1186,85 @@ function sembunyikanDompet() {
   yakin('Sembunyikan ' + d.nama + '?', d.saldo, [], function () { simpanAktif(false, d.nama + ' disembunyikan.'); }, { ya: 'Sembunyikan',
     ket: 'Tidak tampil lagi di Beranda dan saat mencatat. Catatan lamanya tetap ada, dan bisa ditampilkan lagi dari menu Atur.' + (d.saldo && jenis === 'dompet' ? ' Saldonya masih ada dan tetap dihitung di Total saldo. Pindahkan lewat Transfer kalau uangnya sudah tidak di sini.' : '') });
 }
+/** Foto profil, atau huruf pertama nama selama belum ada foto. */
+function isiWajah() { return D.saya.foto ? '<img alt="" src="' + esc(D.saya.foto) + '">' : esc((Array.from(D.saya.nama)[0] || '').toUpperCase()); }
+/** Geser dan zoom sebelum dipasang. A.x dan A.y = titik foto (0 sampai 1) yang berada di tengah lingkaran. */
+let A = null;
+function aturFoto(berkas) {
+  kecilkan(berkas, 1600).then(function (url) { return new Promise(function (ok, gagal) {
+    const img = new Image(); img.onload = function () { ok(img); }; img.onerror = function () { gagal(new Error('Foto ini tidak bisa dibuka. Coba foto lain.')); }; img.src = url;
+  }); }).then(function (img) {
+    if (!$('.fotoProfil')) return;
+    A = { img: img, x: .5, y: img.naturalHeight > img.naturalWidth ? .42 : .5, z: 1, jari: new Map() };
+    buka('Atur foto', '<p class="redup" style="text-align:center">Geser fotonya. Cubit atau pakai penggeser untuk zoom.</p><div class="potong" tabindex="0" role="group" aria-label="Posisi foto, geser dengan tombol panah"></div>' +
+      '<div class="zoom"><button type="button" data-aksi="zoomFoto" data-v="-1" aria-label="Perkecil">−</button><input type="range" id="zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom foto"><button type="button" data-aksi="zoomFoto" data-v="1" aria-label="Perbesar">+</button></div>',
+      '<button type="button" class="tbl" data-aksi="pasangFoto">Pasang foto</button><button type="button" class="tautan batalFoto" data-aksi="profil">Batal</button>');
+    img.alt = ''; img.draggable = false; $('.potong').append(img); letakFoto();
+  }).catch(function (e) { kabar(e.message); });
+}
+/** Sisi foto yang terlihat di dalam lingkaran, dalam piksel foto. */
+const sisiFoto = function () { return Math.min(A.img.naturalWidth, A.img.naturalHeight) / A.z; };
+function letakFoto() {
+  const w = A.img.naturalWidth, t = A.img.naturalHeight; A.z = Math.min(4, Math.max(1, A.z));
+  const s = sisiFoto(), jepit = function (v, p) { return Math.min(1 - s / p / 2, Math.max(s / p / 2, v)); };
+  A.x = jepit(A.x, w); A.y = jepit(A.y, t);
+  A.img.style.cssText = 'width:' + w / s * 100 + '%;left:' + (50 - A.x * w / s * 100) + '%;top:' + (50 - A.y * t / s * 100) + '%';
+  $('#zoom').value = A.z;
+}
+/** Menggeser sejauh dx, dy piksel layar. */
+function geserFoto(dx, dy) { const k = sisiFoto() / $('.potong').clientWidth; A.x -= dx * k / A.img.naturalWidth; A.y -= dy * k / A.img.naturalHeight; }
+/** Hasilnya 240 piksel, mutunya diturunkan sampai muat di satu sel Google Sheets. */
+function hasilFoto() {
+  const c = document.createElement('canvas'), s = sisiFoto(); c.width = c.height = 240;
+  c.getContext('2d').drawImage(A.img, A.x * A.img.naturalWidth - s / 2, A.y * A.img.naturalHeight - s / 2, s, s, 0, 0, 240, 240);
+  let q = .85, hasil; do { hasil = c.toDataURL('image/jpeg', q); q -= .15; } while (hasil.length > 40000 && q > .1);
+  return hasil;
+}
+document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.potong') || e.button) return; e.preventDefault(); $('.potong').focus({ preventScroll: true }); if (A.jari.size < 2) A.jari.set(e.pointerId, [e.clientX, e.clientY]); });
+document.addEventListener('pointermove', function (e) {
+  if (!A || !A.jari.has(e.pointerId) || !$('.potong')) return;
+  // Titik tengah kedua jari menggeser, jaraknya memperbesar.
+  const ukur = function () { const j = Array.from(A.jari.values()), b = j[1] || j[0]; return [(j[0][0] + b[0]) / 2, (j[0][1] + b[1]) / 2, Math.hypot(j[0][0] - b[0], j[0][1] - b[1])]; };
+  const l = ukur(); A.jari.set(e.pointerId, [e.clientX, e.clientY]); const k = ukur();
+  geserFoto(k[0] - l[0], k[1] - l[1]); if (l[2] > 0) A.z *= k[2] / l[2]; letakFoto();
+});
+['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function (e) { if (A) A.jari.delete(e.pointerId); }); });
+document.addEventListener('keydown', function (e) {
+  const g = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key];
+  if (g && e.target.closest('.potong')) { e.preventDefault(); geserFoto(g[0], g[1]); letakFoto(); }
+});
+function hapusFoto() {
+  const l = $('.fotoProfil'); l.inert = true; $('.fotoProfil div').innerHTML = '<span class="redup" role="status">Menyimpan…</span>'; urutMuat++;
+  const segar = function () { if (l.isConnected) lembarProfil(); };
+  api('simpanFoto', { foto: '' }).then(function (d) { terima(d); segar(); kabar('Foto profil dihapus.'); })
+    .catch(function (e) { if (ambil('token')) { segar(); kabar(e.message); } });
+}
+function lembarProfil() {
+  F = null;
+  const baris = function (aksi, ikon, judul, ket) { return '<button type="button" class="pilihan" data-aksi="' + aksi + '"><span class="ikon">' + ikon + '</span><span><b>' + judul + '</b><span class="redup">' + ket + '</span></span></button>'; };
+  buka('Profil saya', '<div class="fotoProfil"><span class="wajah">' + isiWajah() + '</span><div><label class="tautan gantiFoto">' + (D.saya.foto ? 'Ganti foto' : 'Tambah foto') + '<input type="file" id="fotoProfil" accept="image/*"></label>' +
+    (D.saya.foto ? '<button type="button" class="tautan" data-aksi="hapusFoto">Hapus foto</button>' : '') + '</div></div>' + baris('keluarga', '💜', 'Nama panggilan', esc(D.saya.nama) + '. Dipakai juga saat masuk') + baris('pin', '🔒', 'Ganti PIN', 'HP lain harus masuk ulang') +
+    baris('gantiAkun', '🔄', 'Ganti akun', 'Masuk dengan akun lain di HP ini') + baris('keluar', '🚪', 'Keluar', 'Keluar dari akun ini di HP ini'), '');
+}
 function lembarKeluarga() {
   F = { form: 'keluarga' };
-  buka('Nama', isian('panggilan', 'Nama untuk sapaan di Beranda', D.pengaturan.pencatat[0], 'maxlength="40"') + isian('keluarga', 'Nama keluarga', D.pengaturan.keluarga, 'maxlength="40"'), '<button class="tbl">Simpan</button>');
+  buka('Nama', isian('panggilan', 'Nama panggilan', D.saya.nama, 'maxlength="40"') + '<p class="redup" style="margin-top:6px">Dipakai untuk sapaan di Beranda dan untuk masuk.</p>' + (D.saya.pengelola ? isian('keluarga', 'Nama keluarga', D.pengaturan.keluarga, 'maxlength="40"') : ''), '<button class="tbl">Simpan</button>');
 }
 function lembarPin() {
   F = { form: 'pin' };
   const a = 'type="password" inputmode="numeric" maxlength="12"';
   buka('Ganti PIN', isian('lama', 'PIN sekarang', '', a) + isian('baru', 'PIN baru (6 sampai 12 angka)', '', a) + isian('ulang', 'Ulangi PIN baru', '', a), '<button class="tbl">Ganti PIN</button>');
+}
+const isianPin = function () { const a = 'type="password" inputmode="numeric" maxlength="12"'; return isian('baru', 'PIN (6 sampai 12 angka)', '', a) + isian('ulang', 'Ulangi PIN', '', a); };
+function lembarPenggunaBaru(admin) {
+  F = { form: admin ? 'admin' : 'penggunaBaru' };
+  buka(admin ? 'Buat akun admin' : 'Tambah pengguna', (admin ? '<p class="redup">Akun ini terpisah dari akun ' + esc(D.saya.nama) + ' dan mulai dengan catatan kosong. Setelah dibuat, tombol ini hilang.</p>' : '') + isian('nama', 'Nama untuk masuk', '', 'maxlength="40"') + isianPin() +
+    (admin ? '' : '<p class="redup" style="margin-top:12px">Beri tahu nama dan PIN ini kepada orangnya. Ia bisa mengganti PIN sendiri di menu Atur.</p>'), '<button class="tbl">' + (admin ? 'Buat akun' : 'Tambah') + '</button>');
+}
+function lembarPengguna(p) {
+  F = { form: 'pengguna', asli: p };
+  buka(p.nama, (p.wa ? '<a class="tbl dua-warna" style="margin-bottom:16px" href="https://wa.me/' + esc(p.wa) + '" target="_blank" rel="noopener">Chat WhatsApp +' + esc(p.wa) + '</a>' : '') + '<p class="redup">Lupa PIN? Buatkan PIN baru di sini. HP-nya harus masuk ulang.</p>' + isianPin() +
+    '<div class="isi"><span>' + (p.aktif ? 'Tidak boleh masuk lagi?' : 'Akun sedang ditutup') + '</span><button type="button" class="tbl dua-warna" data-aksi="tutupAkun">' + (p.aktif ? '🔒 Tutup akun' : '🔓 Buka lagi akun') + '</button><p class="redup" style="margin-top:8px">Catatannya tetap tersimpan.</p></div>', '<button class="tbl">Simpan PIN baru</button>');
 }
 const nilai = function (id) { const e = $('#' + id); return e ? e.value : ''; };
 function simpanForm() {
@@ -918,6 +1279,16 @@ function simpanForm() {
   if (f.form === 'dompet') kirim('simpanDompet', { lama: f.lama, nama: nilai('nama'), ikon: nilai('ikon'), saldoAwal: angka(nilai('saldoAwal')), aktif: !f.asli || f.asli.aktif, masukTotal: f.jenis === 'Dompet' }, beres);
   if (f.form === 'keluarga' && !nilai('panggilan').trim()) return salah('Isi nama panggilannya dulu.');
   if (f.form === 'keluarga') kirim('simpanPengaturan', { keluarga: nilai('keluarga'), pencatat: nilai('panggilan').replace(/,/g, ' ') }, beres);
+  if (['admin', 'penggunaBaru', 'pengguna'].indexOf(f.form) >= 0) {
+    const nama = f.asli ? f.asli.nama : nilai('nama').trim();
+    if (!nama) return salah('Isi namanya dulu.');
+    if (!/^\d{6,12}$/.test(nilai('baru'))) return salah('PIN harus 6 sampai 12 angka.');
+    if (nilai('baru') !== nilai('ulang')) return salah('PIN yang diulang belum sama.');
+    kirim({ admin: 'buatAdmin', penggunaBaru: 'tambahPengguna', pengguna: 'ubahPengguna' }[f.form], f.asli ? { id: f.asli.id, pin: nilai('baru') } : { nama: nama, pin: nilai('baru') }, function (d) {
+      tutup(); terima(d);
+      kabar(f.form === 'admin' ? 'Akun ' + nama + ' sudah jadi. Keluar, lalu masuk sebagai ' + nama + '.' : f.asli ? 'PIN ' + nama + ' sudah diganti.' : nama + ' sudah bisa masuk.');
+    });
+  }
   if (f.form === 'pin') {
     if (nilai('baru') !== nilai('ulang')) return salah('PIN baru yang diulang belum sama.');
     kirim('gantiPin', { lama: nilai('lama'), baru: nilai('baru') }, function (r) { simpan('token', r.token); tutup(); kabar('PIN sudah diganti.'); });
@@ -932,6 +1303,236 @@ function cari() {
   api('cari', { kata: kata }).then(function (h) { if (u !== urutCari) return; hasilCari = h; const e = $('#hasil'); if (e) e.innerHTML = isiRiwayat(); }).catch(function (e) { if (ambil('token')) kabar(e.message); });
 }
 function segarkanCari() { if (kata.trim().length > 1) cari(); }
+
+/* ---------- panduan interaktif ----------
+   Layar di panduan digambar oleh fungsi aplikasi yang sama dengan data contoh, jadi selalu mengikuti tampilan dan tema asli.
+   Tidak ada yang dikirim ke server dan catatan pengguna tidak tersentuh. */
+function dataContoh() {
+  const ini = hariIni(), kem = hariIni(-1), kat = function (jenis, l) { return l.map(function (x) { return { nama: x[0], jenis: jenis, ikon: x[1], anggaran: x[2] || 0, aktif: true }; }); };
+  return {
+    bulan: ini.slice(0, 7), strukAktif: true, strukAdaKunci: true, adaAdmin: true, pengguna: [], saya: { id: 'contoh', nama: 'Rani', admin: false, pengelola: false }, pengaturan: { keluarga: 'Contoh', pencatat: ['Rani'] },
+    kategori: kat(KELUAR, [['Belanja Dapur', '🛒', 1500000], ['Makan & Jajan', '🍜', 600000], ['Transportasi', '🛵'], ['Anak & Sekolah', '🎒'], ['Kesehatan', '💊'], ['Rumah', '🏠'], ['Sedekah', '🤲'], ['Hiburan', '🎬']]).concat(kat(MASUK, [['Gaji', '💼'], ['Usaha', '🏪'], ['Hadiah', '🎁']])),
+    dompet: [['Tunai', '💵', 400000], ['Rekening Bank', '🏦', 3000000], ['Tabungan Umroh', '🕋', 1000000]].map(function (d, i) { return { nama: d[0], ikon: d[1], saldo: d[2], saldoAwal: d[2], aktif: true, masukTotal: i < 2 }; }),
+    transaksi: [[ini, KELUAR, 45000, 'Makan & Jajan', 'Tunai', 'Bakso'], [kem, KELUAR, 320000, 'Belanja Dapur', 'Tunai', 'Belanja mingguan'], [kem, KELUAR, 60000, 'Transportasi', 'Tunai', 'Bensin'], [kem, MASUK, 2500000, 'Usaha', 'Rekening Bank', 'Hasil jualan']].map(function (t, i) {
+      return { id: 'contoh-' + i, tanggal: t[0], jenis: t[1], jumlah: t[2], kategori: t[3], dompet: t[4], keDompet: '', catatan: t[5], dibuat: 9 - i }; }),
+    utang: [], tren: [-5, -4, -3, -2, -1, 0].map(function (n, i) { return { bulan: geserBulan(ini.slice(0, 7), n), masuk: [2200, 2600, 2400, 3000, 2800, 2500][i] * 1000, keluar: [1900, 1700, 2100, 1800, 2300, 425][i] * 1000 }; })
+  };
+}
+/** Menggambar satu adegan. Keadaan aplikasi yang sebenarnya dipinjam sebentar lalu dikembalikan sebelum layar sempat berubah. */
+function adegan(a) {
+  const simpanan = [D, F, bulan, layar, jenisUtang, kata, filter, hasilCari, bulanPilih, mutasiKini, document.activeElement];
+  D = dataContoh(); F = null; bulan = bulanPilih = D.bulan; jenisUtang = PIUTANG; kata = a.kata || ''; filter = ''; hasilCari = null;
+  let isi = '', lembar = '';
+  try {
+    if (a.data) a.data(D);
+    if (kata) hasilCari = { total: 1, transaksi: D.transaksi.filter(function (t) { return t.catatan.toLowerCase().indexOf(kata.toLowerCase()) >= 0; }) };
+    layar = a.dasar || 'beranda';
+    isi = a.polos || '<div class="hpApp">' + ({ beranda: beranda, riwayat: riwayat, laporan: laporan, atur: atur, utang: utang })[layar]() + '</div><nav>' + $('#nav').innerHTML.replace(/ aria-current="page"/g, '').replace('data-ke="' + (layar === 'utang' ? 'beranda' : layar) + '"', '$& aria-current="page"') + '</nav>';
+    if (a.lembar) { a.lembar(); lembar = '<div class="tirai">' + tirai.innerHTML + '</div>'; }
+  } finally {
+    tirai.hidden = true; tirai.innerHTML = ''; kerjaYakin = null;
+    [D, F, bulan, layar, jenisUtang, kata, filter, hasilCari, bulanPilih, mutasiKini] = simpanan;
+    document.body.style.overflow = 'hidden';
+    if (simpanan[10] && simpanan[10] !== document.activeElement && simpanan[10].focus) simpanan[10].focus({ preventScroll: true });
+  }
+  const t = document.createElement('template');
+  t.innerHTML = isi + lembar + (a.kabar ? '<div class="hpKabar">' + a.kabar + '</div>' : '');
+  // Salinan ini hanya gambar: tombolnya tidak boleh menjalankan aplikasi yang asli.
+  t.content.querySelectorAll('input[type=file]').forEach(function (e) { e.remove(); });
+  t.content.querySelectorAll('[data-aksi],[data-ke],[id],button,input,summary,a').forEach(function (e) {
+    [['data-aksi', 'data-p'], ['data-ke', 'data-q'], ['id', 'data-id2']].forEach(function (x) { if (e.hasAttribute(x[0]) && !e.closest('svg')) { e.setAttribute(x[1], e.getAttribute(x[0])); e.removeAttribute(x[0]); } });
+    e.tabIndex = -1;
+  });
+  return t.content;
+}
+const kakiTrx = '<div class="jajar"><button type="button" class="tbl dua-warna">Simpan &amp; catat lagi</button><button class="tbl utamaTbl">Simpan</button></div>', kakiSimpan = '<button class="tbl utamaTbl">Simpan</button>';
+const formTrx = function (f, sesudah) { return function () { buka('Catat transaksi', '<div id="isiTrx"></div>', kakiTrx); F = Object.assign({ jenis: KELUAR, jumlah: 0, kategori: '', dompet: 'Tunai', keDompet: '', catatan: '', tanggal: hariIni() }, f); gambarTrx(); if (sesudah) sesudah(); }; };
+const formUtang = function (judul, f, sesudah) { return function () { buka(judul, '<div id="isiForm"></div>', kakiSimpan); F = Object.assign({ form: 'utang', jenis: PIUTANG, nama: '', jumlah: 0, tanggal: hariIni(), jatuhTempo: '', kas: '', dompet: '', sumberLain: '', catatan: '' }, f); gambarForm(); if (sesudah) sesudah(); }; };
+const geserSaldo = function (d, nama, n) { d.dompet.find(function (x) { return x.nama === nama; }).saldo += n; };
+const tambahTrx = function (d, o) { d.transaksi.unshift(Object.assign({ id: 'contoh-baru', tanggal: hariIni(), keDompet: '', catatan: '', kategori: '', dibuat: 99 }, o)); };
+const YA = '[data-p=yakinYa]', SIMPAN = '.utamaTbl', JML = '[data-id2=jumlah]';
+const pilih = function (k, v) { return '[data-p=set][data-k="' + k + '"][data-v="' + v + '"]'; };
+const PIUTANG_CONTOH = function (bayar) { return { id: 'contoh-u', jenis: PIUTANG, nama: 'Bu Rina', jumlah: 200000, terbayar: bayar || 0, sisa: 200000 - (bayar || 0), tanggal: hariIni(), jatuhTempo: hariIni(14), dompet: 'Tunai', catatan: '', dibuat: 1, bayar: bayar ? [{ id: 'b', jumlah: bayar, tanggal: hariIni(), dompet: 'Tunai', catatan: '' }] : [] }; };
+const mutasiContoh = function () { lembarMutasi('Tunai', { total: 3, saldoAwal: 825000, transaksi: D.transaksi.filter(function (t) { return t.dompet === 'Tunai'; }).map(function (t, i) { return Object.assign({ gerak: -t.jumlah, saldo: [400000, 445000, 765000][i] }, t); }) }); };
+/** Tiap langkah: [teks, bagian yang menyala, adegan]. */
+const TOPIK = [
+  { k: 'pasang', ikon: '📲', judul: 'Memasang ikon di iPhone', ket: 'Supaya tampil di layar utama', langkah: [
+    ['Buka tautan aplikasi di Safari, lalu ketuk tombol Bagikan. Kalau tidak terlihat, ketuk dulu tombol titik tiga.', '.sfBagi', { polos: '<div class="sf"><div class="sfIsi"><b>UangKu</b><i></i><i></i><i class="p"></i></div><div class="sfBar"><span>‹</span><span class="sfAlamat">kangaab.github.io</span><span class="sfBagi"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg></span></div></div>' }],
+    ['Gulir ke bawah, lalu pilih Tambah ke Layar Utama.', '.sfTambah', { polos: '<div class="sf"><div class="sfIsi"><b>UangKu</b><i></i><i></i><i class="p"></i></div><div class="sfLembar"><p>Salin</p><p>Tambah ke Bookmark</p><p class="sfTambah">Tambah ke Layar Utama <span>＋</span></p><p>Cetak</p></div></div>' }],
+    ['Biarkan Buka sebagai App Web menyala, lalu ketuk Tambah.', '.sfOke', { polos: '<div class="sf"><div class="sfLembar tinggi"><div class="sfAtas"><span>Batal</span><b>Tambah ke Layar Utama</b><span class="sfOke">Tambah</span></div><p>💜 UangKu</p><p>Buka sebagai App Web <span class="sfNyala"></span></p></div></div>' }],
+    ['Selesai. Mulai sekarang buka dari ikon ini.', '.sfIkon', { polos: '<div class="sf rumah"><div class="sfPetak"><i></i><i></i><i></i><i></i><i></i><span class="sfIkon"><i>💜</i>UangKu</span></div></div>' }]] },
+  { k: 'android', ikon: '🤖', judul: 'Memasang ikon di Android', ket: 'Supaya tampil di layar utama', langkah: [
+    ['Buka tautan aplikasi di Chrome, lalu ketuk tombol titik tiga di kanan atas.', '.sfTitik', { polos: '<div class="sf"><div class="sfBar atas"><span class="sfAlamat">kangaab.github.io</span><span class="sfTitik">⋮</span></div><div class="sfIsi"><b>UangKu</b><i></i><i></i><i class="p"></i></div></div>' }],
+    ['Pilih Tambahkan ke Layar utama. Gulir menunya kalau belum terlihat.', '.sfTambah', { polos: '<div class="sf"><div class="sfBar atas"><span class="sfAlamat">kangaab.github.io</span><span class="sfTitik">⋮</span></div><div class="sfIsi"><b>UangKu</b><i></i><i></i><i class="p"></i></div><div class="sfMenu"><p>Tab baru</p><p>Histori</p><p>Bookmark</p><p class="sfTambah">Tambahkan ke Layar utama</p><p>Setelan</p></div></div>' }],
+    ['Ketuk Instal. Di beberapa HP tulisannya Tambahkan.', '.sfOke', { polos: '<div class="sf"><div class="sfIsi redupIsi"><b>UangKu</b><i></i><i></i><i class="p"></i></div><div class="sfKotak"><b>Instal aplikasi</b><p>💜 UangKu</p><div><span>Batal</span><span class="sfOke">Instal</span></div></div></div>' }],
+    ['Selesai. Kalau ikonnya belum ada di layar utama, cari di daftar semua aplikasi, lalu tahan dan geser ke layar utama.', '.sfIkon', { polos: '<div class="sf rumah"><div class="sfPetak bulat"><i></i><i></i><i></i><i></i><i></i><span class="sfIkon"><i>💜</i>UangKu</span></div></div>' }]] },
+  { k: 'keluar', ikon: '🛒', judul: 'Mencatat pengeluaran', ket: 'Yang paling sering dipakai', langkah: [
+    ['Ketuk tombol hati untuk mulai mencatat.', '[data-p=tambah]', {}],
+    ['Ketik jumlah uangnya. Titiknya muncul sendiri.', JML, { lembar: formTrx({ jumlah: 50000 }), ketik: true }],
+    ['Pilih kategorinya. Ini wajib diisi supaya catatan bisa disimpan.', pilih('kategori', 'Belanja Dapur'), { lembar: formTrx({ jumlah: 50000 }) }],
+    ['Pilih dompet yang dipakai membayar.', pilih('dompet', 'Tunai'), { lembar: formTrx({ jumlah: 50000, kategori: 'Belanja Dapur' }) }],
+    ['Ketuk Simpan. Tanggal dan catatan bisa diubah dulu kalau perlu.', SIMPAN, { lembar: formTrx({ jumlah: 50000, kategori: 'Belanja Dapur' }) }],
+    ['Periksa sekali lagi, lalu ketuk Ya, simpan.', YA, { lembar: formTrx({ jumlah: 50000, kategori: 'Belanja Dapur' }, function () { yakin('Simpan transaksi ini?', 50000, [['Jenis', KELUAR], ['Kategori', 'Belanja Dapur'], ['Dibayar dari', 'Tunai'], ['Tanggal', tglPendek(hariIni())]]); }) }],
+    ['Tersimpan. Saldo Tunai langsung berkurang.', '.foto', { data: function (d) { geserSaldo(d, 'Tunai', -50000); tambahTrx(d, { jenis: KELUAR, jumlah: 50000, kategori: 'Belanja Dapur', dompet: 'Tunai' }); }, kabar: 'Tersimpan: Rp50.000 💜' }]] },
+  { k: 'masuk', ikon: '💼', judul: 'Mencatat pemasukan', ket: 'Gaji, usaha, hadiah', langkah: [
+    ['Ketuk tombol hati.', '[data-p=tambah]', {}],
+    ['Pilih Pemasukan.', pilih('jenis', 'Pemasukan'), { lembar: formTrx({}) }],
+    ['Ketik jumlah uang yang diterima.', JML, { lembar: formTrx({ jenis: MASUK, jumlah: 1500000 }), ketik: true }],
+    ['Pilih asal uangnya.', pilih('kategori', 'Gaji'), { lembar: formTrx({ jenis: MASUK, jumlah: 1500000 }) }],
+    ['Pilih dompet tempat uangnya masuk.', pilih('dompet', 'Rekening Bank'), { lembar: formTrx({ jenis: MASUK, jumlah: 1500000, kategori: 'Gaji' }) }],
+    ['Ketuk Simpan, lalu Ya, simpan.', SIMPAN, { lembar: formTrx({ jenis: MASUK, jumlah: 1500000, kategori: 'Gaji', dompet: 'Rekening Bank' }) }],
+    ['Total saldo langsung bertambah.', '.sisa', { data: function (d) { geserSaldo(d, 'Rekening Bank', 1500000); tambahTrx(d, { jenis: MASUK, jumlah: 1500000, kategori: 'Gaji', dompet: 'Rekening Bank' }); }, kabar: 'Tersimpan: Rp1.500.000 💜' }]] },
+  { k: 'transfer', ikon: '🔁', judul: 'Menabung dan pindah uang', ket: 'Antar dompet, ke tabungan, tarik tunai', langkah: [
+    ['Ketuk tombol hati.', '[data-p=tambah]', {}],
+    ['Pilih Transfer. Ini untuk memindahkan uang sendiri, jadi tidak dihitung pengeluaran.', pilih('jenis', 'Transfer'), { lembar: formTrx({}) }],
+    ['Ketik jumlah yang dipindahkan.', JML, { lembar: formTrx({ jenis: TRANSFER, jumlah: 250000 }), ketik: true }],
+    ['Pilih asal uangnya.', pilih('dompet', 'Rekening Bank'), { lembar: formTrx({ jenis: TRANSFER, jumlah: 250000, dompet: '' }) }],
+    ['Pilih tujuannya. Untuk menabung, pilih tabungannya.', pilih('keDompet', 'Tabungan Umroh'), { lembar: formTrx({ jenis: TRANSFER, jumlah: 250000, dompet: 'Rekening Bank' }) }],
+    ['Ketuk Simpan, lalu Ya, simpan.', SIMPAN, { lembar: formTrx({ jenis: TRANSFER, jumlah: 250000, dompet: 'Rekening Bank', keDompet: 'Tabungan Umroh' }) }],
+    ['Tabungan bertambah. Tabungan tidak dihitung di Total saldo dan tidak bisa dipakai membayar.', '[data-id2=tabungan] .foto', { data: function (d) { geserSaldo(d, 'Rekening Bank', -250000); geserSaldo(d, 'Tabungan Umroh', 250000); }, kabar: 'Tersimpan: Rp250.000 💜' }]] },
+  { k: 'struk', ikon: '📷', judul: 'Mencatat dari foto struk', ket: 'Isian terisi sendiri, tinggal diperiksa', langkah: [
+    ['Ketuk tombol hati.', '[data-p=tambah]', {}],
+    ['Ketuk Foto struk, lalu foto struknya dengan lurus dan terang.', '.struk', { lembar: formTrx({}) }],
+    ['Tunggu sebentar sampai struknya terbaca.', '.struk', { lembar: formTrx({ membaca: true }) }],
+    ['Cocokkan jumlahnya dengan struk. Kalau ada yang salah, betulkan dulu.', JML, { lembar: formTrx({ jumlah: 87500, kategori: 'Belanja Dapur', catatan: 'Toko Contoh', foto: 'data:,', struk: ['Cocokkan jumlah Rp87.500 dengan struk.', 'Kategori: Belanja Dapur.', 'Pilih dompet yang dipakai membayar.'] }) }],
+    ['Sudah cocok? Ketuk Simpan, lalu Ya, simpan.', SIMPAN, { lembar: formTrx({ jumlah: 87500, kategori: 'Belanja Dapur', catatan: 'Toko Contoh', foto: 'data:,', struk: ['Cocokkan jumlah Rp87.500 dengan struk.', 'Kategori: Belanja Dapur.', 'Pilih dompet yang dipakai membayar.'] }) }],
+    ['Kalau muncul pesan ini, fiturnya sedang dimatikan. Isi catatannya seperti biasa.', '.hpKabar', { data: function (d) { d.strukAktif = false; }, lembar: formTrx({}), kabar: 'Fitur ini belum diaktifkan' }]] },
+  { k: 'utang', ikon: '🤝', judul: 'Utang dan piutang', ket: 'Meminjamkan, meminjam, mencicil', langkah: [
+    ['Buka kartu Utang piutang di Beranda.', '[data-q=utang]', {}],
+    ['Piutang berarti orang lain meminjam uang kita. Utang berarti kita yang meminjam.', '.ruas', { dasar: 'utang' }],
+    ['Kita coba piutang. Ketuk Catat piutang.', '[data-p=utangBaru]', { dasar: 'utang' }],
+    ['Isi nama peminjamnya.', '[data-id2=nama]', { dasar: 'utang', lembar: formUtang('Catat piutang', { nama: 'Bu Rina' }), ketik: true }],
+    ['Isi jumlahnya.', JML, { dasar: 'utang', lembar: formUtang('Catat piutang', { nama: 'Bu Rina', jumlah: 200000 }), ketik: true }],
+    ['Pilih Lewat dompet kalau uangnya diambil dari dompet di aplikasi. Pilih Tanpa dompet untuk piutang lama.', pilih('kas', 'ya'), { dasar: 'utang', lembar: formUtang('Catat piutang', { nama: 'Bu Rina', jumlah: 200000 }) }],
+    ['Pilih dompetnya. Saldonya akan berkurang.', pilih('dompet', 'Tunai'), { dasar: 'utang', lembar: formUtang('Catat piutang', { nama: 'Bu Rina', jumlah: 200000, kas: 'ya' }) }],
+    ['Ketuk Simpan, lalu Ya, simpan.', SIMPAN, { dasar: 'utang', lembar: formUtang('Catat piutang', { nama: 'Bu Rina', jumlah: 200000, kas: 'ya', dompet: 'Tunai' }) }],
+    ['Saat dibayar, ketuk nama peminjamnya.', '.up', { dasar: 'utang', data: function (d) { d.utang = [PIUTANG_CONTOH()]; } }],
+    ['Ketuk Terima pembayaran.', '[data-p=bayar]', { dasar: 'utang', data: function (d) { d.utang = [PIUTANG_CONTOH()]; }, lembar: function () { lihatUtang(D.utang[0]); } }],
+    ['Isi jumlah yang dibayar. Boleh dicicil. Kalau lunas semua, ketuk Lunasi.', '[data-p=lunasi]', { dasar: 'utang', data: function (d) { d.utang = [PIUTANG_CONTOH()]; }, lembar: formUtang('Terima pembayaran', { form: 'bayar', utang: PIUTANG_CONTOH(), kas: 'ya', dompet: 'Tunai' }) }],
+    ['Sisanya dihitung sendiri. Utang piutang tidak masuk hitungan pemasukan atau pengeluaran.', '.up', { dasar: 'utang', data: function (d) { d.utang = [PIUTANG_CONTOH(100000)]; } }]] },
+  { k: 'riwayat', ikon: '🧾', judul: 'Mencari dan memperbaiki catatan', ket: 'Ubah atau hapus yang salah', langkah: [
+    ['Buka Riwayat.', 'nav [data-q=riwayat]', {}],
+    ['Cari dengan mengetik kategori atau isi catatan. Pencarian mencakup semua bulan.', '[data-id2=kata]', { dasar: 'riwayat', kata: 'bakso', ketik: true }],
+    ['Ketuk catatan yang ingin diperbaiki.', '.trx', { dasar: 'riwayat', kata: 'bakso' }],
+    ['Ubah isinya, lalu ketuk Simpan. Kalau tidak perlu, ketuk Hapus.', '.kaki', { dasar: 'riwayat', kata: 'bakso', lembar: function () { lembarTrx(Object.assign({}, D.transaksi[0])); } }],
+    ['Salah hapus? Ketuk Batalkan sebelum pesannya hilang.', '.hpKabar', { dasar: 'riwayat', data: function (d) { d.transaksi.shift(); }, kabar: '<span>Transaksi dihapus.</span><b>Batalkan</b>' }]] },
+  { k: 'dompet', ikon: '👛', judul: 'Dompet dan tabungan', ket: 'Lihat mutasi, tambah, sembunyikan', langkah: [
+    ['Ketuk sebuah dompet di Beranda untuk melihat uang masuk dan keluarnya.', '.foto', {}],
+    ['Di sini terlihat mutasi dan saldo setelah tiap catatan.', '.mut', { lembar: function () { mutasiContoh(); } }],
+    ['Ketuk ini untuk mengganti nama atau menyembunyikan dompet.', '[data-p=ubahDompet]', { lembar: function () { mutasiContoh(); } }],
+    ['Dompet yang disembunyikan bisa ditampilkan lagi dari menu Atur. Catatannya tidak hilang.', '[data-p=sembunyikan]', { lembar: function () { lembarDompet(D.dompet[0]); } }],
+    ['Untuk menambah dompet, buka Atur.', 'nav [data-q=atur]', {}],
+    ['Ketuk Tambah di bagian Dompet.', '[data-p=dompet][data-jenis=Dompet]', { dasar: 'atur' }],
+    ['Pilih jenisnya. Tabungan disimpan terpisah dari Total saldo.', '[data-p=jenisDompet][data-v=Tabungan]', { dasar: 'atur', lembar: function () { lembarDompet(null, 'Dompet'); } }],
+    ['Isi nama dan saldo awal, yaitu uang yang sudah ada sekarang. Lalu ketuk Simpan.', '[data-id2=saldoAwal]', { dasar: 'atur', lembar: function () { lembarDompet(null, 'Tabungan'); $('#nama').setAttribute('value', 'Tabungan Haji'); $('#saldoAwal').setAttribute('value', '500.000'); }, ketik: true }]] },
+  { k: 'laporan', ikon: '📊', judul: 'Laporan dan anggaran', ket: 'Lihat uang habis ke mana', langkah: [
+    ['Buka Laporan.', 'nav [data-q=laporan]', {}],
+    ['Ketuk batang grafik untuk membandingkan bulan.', '.tren', { dasar: 'laporan' }],
+    ['Di bawahnya terlihat kategori yang paling banyak menghabiskan uang.', '.btg', { dasar: 'laporan' }],
+    ['Supaya belanja terjaga, beri anggaran. Buka Atur, lalu ketuk kategorinya.', '[data-p=kategori][data-i="2"]', { dasar: 'atur' }],
+    ['Isi batas per bulan, lalu ketuk Simpan.', '[data-id2=anggaran]', { dasar: 'atur', lembar: function () { lembarKategori(Object.assign({}, D.kategori[2], { anggaran: 300000 })); }, ketik: true }],
+    ['Sisa anggaran tampil di Beranda dan Laporan.', '.btg', { data: function (d) { d.kategori[2].anggaran = 300000; } }]] },
+  { k: 'kategori', ikon: '↕️', judul: 'Mengatur kategori', ket: 'Urutan dan yang ditampilkan', langkah: [
+    ['Buka Atur, lalu ketuk Atur urutan dan aktif.', '[data-p=urut]', { dasar: 'atur' }],
+    ['Tahan pegangan ini, lalu geser ke atas atau ke bawah. Dua baris teratas langsung tampil saat mencatat.', '.geret', { dasar: 'atur', lembar: function () { lembarUrut(KELUAR); } }],
+    ['Matikan kategori yang tidak dipakai. Catatan lamanya tetap ada.', '.urut:nth-child(5) [data-p=aktifKat]', { dasar: 'atur', lembar: function () { lembarUrut(KELUAR); } }],
+    ['Ketuk Simpan.', '.kaki .tbl', { dasar: 'atur', data: function (d) { d.kategori[4].aktif = false; }, lembar: function () { lembarUrut(KELUAR); } }]] },
+  { k: 'profil', ikon: '🎨', judul: 'Tema dan profil', ket: 'Ganti tampilan, foto, PIN, dan akun', langkah: [
+    ['Buka Atur, lalu ketuk Tema.', '[data-p=tema]', { dasar: 'atur' }],
+    ['Pilih tema yang disukai. Tema hanya berubah di HP ini.', '[data-v=bunga]', { dasar: 'atur', lembar: lembarTema }],
+    ['Untuk foto, nama, PIN, dan akun, ketuk Profil saya.', '[data-p=profil]', { dasar: 'atur' }],
+    ['Ketuk Tambah foto, lalu geser dan zoom sampai pas. Fotonya tampil di kanan atas Beranda.', '.gantiFoto', { dasar: 'atur', lembar: lembarProfil }],
+    ['Ganti PIN di sini. Pakai 6 sampai 12 angka yang mudah diingat.', '[data-p=pin]', { dasar: 'atur', lembar: lembarProfil }],
+    ['Ganti akun dipakai kalau orang lain mau masuk dengan akunnya di HP ini.', '[data-p=gantiAkun]', { dasar: 'atur', lembar: lembarProfil }]] },
+  { k: 'admin', ikon: '👑', judul: 'Menambah pengguna', ket: 'Khusus admin', admin: true, langkah: [
+    ['Buka Atur, lalu ketuk Tambah pengguna.', '[data-p=penggunaBaru]', { dasar: 'atur', data: ADMIN_CONTOH }],
+    ['Isi nama yang dipakai orang itu untuk masuk.', '[data-id2=nama]', { dasar: 'atur', data: ADMIN_CONTOH, lembar: function () { lembarPenggunaBaru(false); $('#nama').setAttribute('value', 'Adik'); }, ketik: true }],
+    ['Buatkan PIN, ulangi sekali lagi, lalu ketuk Tambah.', '.kaki .tbl', { dasar: 'atur', data: ADMIN_CONTOH, lembar: function () { lembarPenggunaBaru(false); ['nama', 'baru', 'ulang'].forEach(function (k, i) { $('#' + k).setAttribute('value', i ? '000000' : 'Adik'); }); } }],
+    ['Kirimkan tautan aplikasi, nama, dan PIN kepada orangnya. Kalau lupa PIN, ketuk namanya di sini.', '[data-p=pengguna]', { dasar: 'atur', data: function (d) { ADMIN_CONTOH(d); d.pengguna.push({ id: 'b', nama: 'Adik', aktif: true }); }, kabar: 'Adik sudah bisa masuk.' }]] }
+];
+function ADMIN_CONTOH(d) { d.saya = { id: 'contoh', nama: 'Rani', admin: true, pengelola: true }; d.pengguna = [{ id: 'contoh', nama: 'Rani', admin: true, aktif: true }]; }
+
+/** Alamat halaman video panduan. Kalau dikosongkan, tautannya tidak tampil. */
+const PLAYLIST = 'video/';
+let P = null, jamPandu = 0, jamKetik = 0;
+const kurangiGerak = function () { return matchMedia('(prefers-reduced-motion:reduce)').matches; };
+const topikTampil = function () { return TOPIK.filter(function (t) { return !t.admin || (D && D.saya.admin); }); };
+const sudahPandu = function () { return ambil('panduan').split(','); };
+function bukaPanduan(tetap) {
+  let e = $('#panduan');
+  if (!e) { e = document.createElement('div'); e.id = 'panduan'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', 'Panduan'); document.body.appendChild(e); }
+  P = { tetap: tetap, topik: null, n: 0, putar: false }; document.body.style.overflow = 'hidden'; daftarPandu();
+}
+function tutupPanduan() { clearTimeout(jamPandu); clearInterval(jamKetik); P = null; $('#panduan').remove(); document.body.style.overflow = ''; }
+function daftarPandu() {
+  clearTimeout(jamPandu); clearInterval(jamKetik); P.topik = null; P.putar = false; P.lembarLalu = false;
+  const sudah = sudahPandu();
+  $('#panduan').innerHTML = '<div class="pandu"><header><h2 tabindex="-1">Panduan</h2>' + (P.tetap ? '' : '<button type="button" data-aksi="tutupPanduan" aria-label="Tutup panduan">' + X + '</button>') + '</header><div class="panduDaftar"><p class="redup">Pilih topik, lalu ikuti bagian yang menyala. Ini hanya latihan, catatanmu tidak berubah.</p>' +
+    (PLAYLIST ? '<a class="tbl panduVideo" href="' + esc(PLAYLIST) + '">▶ Tonton video panduan</a>' : '') +
+    topikTampil().map(function (t) { return '<button type="button" class="pilihan" data-aksi="topik" data-v="' + t.k + '"><span class="ikon">' + t.ikon + '</span><span><b>' + t.judul + '</b><span class="redup">' + t.ket + '</span></span>' + (sudah.indexOf(t.k) >= 0 ? '<span class="panduOk" role="img" aria-label="Sudah dilihat">✓</span>' : '') + '</button>'; }).join('') + '</div></div>';
+  $('#panduan h2').focus({ preventScroll: true });
+}
+function mulaiTopik(k) {
+  const t = TOPIK.find(function (t) { return t.k === k; });
+  P.topik = t; P.n = 0; P.lembarLalu = false;
+  $('#panduan').innerHTML = '<div class="pandu main"><header><button type="button" data-aksi="daftarPandu" aria-label="Kembali ke daftar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>' + t.judul + '</h2></header><div class="panduBar">' + t.langkah.map(function () { return '<i></i>'; }).join('') + '</div>' +
+    '<div class="panduLayar"><div class="hp"><div class="hpIsi" aria-hidden="true"></div><button type="button" class="sorot" data-aksi="panduMaju" aria-label="Lakukan langkah ini"><span>👆</span></button></div></div>' +
+    '<div class="panduKet"><p role="status"></p><div><button type="button" class="tbl dua-warna" data-aksi="panduMundur">Kembali</button><button type="button" class="tbl dua-warna putar" data-aksi="panduPutar"></button><button type="button" class="tbl" data-aksi="panduMaju">Lanjut</button></div></div></div>';
+  gambarPandu(); $('.panduKet .tbl:last-child').focus({ preventScroll: true });
+}
+function gambarPandu() {
+  clearTimeout(jamPandu); clearInterval(jamKetik);
+  const t = P.topik, l = t.langkah[P.n], a = l[2], hp = $('.hp'), wadah = $('.panduLayar'), isi = $('.hpIsi'), sorot = $('.sorot');
+  document.querySelectorAll('.panduBar i').forEach(function (e, i) { e.className = i < P.n ? 'lewat' : i === P.n ? 'kini' : ''; });
+  $('.panduKet p').innerHTML = '<span class="redup">Langkah ' + (P.n + 1) + ' dari ' + t.langkah.length + '</span>' + esc(l[0]);
+  $('[data-aksi=panduMundur]').disabled = !P.n;
+  $('.panduKet .tbl:last-child').textContent = P.n === t.langkah.length - 1 ? 'Selesai' : 'Lanjut';
+  const putar = $('.putar'); putar.textContent = P.putar ? '⏸' : '▶'; putar.setAttribute('aria-label', P.putar ? 'Jeda' : 'Putar otomatis');
+  // Lebar layar contoh selalu 375, lalu dikecilkan supaya muat; tingginya mengikuti ruang yang ada.
+  const s = Math.min(1, wadah.clientWidth / 375), tinggi = Math.min(780, wadah.clientHeight / s);
+  hp.style.cssText = 'width:375px;height:' + tinggi + 'px;transform:scale(' + s + ');margin:0 ' + (375 * s - 375) / 2 + 'px ' + (tinggi * s - tinggi) + 'px';
+  isi.replaceChildren(adegan(a));
+  const lembar = isi.querySelector('.tirai');
+  if (lembar && !P.lembarLalu) lembar.classList.add('muncul');
+  P.lembarLalu = !!lembar;
+  const target = isi.querySelector((lembar && l[1] !== '.hpKabar' ? '.tirai ' : '') + l[1]);
+  if (!target) { sorot.hidden = true; return; }
+  const gulir = target.closest('.badan,.hpApp');
+  const letak = function (e) { const r = e.getBoundingClientRect(), h = hp.getBoundingClientRect(); return { x: (r.left - h.left) / s, y: (r.top - h.top) / s, w: r.width / s, h: r.height / s }; };
+  if (gulir) {
+    const g = letak(gulir), r = letak(target), bawah = gulir.classList.contains('hpApp') ? 118 : 12;
+    if (r.y + r.h > g.y + g.h - bawah || r.y < g.y) gulir.scrollTop += r.y - g.y - Math.max(12, (g.h - bawah - r.h) / 2);
+  }
+  const taruh = function () {
+    if (!P || !target.isConnected) return;
+    const r = letak(target), x = Math.max(4, r.x - 5), y = Math.max(4, r.y - 5);
+    sorot.classList.toggle('dalam', r.y + r.h + 34 > tinggi);
+    sorot.hidden = false; sorot.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + (Math.min(371, r.x + r.w + 5) - x) + 'px;height:' + (Math.min(tinggi - 4, r.y + r.h + 5) - y) + 'px;border-radius:' + (r.h > 90 ? 26 : 24) + 'px';
+  };
+  sorot.hidden = true;
+  jamPandu = setTimeout(function () {
+    taruh();
+    if (P.putar) jamPandu = setTimeout(function () { sorot.classList.add('tekan'); jamPandu = setTimeout(function () { sorot.classList.remove('tekan'); majuPandu(true); }, 420); }, 1700 + l[0].length * 45);
+  }, lembar && lembar.classList.contains('muncul') && !kurangiGerak() ? 380 : 30);
+  if (a.ketik && !kurangiGerak()) {
+    const penuh = target.value, angkaSaja = !!target.closest('.uang'), huruf = angkaSaja ? penuh.replace(/\D/g, '') : penuh; let i = 0;
+    target.value = '';
+    jamKetik = setInterval(function () { i++; target.value = angkaSaja ? titik(+huruf.slice(0, i)) : huruf.slice(0, i); if (i >= huruf.length) clearInterval(jamKetik); }, 130);
+  }
+}
+function majuPandu(sendiri) {
+  if (!P || !P.topik) return;
+  if (!sendiri) P.putar = false;
+  if (P.n < P.topik.langkah.length - 1) { P.n++; return gambarPandu(); }
+  clearTimeout(jamPandu); clearInterval(jamKetik);
+  const k = P.topik.k, sudah = sudahPandu().filter(Boolean); if (sudah.indexOf(k) < 0) simpan('panduan', sudah.concat(k).join(','));
+  const l = topikTampil(), lanjut = l[l.indexOf(P.topik) + 1];
+  P.topik = null;
+  $('#panduan').innerHTML = '<div class="pandu tamat"><div class="panduHati" aria-hidden="true">💜</div><h2 tabindex="-1">Selesai!</h2><p class="redup">' + esc(TOPIK.find(function (t) { return t.k === k; }).judul) + ' sudah dipelajari.</p>' +
+    (lanjut ? '<button type="button" class="tbl" data-aksi="topik" data-v="' + lanjut.k + '">Lanjut: ' + lanjut.judul + '</button>' : '') + '<button type="button" class="tbl dua-warna" data-aksi="daftarPandu">Daftar panduan</button>' + (P.tetap ? '' : '<button type="button" class="tautan" data-aksi="tutupPanduan">Tutup panduan</button>') + '</div>';
+  $('#panduan h2').focus({ preventScroll: true }); taburHati();
+}
+addEventListener('resize', function () { if (P && P.topik) gambarPandu(); });
 
 /* ---------- kejadian ---------- */
 const AKSI = {
@@ -978,7 +1579,11 @@ const AKSI = {
     api('aturStruk', { nyala: nyala }).then(function (d) { terima(d); kabar(nyala ? 'Foto struk dinyalakan di semua HP.' : 'Foto struk dimatikan di semua HP.'); })
       .catch(function (e) { b.disabled = false; if (ambil('token')) kabar(e.message); });
   },
-  keluarga: lembarKeluarga, pin: lembarPin,
+  penggunaBaru: function () { lembarPenggunaBaru(false); }, buatAdmin: function () { lembarPenggunaBaru(true); },
+  pengguna: function (b) { const p = D.pengguna.find(function (p) { return p.id === b.dataset.id; }); if (p) lembarPengguna(p); },
+  daftar: gambarDaftar, keMasuk: function () { gambarMasuk(); scrollTo(0, 0); },
+  tutupAkun: function () { const p = F.asli; kirim('ubahPengguna', { id: p.id, aktif: !p.aktif }, function (d) { tutup(); terima(d); kabar('Akun ' + p.nama + (p.aktif ? ' ditutup.' : ' dibuka lagi.')); }); },
+  keluarga: lembarKeluarga, pin: lembarPin, tema: lembarTema, pilihTema: function (b) { pakaiTema(b.dataset.v); },
   kategori: function (b) { lembarKategori(b.dataset.i ? D.kategori[b.dataset.i] : null, b.dataset.jenis); },
   urut: function (b) { lembarUrut(b.dataset.jenis); },
   aktifKat: function (b) {
@@ -989,7 +1594,14 @@ const AKSI = {
   sembunyikan: sembunyikanDompet,
   ubahDompet: function () { lembarDompet(D.dompet.find(function (d) { return d.nama === F.nama; })); },
   jenisDompet: function (b) { F.jenis = b.dataset.v; salah(''); $('#jenisDompet').outerHTML = pilihJenisDompet(F.jenis); },
-  keluar: function () { simpan('token', null); gambarMasuk(); },
+  profil: lembarProfil, hapusFoto: hapusFoto,
+  zoomFoto: function (b) { A.z += b.dataset.v * .25; letakFoto(); },
+  pasangFoto: function () { kirim('simpanFoto', { foto: hasilFoto() }, function (d) { terima(d); if ($('.potong')) lembarProfil(); kabar('Foto profil tersimpan.'); }); },
+  panduan: function () { bukaPanduan(); }, tutupPanduan: tutupPanduan, daftarPandu: daftarPandu, topik: function (b) { mulaiTopik(b.dataset.v); },
+  panduMaju: function () { majuPandu(); }, panduMundur: function () { P.putar = false; P.n--; gambarPandu(); }, panduPutar: function () { P.putar = !P.putar; gambarPandu(); },
+  gantiAkun: function () { kembaliKe = D.saya.nama; tutup(); gambarMasuk(); scrollTo(0, 0); },
+  batalGanti: function () { kembaliKe = ''; layar = 'atur'; app.innerHTML = '<section><p class="redup">Membuka catatan…</p></section>'; muat(); },
+  keluar: function () { simpan('token', null); tutup(); gambarMasuk(); scrollTo(0, 0); },
   gantiAlamat: function () { simpan('server', null); gambarAlamat(); },
   muatUlang: function () { muat(); }
 };
@@ -1012,7 +1624,9 @@ document.addEventListener('submit', function (e) {
     const tombol = e.target.querySelector('button');
     if (tombol.disabled) return;
     tombol.disabled = true; tombol.textContent = 'Membuka…';
-    server('masuk', nilai('pin')).then(function (r) { layar = 'beranda'; simpan('token', r.token); app.innerHTML = '<section><p class="redup">Membuka catatan…</p></section>'; return muat(); }).catch(function (x) { gambarMasuk(x.message); });
+    const nama = nilai('namaMasuk'); if (!kembaliKe) simpan('nama', nama);
+    server('masuk', nama, nilai('pin')).then(bukaAkun).catch(function (x) { gambarMasuk(x.message); });
+  } else if (e.target.id === 'daftar') { kirimDaftar(e.target);
   } else if (F && !e.target.querySelector('.kaki button:disabled')) { F.form === 'utang' || F.form === 'bayar' ? simpanUtangForm() : F.form ? simpanForm() : simpanTrx(false); }
 });
 document.addEventListener('input', function (e) {
@@ -1022,16 +1636,19 @@ document.addEventListener('input', function (e) {
     i.value = (minus ? '-' : '') + (n ? titik(n) : '');
     if (i.id === 'jumlah') F.jumlah = n;
   }
+  if (i.id === 'zoom') { A.z = Number(i.value); letakFoto(); }
   if (i.id === 'catatan') F.catatan = i.value;
   if (i.dataset.f) F[i.dataset.f] = i.value;
   if (i.id === 'kata') { kata = i.value; hasilCari = null; $('#hasil').innerHTML = isiRiwayat(); clearTimeout(jamCari); urutCari++; jamCari = setTimeout(cari, 400); }
 });
 document.addEventListener('change', function (e) {
+  if (e.target.id === 'fotoProfil' && e.target.files[0]) { aturFoto(e.target.files[0]); e.target.value = ''; }
   if (e.target.id === 'foto' && e.target.files[0]) bacaFoto(e.target.files[0]);
   if (e.target.id === 'tanggal' && !F.form) { F.tanggal = e.target.value; const y = $('.badan').scrollTop; gambarTrx(); $('.badan').scrollTop = y; }
 });
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !tirai.hidden && !tirai.dataset.kunci) tutup(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && P) return P.topik ? daftarPandu() : P.tetap ? undefined : tutupPanduan(); if (e.key === 'Escape' && !tirai.hidden && !tirai.dataset.kunci) tutup(); });
 
+terapkanTema();
 if (ambil('token') && (DI_APPSCRIPT || ambil('server'))) { app.innerHTML = '<section><p class="redup">Membuka catatan…</p></section>'; muat(); } else gambarMasuk();
 })();
 </script>
