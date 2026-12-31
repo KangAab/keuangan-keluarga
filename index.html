@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Keuangan Keluarga</title>
+<title>Keuanganku</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -356,7 +356,7 @@ function kirimJauh(fungsi, arg) {
 }
 function gambarAlamat(salah) {
   D = null; $('#nav').hidden = true;
-  app.innerHTML = '<div class="pintu">' + PANGGUNG + '<form id="alamat"><h1>Keuangan Keluarga</h1><p>Tempel tautan aplikasi dari Apps Script (berakhiran /exec). Cukup sekali.</p>' +
+  app.innerHTML = '<div class="pintu">' + PANGGUNG + '<form id="alamat"><h1>Keuanganku</h1><p>Tempel tautan aplikasi dari Apps Script (berakhiran /exec). Cukup sekali.</p>' +
     '<input class="alamat" id="tautan" type="url" autocomplete="off" aria-label="Tautan aplikasi" placeholder="https://script.google.com/…/exec" required><button class="tbl">Lanjut</button><p class="salah" role="alert">' + esc(salah) + '</p></form></div>';
 }
 function server(fungsi) {
@@ -387,9 +387,6 @@ function muat(b) {
 }
 function terima(d) {
   D = d; bulan = d.bulan; bulanPilih = d.bulan;
-  if (D.pengaturan.pencatat.indexOf(ambil('oleh')) < 0) {
-    if (D.pengaturan.pencatat.length === 1) simpan('oleh', D.pengaturan.pencatat[0]); else lembarOleh();
-  }
   gambar();
 }
 
@@ -405,7 +402,7 @@ const ikonKat = function (t) {
   return k ? k.ikon : '🏷️';
 };
 function barisTrx(t) {
-  const ket = [t.jenis === TRANSFER ? t.dompet + ' ke ' + t.keDompet : t.dompet, t.catatan, t.oleh].filter(Boolean).join(' · ');
+  const ket = [t.jenis === TRANSFER ? t.dompet + ' ke ' + t.keDompet : t.dompet, t.catatan].filter(Boolean).join(' · ');
   return '<button class="trx" data-aksi="' + (t.jenis === UP ? 'lihatUtang" data-id="' + esc(t.utangId) : 'ubah" data-id="' + esc(t.id)) + '"><span class="ikon">' + esc(ikonKat(t)) + '</span><span><b>' +
     esc(t.jenis === TRANSFER ? 'Transfer' : t.kategori) + '</b><small>' + esc(ket) + '</small></span><span class="angka' +
     (t.jenis === MASUK || t.arah > 0 ? ' plus">+' : t.jenis === KELUAR || t.arah < 0 ? '">−' : '">') + rp(t.jumlah) + '</span></button>';
@@ -430,7 +427,7 @@ function lembarMutasi(nama) {
         isi += '<div class="hari"><span>' + namaBulan(b) + '</span><span><span class="angka plus">+' + rp(jml(1)) + '</span> &nbsp;<span class="angka">−' + rp(jml(-1)) + '</span></span></div>';
       }
       const judul = t.jenis !== TRANSFER ? t.kategori : t.dompet === nama ? 'Transfer ke ' + t.keDompet : 'Transfer dari ' + t.dompet;
-      isi += '<button type="button" class="trx mut" data-aksi="' + (t.jenis === UP ? 'lihatUtang" data-id="' + esc(t.utangId) : 'ubahMutasi" data-id="' + esc(t.id)) + '"><span class="ikon">' + esc(ikonKat(t)) + '</span><span><b>' + esc(judul) + '</b><small>' + esc([tglPendek(t.tanggal).slice(0, -5), t.catatan, t.oleh].filter(Boolean).join(' · ')) +
+      isi += '<button type="button" class="trx mut" data-aksi="' + (t.jenis === UP ? 'lihatUtang" data-id="' + esc(t.utangId) : 'ubahMutasi" data-id="' + esc(t.id)) + '"><span class="ikon">' + esc(ikonKat(t)) + '</span><span><b>' + esc(judul) + '</b><small>' + esc([tglPendek(t.tanggal).slice(0, -5), t.catatan].filter(Boolean).join(' · ')) +
         '</small></span><span style="text-align:right"><b class="angka' + (t.gerak > 0 ? ' plus">+' : '">−') + rp(Math.abs(t.gerak)) + '</b><small class="angka">Saldo ' + rp(t.saldo) + '</small></span></button>';
     });
     $('#mutasi').innerHTML = (isi || kosong('Belum ada mutasi', 'Uang masuk dan keluar dompet ini akan tampil di sini.')) +
@@ -482,7 +479,7 @@ function beranda() {
   const kartu = function (l) { return '<div class="dompet">' + l.map(function (d) { return '<button class="foto" data-aksi="mutasi" data-v="' + esc(d.nama) + '" aria-label="Lihat mutasi ' + esc(d.nama) + ', saldo ' + rp(d.saldo) + '"><i>' + esc(d.ikon) + '</i><span>' + esc(d.nama) + '</span><b class="angka">' + rp(d.saldo) + '</b></button>'; }).join('') + '</div></section>'; };
   const ang = perKategori().filter(function (k) { return k.aktif && k.anggaran > 0; })
     .sort(function (a, b) { return b.pakai / b.anggaran - a.pakai / a.anggaran; });
-  return '<div class="kepala utama">' + PANGGUNG + '<p class="sapa">Halo, ' + esc(ambil('oleh') || D.pengaturan.keluarga) + '! 💜</p>' +
+  return '<div class="kepala utama">' + PANGGUNG + '<p class="sapa">Halo, ' + esc(D.pengaturan.pencatat[0]) + '! 💜</p>' +
     '<p class="redup" style="margin-top:14px">Total saldo</p>' + besar(dompet.reduce(function (a, d) { return a + d.saldo; }, sembunyi)) +
     (sembunyi ? '<p class="redup">Termasuk ' + rp(sembunyi) + ' di dompet yang disembunyikan</p>' : '') +
     '</div><div class="ringkas">' + pilihBulan() + '<div class="dua"><div><span class="redup" style="--w:var(--masuk)">Pemasukan</span><b class="angka" style="--n:' + rp(m).length + '">' + rp(m) + '</b></div><div><span class="redup" style="--w:var(--keluar)">Pengeluaran</span><b class="angka" style="--n:' + rp(k).length + '">' + rp(k) + '</b></div></div><div class="baris"><span>' + (m >= k ? 'Sisa bulan ini' : 'Kurang bulan ini') + '</span><b class="angka">' + rp(m - k) + '</b></div></div>' +
@@ -528,15 +525,15 @@ function utang() {
     (l.length ? l.map(kartuUtang).join('') : '<div style="height:12px"></div>' + (p ? kosong('Belum ada piutang', 'Catat di sini bila ada yang meminjam uang dari kita.') : kosong('Belum ada utang', 'Catat di sini bila kita meminjam uang atau belum membayar sesuatu.'))) + '</section>';
 }
 const cariUtang = function (id) { return D.utang.find(function (u) { return u.id === id; }); };
-const lewatKas = function (x, kas, bukan) { return x.dompet ? kas + ' ' + x.dompet : bukan + (x.sumberLain ? ': ' + x.sumberLain : ''); };
+const lewatKas = function (x, kas, bukan) { return x.dompet ? (kas + ' ' + x.dompet).trim() : bukan + (x.sumberLain ? ': ' + x.sumberLain : ''); };
 function lihatUtang(u) {
   const p = u.jenis === PIUTANG;
   const isi = [[p ? 'Dipinjamkan' : 'Dipinjam', rp(u.jumlah)], ['Sudah dibayar', rp(u.terbayar)], ['Tanggal', tglPendek(u.tanggal)],
-    [p ? 'Sumber dana' : 'Uang masuk ke', lewatKas(u, 'Kas istri,', 'Bukan kas istri')], ['Catatan', u.catatan], ['Dicatat oleh', u.oleh]].filter(function (x) { return x[1]; });
+    [p ? 'Sumber dana' : 'Uang masuk ke', lewatKas(u, '', 'Tanpa dompet')], ['Catatan', u.catatan]].filter(function (x) { return x[1]; });
   buka(u.jenis + ': ' + u.nama, '<p class="redup">' + (u.sisa ? 'Sisa yang belum dibayar' : 'Sudah dibayar semua') + '</p>' + besar(u.sisa) + '<div style="height:10px"></div>' + tempo(u) +
     '<div class="info">' + isi.map(function (x) { return '<div><span class="redup">' + x[0] + '</span><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>' +
     (u.bayar.length ? '<h2 style="margin:20px 0 8px;font-size:17px">Pembayaran</h2>' + u.bayar.map(function (b) {
-      return '<div class="byr"><span><b class="angka">' + rp(b.jumlah) + '</b><span class="redup" style="display:block">' + esc([tglPendek(b.tanggal), lewatKas(b, p ? 'ke' : 'dari', 'bukan kas istri'), b.catatan].filter(Boolean).join(' · ')) +
+      return '<div class="byr"><span><b class="angka">' + rp(b.jumlah) + '</b><span class="redup" style="display:block">' + esc([tglPendek(b.tanggal), lewatKas(b, p ? 'ke' : 'dari', 'tanpa dompet'), b.catatan].filter(Boolean).join(' · ')) +
         '</span></span><button type="button" data-aksi="hapusBayar" data-id="' + esc(b.id) + '">Hapus</button></div>'; }).join('') : ''),
     (u.sisa ? '<button type="button" class="tbl" data-aksi="bayar">' + (p ? 'Terima pembayaran' : 'Bayar utang') + '</button>' : '') +
     '<div class="jajar"><button type="button" class="tbl hapus" data-aksi="hapusUtang">Hapus</button><button type="button" class="tbl dua-warna" data-aksi="ubahUtang">Ubah</button></div>');
@@ -550,12 +547,12 @@ const dompetAwal = function (keluar) { const a = D.dompet.filter(function (d) { 
 function lembarUtang(u, jenis) {
   buka((u ? 'Ubah ' : 'Catat ') + (u ? u.jenis : jenis).toLowerCase(), '<div id="isiForm"></div>', '<button class="tbl">Simpan</button>');
   F = u ? Object.assign({}, u, { form: 'utang', edit: true, kas: u.dompet ? 'ya' : 'tidak' })
-    : { form: 'utang', id: idBaru(), jenis: jenis, nama: '', jumlah: 0, tanggal: hariIni(), jatuhTempo: '', kas: '', dompet: '', sumberLain: '', catatan: '', oleh: ambil('oleh') };
+    : { form: 'utang', id: idBaru(), jenis: jenis, nama: '', jumlah: 0, tanggal: hariIni(), jatuhTempo: '', kas: '', dompet: '', sumberLain: '', catatan: '', oleh: '' };
   gambarForm(); if (!u) $('#nama').focus();
 }
 function lembarBayar(u) {
   buka(u.jenis === PIUTANG ? 'Terima pembayaran' : 'Bayar utang', '<div id="isiForm"></div>', '<button class="tbl">Simpan</button>');
-  F = { form: 'bayar', utang: u, id: idBaru(), jumlah: 0, tanggal: hariIni(), kas: u.dompet ? 'ya' : '', dompet: u.dompet, catatan: '', oleh: ambil('oleh') };
+  F = { form: 'bayar', utang: u, id: idBaru(), jumlah: 0, tanggal: hariIni(), kas: u.dompet ? 'ya' : '', dompet: u.dompet, catatan: '', oleh: '' };
   gambarForm(); $('#jumlah').focus();
 }
 const teksF = function (k, label, lain) { return '<label class="isi"><span>' + label + '</span><input id="' + k + '" data-f="' + k + '" autocomplete="off" value="' + esc(F[k]) + '" ' + (lain || '') + '></label>'; };
@@ -565,17 +562,17 @@ function gambarForm() {
   const keluar = p !== bayar;
   const tanya = bayar ? (p ? 'Uangnya diterima di mana?' : 'Dibayar dengan uang dari mana?') : (p ? 'Sumber dananya dari mana?' : 'Uangnya masuk ke mana?');
   if (keluar && tabungan(F.dompet)) F.dompet = '';
-  const ket = F.kas === 'ya' ? 'Saldo dompet ini akan ' + (keluar ? 'berkurang.' : 'bertambah.') : F.kas === 'tidak' ? 'Saldo dompet tidak berubah.' : '';
+  const ket = F.kas === 'ya' ? 'Saldo dompet ini akan ' + (keluar ? 'berkurang.' : 'bertambah.') : F.kas === 'tidak' ? 'Saldo tidak berubah. Pilih ini untuk ' + (bayar ? 'pembayaran yang terjadi' : p ? 'piutang yang sudah ada' : 'utang belanja, atau utang yang sudah ada') + ' sebelum memakai aplikasi.' : '';
   $('#isiForm').innerHTML =
     (bayar ? '<p class="redup">' + esc(F.utang.nama) + ', sisa ' + rp(F.utang.sisa) + '</p>' : teksF('nama', p ? 'Siapa yang meminjam?' : 'Meminjam dari siapa?', 'maxlength="40" placeholder="Contoh: Bu Rina"')) +
     '<label class="isi"><span>Jumlah</span>' + uang('jumlah', F.jumlah, true) + '</label>' +
     (bayar ? '<div class="cip" style="margin-top:8px"><button type="button" data-aksi="lunasi">Lunasi ' + rp(F.utang.sisa) + '</button></div>' : '') +
-    '<div class="isi"><span>' + tanya + '</span><div class="ruas">' + [['ya', 'Kas istri'], ['tidak', 'Bukan kas istri']].map(function (x) {
+    '<div class="isi"><span>' + tanya + '</span><div class="ruas">' + [['ya', 'Lewat dompet'], ['tidak', 'Tanpa dompet']].map(function (x) {
       return '<button type="button" data-aksi="set" data-k="kas" data-v="' + x[0] + '" aria-pressed="' + (F.kas === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
     (F.kas === 'ya' ? '<div class="cip" style="margin-top:10px">' + D.dompet.filter(function (d) { return (d.aktif || d.nama === F.dompet) && !(keluar && d.masukTotal === false); }).map(function (d) {
       return '<button type="button" data-aksi="set" data-k="dompet" data-v="' + esc(d.nama) + '" aria-pressed="' + (F.dompet === d.nama) + '">' + esc(d.ikon + ' ' + d.nama) + '</button>'; }).join('') + '</div>' : '') +
     (ket ? '<p class="redup" style="margin-top:8px">' + ket + '</p>' : '') + (keluar && F.kas === 'ya' && adaTabungan() ? KET_TABUNGAN : '') + '</div>' +
-    (!bayar && F.kas === 'tidak' ? teksF('sumberLain', p ? 'Dari uang siapa? (boleh kosong)' : 'Dipakai untuk apa? (boleh kosong)', 'maxlength="60" placeholder="' + (p ? 'Contoh: uang suami' : 'Contoh: belanja di warung, belum dibayar') + '"') : '') +
+    (!bayar && !p && F.kas === 'tidak' ? teksF('sumberLain', 'Dipakai untuk apa? (boleh kosong)', 'maxlength="60" placeholder="Contoh: belanja di warung, belum dibayar"') : '') +
     teksF('tanggal', bayar ? 'Tanggal bayar' : 'Tanggal pinjam', 'type="date"') +
     (bayar ? '' : teksF('jatuhTempo', 'Jatuh tempo (boleh kosong)', 'type="date"')) +
     teksF('catatan', 'Catatan (boleh kosong)', 'maxlength="200"');
@@ -585,21 +582,21 @@ function simpanUtangForm() {
   if (!bayar && !f.nama.trim()) { salah('Isi namanya dulu.'); $('#nama').focus(); return; }
   if (!f.jumlah) { salah('Isi jumlah uangnya dulu.'); $('#jumlah').focus(); return; }
   if (bayar && f.jumlah > f.utang.sisa) return salah('Jumlahnya melebihi sisa ' + rp(f.utang.sisa) + '.');
-  if (!f.kas) return salah('Pilih dulu: kas istri atau bukan.');
+  if (!f.kas) return salah('Pilih dulu: lewat dompet atau tanpa dompet.');
   if (f.kas === 'ya' && !f.dompet) return salah('Pilih dompetnya dulu.');
   if (!f.tanggal) return salah('Isi tanggalnya dulu.');
   const isi = { id: f.id, jumlah: f.jumlah, tanggal: f.tanggal, dompet: f.kas === 'ya' ? f.dompet : '', bukanKas: f.kas === 'tidak', catatan: f.catatan, oleh: f.oleh };
   if (bayar) {
     isi.utangId = f.utang.id;
     const terima_ = f.utang.jenis === PIUTANG;
-    yakin(terima_ ? 'Simpan pembayaran ini?' : 'Bayar utang ini?', f.jumlah, [[terima_ ? 'Dari' : 'Kepada', f.utang.nama], [terima_ ? 'Diterima di' : 'Dibayar dari', f.kas === 'ya' ? f.dompet : 'Bukan kas istri'], ['Tanggal', tglPendek(f.tanggal)], ['Catatan', f.catatan]], function () { kirim('simpanBayar', { bayar: isi }, function (d) {
+    yakin(terima_ ? 'Simpan pembayaran ini?' : 'Bayar utang ini?', f.jumlah, [[terima_ ? 'Dari' : 'Kepada', f.utang.nama], [terima_ ? 'Diterima di' : 'Dibayar dari', f.kas === 'ya' ? f.dompet : 'Tanpa dompet'], ['Tanggal', tglPendek(f.tanggal)], ['Catatan', f.catatan]], function () { kirim('simpanBayar', { bayar: isi }, function (d) {
       const lunas = f.jumlah === f.utang.sisa;
       tutup(); terima(d); segarkanCari(); kabar(lunas ? f.utang.jenis + ' ' + f.utang.nama + ' lunas! 💜' : 'Pembayaran tersimpan.'); if (lunas) taburHati();
     }); });
   } else {
     Object.assign(isi, { jenis: f.jenis, nama: f.nama, jatuhTempo: f.jatuhTempo, sumberLain: f.sumberLain });
     const pinjam = f.jenis === PIUTANG;
-    yakin(f.edit ? 'Simpan perubahan ini?' : 'Simpan ' + f.jenis.toLowerCase() + ' ini?', f.jumlah, [[pinjam ? 'Yang meminjam' : 'Meminjam dari', f.nama], [pinjam ? 'Sumber dana' : 'Uang masuk ke', f.kas === 'ya' ? f.dompet : 'Bukan kas istri' + (f.sumberLain ? ', ' + f.sumberLain : '')],
+    yakin(f.edit ? 'Simpan perubahan ini?' : 'Simpan ' + f.jenis.toLowerCase() + ' ini?', f.jumlah, [[pinjam ? 'Yang meminjam' : 'Meminjam dari', f.nama], [pinjam ? 'Sumber dana' : 'Uang masuk ke', f.kas === 'ya' ? f.dompet : 'Tanpa dompet' + (f.sumberLain ? ', ' + f.sumberLain : '')],
       ['Tanggal', tglPendek(f.tanggal)], ['Jatuh tempo', f.jatuhTempo && tglPendek(f.jatuhTempo)], ['Catatan', f.catatan]], function () { kirim('simpanUtang', { utang: isi, edit: !!f.edit }, function (d) { tutup(); jenisUtang = f.jenis; layar = 'utang'; terima(d); segarkanCari(); kabar(f.jenis + ' tersimpan.'); }); });
   }
 }
@@ -660,8 +657,7 @@ function atur() {
           '</span></span><span class="angka">' + rp(d.saldo) + '</span></button>'; }).join('') + '</section>';
   };
   return '<div class="kepala">' + PANGGUNG + '<h1 style="font-size:28px">Atur</h1><p class="redup">' + esc(D.pengaturan.keluarga) + '</p></div>' +
-    '<section><button class="pilihan" data-aksi="oleh"><span class="ikon">✍️</span><span><b>Pencatat di HP ini</b><span class="redup">' + esc(ambil('oleh') || 'Belum dipilih') + '</span></span></button>' +
-    '<button class="pilihan" data-aksi="keluarga"><span class="ikon">👨‍👩‍👧</span><span><b>Nama keluarga dan pencatat</b><span class="redup">' + esc(D.pengaturan.pencatat.join(', ')) + '</span></span></button>' +
+    '<section><button class="pilihan" data-aksi="keluarga"><span class="ikon">💜</span><span><b>Nama panggilan</b><span class="redup">' + esc(D.pengaturan.pencatat[0]) + '</span></span></button>' +
     '<button class="pilihan" data-aksi="pin"><span class="ikon">🔒</span><span><b>Ganti PIN</b><span class="redup">HP lain harus masuk ulang</span></span></button>' +
     '<button class="pilihan" role="switch" aria-checked="' + D.strukAktif + '" data-aksi="sakelarStruk"><span class="ikon">📷</span><span><b>Foto struk</b><span class="redup">' +
     (D.strukAktif ? 'Nyala. Foto dikirim ke Google Gemini untuk dibaca' : D.strukAdaKunci ? 'Mati. Tidak ada foto yang dikirim' : 'Mati. Kunci belum dipasang') + '</span></span><span class="sakelar"></span></button></section>' +
@@ -672,7 +668,7 @@ function atur() {
 function gambarMasuk(salah) {
   if (!DI_APPSCRIPT && !ambil('server')) return gambarAlamat(salah);
   D = null; $('#nav').hidden = true;
-  app.innerHTML = '<div class="pintu">' + PANGGUNG + '<form id="masuk"><h1>Keuangan Keluarga</h1><p>Masukkan PIN untuk membuka catatan. 💜</p>' +
+  app.innerHTML = '<div class="pintu">' + PANGGUNG + '<form id="masuk"><h1>Keuanganku</h1><p>Masukkan PIN untuk membuka catatan. 💜</p>' +
     '<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" aria-label="PIN" required>' +
     '<button class="tbl">Buka</button>' + (DI_APPSCRIPT ? '' : '<button type="button" class="tautan" data-aksi="gantiAlamat">Ganti alamat</button>') + '<p class="salah" role="alert">' + esc(salah) + '</p></form></div>';
 }
@@ -720,13 +716,9 @@ function tutupYakin() {
 }
 const uang = function (id, n, besar) { return '<div class="uang' + (besar ? ' besar' : '') + '"><input id="' + id + '" inputmode="numeric" autocomplete="off" placeholder="0" value="' + (n ? (n < 0 ? '-' : '') + titik(n) : '') + '"></div>'; };
 
-function lembarOleh() {
-  buka('Siapa yang mencatat di HP ini?', '<div style="display:grid;gap:10px;padding-top:6px">' + D.pengaturan.pencatat.map(function (n) {
-    return '<button type="button" class="tbl dua-warna" data-aksi="pilihOleh" data-v="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>', '', !ambil('oleh') ? false : true);
-}
 
 function lembarTrx(t) {
-  F = t ? Object.assign({ edit: true }, t) : { id: idBaru(), jenis: KELUAR, jumlah: 0, kategori: '', keDompet: '', catatan: '', tanggal: hariIni(), oleh: ambil('oleh'),
+  F = t ? Object.assign({ edit: true }, t) : { id: idBaru(), jenis: KELUAR, jumlah: 0, kategori: '', keDompet: '', catatan: '', tanggal: hariIni(), oleh: '',
     dompet: dompetAwal(true) };
   buka(F.edit ? 'Ubah transaksi' : 'Catat transaksi', '<div id="isiTrx"></div>', F.edit
     ? '<div class="jajar"><button type="button" class="tbl hapus" data-aksi="hapus">Hapus</button><button class="tbl">Simpan</button></div>'
@@ -818,7 +810,7 @@ function simpanTrx(lagi) {
   const t = Object.assign({}, F), edit = !!F.edit;
   ['foto', 'struk', 'membaca', 'kurangKat', 'katBuka'].forEach(function (k) { delete t[k]; });
   const rinci = t.jenis === TRANSFER ? [['Jenis', TRANSFER], ['Dari', t.dompet], ['Ke', t.keDompet]] : [['Jenis', t.jenis], ['Kategori', t.kategori], [t.jenis === MASUK ? 'Masuk ke' : 'Dibayar dari', t.dompet]];
-  yakin(edit ? 'Simpan perubahan ini?' : 'Simpan transaksi ini?', t.jumlah, rinci.concat([['Tanggal', tglPendek(t.tanggal)], ['Catatan', t.catatan], ['Dicatat oleh', t.oleh]]), function () { kirim('simpanTransaksi', { transaksi: t, edit: edit, bulan: edit ? bulan : t.tanggal.slice(0, 7) }, function (d) {
+  yakin(edit ? 'Simpan perubahan ini?' : 'Simpan transaksi ini?', t.jumlah, rinci.concat([['Tanggal', tglPendek(t.tanggal)], ['Catatan', t.catatan]]), function () { kirim('simpanTransaksi', { transaksi: t, edit: edit, bulan: edit ? bulan : t.tanggal.slice(0, 7) }, function (d) {
     if (!edit) simpan('dompet', t.dompet);
     tutup(); terima(d); segarkanCari(); kabar(edit ? 'Perubahan tersimpan.' : 'Tersimpan: ' + rp(t.jumlah) + ' 💜'); if (!edit) taburHati();
     if (lagi) { lembarTrx(); F.tanggal = t.tanggal; F.jenis = t.jenis; gambarTrx(); $('#jumlah').focus(); pesan.hidden = false; }
@@ -906,7 +898,7 @@ function sembunyikanDompet() {
 }
 function lembarKeluarga() {
   F = { form: 'keluarga' };
-  buka('Nama keluarga dan pencatat', isian('keluarga', 'Nama keluarga', D.pengaturan.keluarga, 'maxlength="40"') + isian('pencatat', 'Pencatat, pisahkan dengan koma', D.pengaturan.pencatat.join(', ')), '<button class="tbl">Simpan</button>');
+  buka('Nama', isian('panggilan', 'Nama untuk sapaan di Beranda', D.pengaturan.pencatat[0], 'maxlength="40"') + isian('keluarga', 'Nama keluarga', D.pengaturan.keluarga, 'maxlength="40"'), '<button class="tbl">Simpan</button>');
 }
 function lembarPin() {
   F = { form: 'pin' };
@@ -924,7 +916,8 @@ function simpanForm() {
     kirim('aturKategori', { jenis: f.jenis, daftar: daftar }, beres);
   }
   if (f.form === 'dompet') kirim('simpanDompet', { lama: f.lama, nama: nilai('nama'), ikon: nilai('ikon'), saldoAwal: angka(nilai('saldoAwal')), aktif: !f.asli || f.asli.aktif, masukTotal: f.jenis === 'Dompet' }, beres);
-  if (f.form === 'keluarga') kirim('simpanPengaturan', { keluarga: nilai('keluarga'), pencatat: nilai('pencatat') }, beres);
+  if (f.form === 'keluarga' && !nilai('panggilan').trim()) return salah('Isi nama panggilannya dulu.');
+  if (f.form === 'keluarga') kirim('simpanPengaturan', { keluarga: nilai('keluarga'), pencatat: nilai('panggilan').replace(/,/g, ' ') }, beres);
   if (f.form === 'pin') {
     if (nilai('baru') !== nilai('ulang')) return salah('PIN baru yang diulang belum sama.');
     kirim('gantiPin', { lama: nilai('lama'), baru: nilai('baru') }, function (r) { simpan('token', r.token); tutup(); kabar('PIN sudah diganti.'); });
@@ -978,8 +971,6 @@ const AKSI = {
   },
   hapus: hapusTrx,
   tutup: tutup,
-  oleh: lembarOleh,
-  pilihOleh: function (b) { simpan('oleh', b.dataset.v); tutup(); gambar(); },
   strukMati: function () { kabar('Fitur ini belum diaktifkan'); },
   sakelarStruk: function (b) {
     const nyala = !D.strukAktif;
@@ -998,7 +989,7 @@ const AKSI = {
   sembunyikan: sembunyikanDompet,
   ubahDompet: function () { lembarDompet(D.dompet.find(function (d) { return d.nama === F.nama; })); },
   jenisDompet: function (b) { F.jenis = b.dataset.v; salah(''); $('#jenisDompet').outerHTML = pilihJenisDompet(F.jenis); },
-  keluar: function () { simpan('token', null); simpan('oleh', null); gambarMasuk(); },
+  keluar: function () { simpan('token', null); gambarMasuk(); },
   gantiAlamat: function () { simpan('server', null); gambarAlamat(); },
   muatUlang: function () { muat(); }
 };
