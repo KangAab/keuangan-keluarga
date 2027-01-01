@@ -240,6 +240,19 @@ section.polos .tbl.dua-warna{background:var(--kartu)}
 .tema{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding-top:4px}
 .tema>*{display:block;text-align:center;cursor:pointer;position:relative}
 .tema b{display:block;font-size:14px;font-weight:600;line-height:1.25;margin-top:8px}
+/* Foto sendiri: di Beranda fotonya setinggi 60% layar. Warnanya dihitung dari foto (warnaFoto). */
+.latarFoto{position:absolute!important;inset:0;background:var(--fotoTema) center/cover}
+.latarFoto::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.depan .latarFoto::after{background:linear-gradient(rgba(0,0,0,.56),rgba(0,0,0,.5) 16%,transparent 34%,transparent 54%,rgba(0,0,0,.56) 74%,rgba(0,0,0,.68))}
+.cuplik .latarFoto::after{content:none}
+:root[data-tema=foto] .kepala{text-shadow:0 1px 8px rgba(0,0,0,.45)}
+:root[data-tema=foto] .kepala .wajah{text-shadow:none}
+:root[data-tema=foto] .kepala.depan{display:flex;flex-direction:column;min-height:60vh;min-height:60svh;padding-bottom:64px}
+:root[data-tema=foto] .depan .atas{margin-bottom:auto}
+:root[data-tema=foto] .hpIsi .kepala.depan{min-height:330px}
+.pintu .latarFoto{inset:0}
+.kartuFoto{display:flex;justify-content:center;gap:0 20px;flex-wrap:wrap}
+.cuplik .ajak{display:grid;place-items:center;font-size:42px;line-height:1}
 .cuplik{display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:400/260;border-radius:20px;border:1px solid var(--garis);background:var(--kepala)}
 .tema [aria-pressed=true] .cuplik{box-shadow:0 0 0 3px var(--kartu),0 0 0 6px var(--utama)}
 .tema [aria-pressed=true] b::before{content:'✓ '}
@@ -254,9 +267,16 @@ section.polos .tbl.dua-warna{background:var(--kartu)}
 .fotoProfil div{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
 .potong{position:relative;overflow:hidden;width:min(270px,72vw,46vh);aspect-ratio:1;margin:14px auto 16px;border-radius:50%;background:var(--lapis);box-shadow:0 0 0 4px var(--kartu),0 0 0 6px var(--utama);touch-action:none;cursor:grab}
 .potong img{position:absolute;max-width:none;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
+.potong.layar{width:min(270px,66vw,calc(44vh/var(--r)));aspect-ratio:1/var(--r);border-radius:22px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.potong.layar::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.56),rgba(0,0,0,.5) 16%,transparent 34%,transparent 54%,rgba(0,0,0,.56) 74%,rgba(0,0,0,.68))}
+.potong .contoh{position:absolute;left:14px;right:14px;z-index:1;pointer-events:none;font:600 15px/1.2 Outfit,sans-serif}
+.potong .contoh.b{bottom:40px;font-size:28px;font-weight:700}
+.potong .contoh.b small{display:block;font-size:11px;font-weight:400;line-height:1.4}
+.potong .contoh.k{left:10px;right:10px;bottom:-4px;height:30px;border-radius:14px;background:var(--kartu)}
 .zoom{display:flex;align-items:center;gap:10px;max-width:330px;margin:auto}
 .zoom button{flex:none;width:44px;height:44px;border-radius:50%;background:var(--lapis);font-size:24px;line-height:1;text-align:center}
 .zoom input{flex:1;padding:0!important;border:0!important;background:none!important;height:44px!important;accent-color:var(--utama);touch-action:none}
+.tema .susun{display:block}
 .batalFoto{display:block;margin:4px auto 0;text-align:center}
 .gantiFoto:focus-within{outline:3px solid var(--aksen);outline-offset:2px;border-radius:20px}
 
@@ -285,6 +305,8 @@ nav [aria-current=page]{color:var(--utama);font-weight:700}
 nav [aria-current=page] svg{fill:color-mix(in srgb,var(--utama) 22%,transparent)}
 nav .tambah{width:84px;height:80px;min-height:0;margin:-34px -4px 0;color:#fff;filter:drop-shadow(0 6px 10px rgba(255,95,168,.45))}
 nav .tambah svg{width:84px;height:80px;stroke:none}
+:root[data-tema=foto] nav .tambah{filter:drop-shadow(0 6px 10px rgba(0,0,0,.28))}
+:root[data-tema=foto] nav .tambah path:nth-child(2){stroke:rgba(255,255,255,.55)!important}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Lembar */
@@ -551,6 +573,7 @@ const U = {
 };
 // Tema disimpan di HP ini saja. Warnanya di CSS (data-tema), gambarnya di sini.
 const TEMA = {
+  foto: ['Foto sendiri', null, '📷'],
   idola: ['Tujuh idola', () => { const h = (x, y, s, r) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="${HATI}"/>`; return '<g class="hiasan">' + h(340, 48, 3.4, 14) + h(376, 84, 1.8, -10) + h(290, 40, 1.5, -12) + '</g>' + stiker([['#4a2f28', '#7a4bdc', '#fff'], ['#ff8fbe', '#fff', '#ff5fa8'], ['#2a2140', '#ffcf5c', '#7430e0'], ['#8d5cf0', '#2d1b52', '#ff9ccb'], ['#e9bd62', '#ff9ccb', '#fff'], ['#6aa7ea', '#fff', '#7430e0'], ['#8a5236', '#5a3a94', '#ffcf5c']]
     .map((k, i) => chibi(41 + i * 53, 172 + (i % 2) * 7, i, k[0], k[1], k[2])).join('')); }],
   awan: ['Awan senja', () => (c(352, 52, 30, '#fff3e0') + bintang(240, 34, .8, '#fff') + bintang(290, 62, .6, '#fff') + awan(-10, 206, 1.25, '#fff', .7) + awan(120, 222, 1.3, '#fff', .85) + awan(270, 214, 1.5, '#fff', .95) + '<rect y="232" width="400" height="30" fill="#fff"/>') + stiker(st(330, 172, .95, -6, S.paus) + st(196, 176, .92, -4, S.balon) + st(52, 174, .95, -14, S.lampu) + st(106, 188, .85, 12, S.kartu('#ff9ccb')))],
@@ -570,19 +593,52 @@ const TEMA = {
   batik: ['Batik kawung', () => { let o = ''; for (let y = 0; y < 5; y++) for (let x = 0; x < 7; x++) o += `<g transform="translate(${x * 64 + 8} ${y * 64 + 4})"><ellipse cx="-16" cy="-16" rx="21" ry="11" transform="rotate(45 -16 -16)"/><ellipse cx="16" cy="-16" rx="21" ry="11" transform="rotate(-45 16 -16)"/><ellipse cx="-16" cy="16" rx="21" ry="11" transform="rotate(-45 -16 16)"/><ellipse cx="16" cy="16" rx="21" ry="11" transform="rotate(45 16 16)"/></g>`; return '<g fill="#f0b860" opacity=".13">' + o + '</g><path d="M0 226h400v36H0z" fill="#5a1f1c"/><path d="M0 226h400" stroke="#f0b860" stroke-width="4"/>' + stiker(st(56, 184, .98, 0, U.payungGeulis) + st(144, 196, .95, 0, U.bakul) + st(214, 200, .85, 12, U.melati) + st(284, 192, .98, 4, U.kipas) + st(356, 200, .85, -10, U.melati)); }, '🤎'],
   polos: ['Putih polos', () => [[150, .05], [112, .06], [76, .08], [42, .12]].map(p => c(372, 262, p[0], '#ff8a7a', p[1])).join(''), '🤍']
 };
-const temaKini = function () { const t = ambil('tema'); return TEMA[t] ? t : 'kucing'; };
-const gambarTema = function (t) { return '<svg class="panggung" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + TEMA[t][1]() + '</svg>'; };
+const temaKini = function () { const t = ambil('tema'); return TEMA[t] && (t !== 'foto' || ambil('fotoTema')) ? t : 'kucing'; };
+const gambarTema = function (t) { return t === 'foto' ? '<div class="latarFoto"></div>' : '<svg class="panggung" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + TEMA[t][1]() + '</svg>'; };
 const hatiTema = function () { return TEMA[temaKini()][2] || '💜'; };
 const panggung = function () { return gambarTema(temaKini()); };
+/** Warna tema Foto sendiri: r = rona utama, k = kepekatan, a = rona aksen. Terang-gelapnya dihitung supaya tulisan selalu terbaca. */
+function hsl(r, k, t) { const f = function (n) { const q = (n + r / 30) % 12; return Math.round(255 * (t / 100 - k / 100 * Math.min(t / 100, 1 - t / 100) * Math.max(-1, Math.min(q - 3, 9 - q, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); }
+const terangWarna = function (x) { const v = [1, 3, 5].map(function (i) { const n = parseInt(x.slice(i, i + 2), 16) / 255; return n <= .03928 ? n / 12.92 : Math.pow((n + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const beda = function (a, b) { a = terangWarna(a); b = terangWarna(b); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
+function sampai(r, k, t, arah, lawan, batas) { while (t > 2 && t < 98 && beda(hsl(r, k, t), lawan) < batas) t += arah; return hsl(r, k, t); }
+function gayaFoto() {
+  let e = $('#gayaFoto'); const foto = ambil('fotoTema');
+  if (!foto) return e && e.remove();
+  if (!e) { e = document.createElement('style'); e.id = 'gayaFoto'; document.head.append(e); }
+  const w = (ambil('warnaTema') || '220,6,220').split(',').map(Number), r = w[0], k = w[1], a = w[2], m = Math.min, isi = function (o) { return Object.keys(o).map(function (n) { return '--' + n + ':' + o[n]; }).join(';'); };
+  const aksen = sampai(r, m(k * 1.2, 90), 60, 1, '#2d0619', 6.5), dua = sampai(a, m(k * 1.5, 85), 64, 1, '#2d0619', 6.5), lt = hsl(r, m(k, 60), 89), lg = hsl(r, m(k, 30), 17), ut = sampai(r, m(k, 75), 42, -1, lt, 5.5), ug = sampai(r, m(k, 85), 70, 1, lg, 7.5), akar = ':root[data-tema=foto]';
+  e.textContent = ':root{--fotoTema:url(' + foto + ')}' + akar + '{' + isi({ kepala: hsl(r, m(k, 35), 16), 'kepala-ink': '#fff', 'kepala-redup': '#f4f4f8', pil: 'rgba(0,0,0,.38)', f1: hsl(r, m(k, 75), 82), f2: hsl(a, m(k, 80), 82), f3: hsl((r + 40) % 360, m(k, 45), 84), f4: hsl((a + 320) % 360, m(k, 45), 84) }) + '}' +
+    '@media not all and (prefers-color-scheme:dark){' + akar + '{' + isi({ bg: hsl(r, m(k, 60), 95), lapis: lt, garis: hsl(r, m(k, 45), 81), ink: hsl(r, m(k, 45), 13), redup: sampai(r, m(k, 18), 40, -1, lt, 5), utama: ut, pilih: ut, aksen: aksen, masuk: sampai(r, m(k, 75), 50, -1, '#ffffff', 3.2), keluar: sampai(a, m(k * 1.5, 85), 60, -1, '#ffffff', 2.3) }) + '}}' +
+    '@media (prefers-color-scheme:dark){' + akar + '{' + isi({ bg: hsl(r, m(k, 35), 6), kartu: hsl(r, m(k, 30), 11), lapis: lg, garis: hsl(r, m(k, 28), 25), ink: hsl(r, m(k, 50), 97), redup: sampai(r, m(k, 20), 70, 1, lg, 6.5), utama: ug, 'utama-ink': hsl(r, m(k, 70), 12), pilih: ug, 'pilih-ink': hsl(r, m(k, 70), 12), aksen: aksen, masuk: hsl(r, m(k, 70), 60), keluar: dua }) + '}}';
+}
+/** Warna mayoritas foto, dihitung dari luasnya (banyaknya titik), bukan dari yang paling mencolok. Hitam, putih, dan abu-abu yang mengisi lebih dari 3/4 foto = warna netral. */
+function warnaFoto(c) {
+  const d = document.createElement('canvas'); d.width = 40; d.height = 50; const x = d.getContext('2d'); x.drawImage(c, 0, 0, 40, 50);
+  const p = x.getImageData(0, 0, 40, 50).data, n = new Array(36).fill(0), pekat = new Array(36).fill(0); let banyak = 0;
+  for (let i = 0; i < p.length; i += 4) {
+    const r = p[i], g = p[i + 1], b = p[i + 2], t = Math.max(r, g, b), s = t - Math.min(r, g, b); if (s < 20 || s / t < .12) continue;
+    const o = (t === r ? (g - b) / s + 6 : t === g ? (b - r) / s + 2 : (r - g) / s + 4) % 6 * 60, j = Math.floor(o / 10) % 36;
+    n[j]++; pekat[j] += s / (255 - Math.abs(2 * t - s - 255)); banyak++;
+  }
+  const q = n.map(function (v, i) { return n[(i + 35) % 36] * .6 + v + n[(i + 1) % 36] * .6; }), atas = function (boleh) { let j = -1; q.forEach(function (v, i) { if (boleh(i) && (j < 0 || v > q[j])) j = i; }); return j; };
+  if (banyak < 20) return '220,6,220';
+  const u = atas(function () { return true; }), jauh = function (i) { const z = Math.abs(i - u); return Math.min(z, 36 - z); }, a = atas(function (i) { return jauh(i) >= 5; });
+  if (banyak < 500) return [u * 10 + 5, 6, u * 10 + 5].join();
+  return [u * 10 + 5, Math.round(Math.min(80, Math.max(25, pekat[u] / n[u] * 100))), q[a] > q[u] * .06 ? a * 10 + 5 : (u * 10 + 35) % 360].join();
+}
 function terapkanTema() {
+  gayaFoto();
   document.documentElement.dataset.tema = temaKini();
   const m = $('meta[name=theme-color]'); if (m) m.content = (getComputedStyle(document.documentElement).getPropertyValue('--kepala').match(/#\w{6}/) || ['#c4a5f6'])[0];
 }
 function lembarTema() {
   const kini = temaKini();
   buka('Tema', '<div class="tema">' + Object.keys(TEMA).map(function (k) {
+    if (k === 'foto' && !ambil('fotoTema')) return '<label class="gantiFoto susun"><span class="cuplik" style="background:var(--lapis)"><span class="ajak">📷</span></span><b>' + TEMA[k][0] + '</b><input type="file" id="fotoTema" accept="image/*"></label>';
     return '<button type="button" data-aksi="pilihTema" data-v="' + k + '" aria-pressed="' + (k === kini) + '"><span class="cuplik" data-tema="' + k + '">' + gambarTema(k) + '</span><b>' + TEMA[k][0] + '</b></button>'; }).join('') + '</div>' +
-    '<p class="redup" style="margin-top:12px">Tema hanya tersimpan di HP ini.</p>');
+    '<p class="redup" style="margin-top:12px">Tema dan fotonya hanya tersimpan di HP ini, tidak dikirim ke mana pun.</p>');
+  if (ambil('fotoTema')) $('.tema').insertAdjacentHTML('beforebegin', '<div class="kartuFoto"><label class="tautan gantiFoto">Ganti foto tema<input type="file" id="fotoTema" accept="image/*"></label><button type="button" class="tautan" data-aksi="hapusFotoTema">Hapus foto tema</button></div>');
 }
 function pakaiTema(k) {
   simpan('tema', k); terapkanTema(); gambar();
@@ -820,7 +876,7 @@ function beranda() {
   const kartu = function (l) { return '<div class="dompet">' + l.map(function (d) { return '<button class="foto" data-aksi="mutasi" data-v="' + esc(d.nama) + '" aria-label="Lihat mutasi ' + esc(d.nama) + ', saldo ' + rp(d.saldo) + '"><i>' + esc(d.ikon) + '</i><span>' + esc(d.nama) + '</span><b class="angka">' + rp(d.saldo) + '</b></button>'; }).join('') + '</div></section>'; };
   const ang = perKategori().filter(function (k) { return k.aktif && k.anggaran > 0; })
     .sort(function (a, b) { return b.pakai / b.anggaran - a.pakai / a.anggaran; });
-  return '<div class="kepala utama">' + panggung() + '<div class="atas"><p class="sapa">Halo, ' + esc(D.pengaturan.pencatat[0]) + '! ' + hatiTema() + '</p><button class="wajah" data-aksi="profil" aria-label="Profil saya">' + isiWajah() + '</button></div>' +
+  return '<div class="kepala utama depan">' + panggung() + '<div class="atas"><p class="sapa">Halo, ' + esc(D.pengaturan.pencatat[0]) + '! ' + hatiTema() + '</p><button class="wajah" data-aksi="profil" aria-label="Profil saya">' + isiWajah() + '</button></div>' +
     '<p class="redup" style="margin-top:0">Total saldo</p>' + besar(dompet.reduce(function (a, d) { return a + d.saldo; }, sembunyi)) +
     (sembunyi ? '<p class="redup">Termasuk ' + rp(sembunyi) + ' di dompet yang disembunyikan</p>' : '') +
     '</div><div class="ringkas">' + pilihBulan() + '<div class="dua"><div><span class="redup" style="--w:var(--masuk)">Pemasukan</span><b class="angka" style="--n:' + rp(m).length + '">' + rp(m) + '</b></div><div><span class="redup" style="--w:var(--keluar)">Pengeluaran</span><b class="angka" style="--n:' + rp(k).length + '">' + rp(k) + '</b></div></div><div class="baris"><span>' + (m >= k ? 'Sisa bulan ini' : 'Kurang bulan ini') + '</span><b class="angka">' + rp(m - k) + '</b></div></div>' +
@@ -1295,29 +1351,37 @@ function sembunyikanDompet() {
 function isiWajah() { return D.saya.foto ? '<img alt="" src="' + esc(D.saya.foto) + '">' : esc((Array.from(D.saya.nama)[0] || '').toUpperCase()); }
 /** Geser dan zoom sebelum dipasang. A.x dan A.y = titik foto (0 sampai 1) yang berada di tengah lingkaran. */
 let A = null;
-function aturFoto(berkas) {
+function aturFoto(berkas, tema) {
   kecilkan(berkas, 1600).then(function (url) { return new Promise(function (ok, gagal) {
     const img = new Image(); img.onload = function () { ok(img); }; img.onerror = function () { gagal(new Error('Foto ini tidak bisa dibuka. Coba foto lain.')); }; img.src = url;
   }); }).then(function (img) {
-    if (!$('.fotoProfil')) return;
-    A = { img: img, x: .5, y: img.naturalHeight > img.naturalWidth ? .42 : .5, z: 1, jari: new Map() };
-    buka('Atur foto', '<p class="redup" style="text-align:center">Geser fotonya. Cubit atau pakai penggeser untuk zoom.</p><div class="potong" tabindex="0" role="group" aria-label="Posisi foto, geser dengan tombol panah"></div>' +
+    if (!$(tema ? '.tema' : '.fotoProfil')) return;
+    const r = tema ? Math.min(1.7, Math.max(.7, innerHeight * .6 / Math.min(innerWidth, 560))) : 1;
+    A = { img: img, x: .5, y: img.naturalHeight > img.naturalWidth ? .42 : .5, z: 1, r: r, jari: new Map() };
+    buka('Atur foto', '<p class="redup" style="text-align:center">Geser fotonya. Cubit atau pakai penggeser untuk zoom.' + (tema ? ' Beginilah nanti tampil di Beranda.' : '') + '</p><div class="potong' + (tema ? ' layar" style="--r:' + r.toFixed(3) : '') + '" tabindex="0" role="group" aria-label="Posisi foto, geser dengan tombol panah">' + (tema ? '<span class="contoh" style="top:14px">Halo, ' + esc(D.saya.nama) + '!</span><span class="contoh b"><small>Total saldo</small>Rp1.250.000</span><span class="contoh k"></span>' : '') + '</div>' +
       '<div class="zoom"><button type="button" data-aksi="zoomFoto" data-v="-1" aria-label="Perkecil">−</button><input type="range" id="zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom foto"><button type="button" data-aksi="zoomFoto" data-v="1" aria-label="Perbesar">+</button></div>',
-      '<button type="button" class="tbl" data-aksi="pasangFoto">Pasang foto</button><button type="button" class="tautan batalFoto" data-aksi="profil">Batal</button>');
-    img.alt = ''; img.draggable = false; $('.potong').append(img); letakFoto();
+      '<button type="button" class="tbl" data-aksi="' + (tema ? 'pasangFotoTema' : 'pasangFoto') + '">Pasang foto</button><button type="button" class="tautan batalFoto" data-aksi="' + (tema ? 'tema' : 'profil') + '">Batal</button>');
+    img.alt = ''; img.draggable = false; $('.potong').prepend(img); letakFoto();
   }).catch(function (e) { kabar(e.message); });
 }
-/** Sisi foto yang terlihat di dalam lingkaran, dalam piksel foto. */
-const sisiFoto = function () { return Math.min(A.img.naturalWidth, A.img.naturalHeight) / A.z; };
+/** Lebar foto yang terlihat di dalam bingkai, dalam piksel foto. Tingginya = lebar x A.r. */
+const sisiFoto = function () { return Math.min(A.img.naturalWidth, A.img.naturalHeight / A.r) / A.z; };
 function letakFoto() {
   const w = A.img.naturalWidth, t = A.img.naturalHeight; A.z = Math.min(4, Math.max(1, A.z));
   const s = sisiFoto(), jepit = function (v, p) { return Math.min(1 - s / p / 2, Math.max(s / p / 2, v)); };
-  A.x = jepit(A.x, w); A.y = jepit(A.y, t);
-  A.img.style.cssText = 'width:' + w / s * 100 + '%;left:' + (50 - A.x * w / s * 100) + '%;top:' + (50 - A.y * t / s * 100) + '%';
+  A.x = jepit(A.x, w); A.y = jepit(A.y, t / A.r);
+  A.img.style.cssText = 'width:' + w / s * 100 + '%;left:' + (50 - A.x * w / s * 100) + '%;top:' + (50 - A.y * t / s / A.r * 100) + '%';
   $('#zoom').value = A.z;
 }
 /** Menggeser sejauh dx, dy piksel layar. */
 function geserFoto(dx, dy) { const k = sisiFoto() / $('.potong').clientWidth; A.x -= dx * k / A.img.naturalWidth; A.y -= dy * k / A.img.naturalHeight; }
+/** Foto tema disimpan di HP ini saja, tidak dikirim ke server. */
+function pasangFotoTema() {
+  const c = document.createElement('canvas'), s = sisiFoto(), t = s * A.r, w = Math.round(Math.min(1000, Math.max(s, 400))), h = Math.round(w * A.r); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(A.img, A.x * A.img.naturalWidth - s / 2, A.y * A.img.naturalHeight - t / 2, s, t, 0, 0, w, h);
+  const warna = warnaFoto(c); let q = .84, hasil; do { hasil = c.toDataURL('image/jpeg', q); q -= .12; } while (hasil.length > 900000 && q > .3);
+  simpan('fotoTema', hasil); simpan('warnaTema', warna); simpan('tema', 'foto'); terapkanTema(); tutup(); layar = 'beranda'; gambar(); scrollTo(0, 0); kabar('Tema fotomu sudah terpasang.');
+}
 /** Hasilnya 240 piksel, mutunya diturunkan sampai muat di satu sel Google Sheets. */
 function hasilFoto() {
   const c = document.createElement('canvas'), s = sisiFoto(); c.width = c.height = 240;
@@ -1558,7 +1622,7 @@ const TOPIK = [
     ['Ketuk Simpan.', '.kaki .tbl', { dasar: 'atur', data: function (d) { d.kategori[4].aktif = false; }, lembar: function () { lembarUrut(KELUAR); } }]] },
   { k: 'profil', ikon: '🎨', judul: 'Tema dan profil', ket: 'Ganti tampilan, foto, PIN, dan akun', langkah: [
     ['Buka Atur, lalu ketuk Tema.', '[data-p=tema]', { dasar: 'atur' }],
-    ['Pilih tema yang disukai. Tema hanya berubah di HP ini.', '[data-v=bunga]', { dasar: 'atur', lembar: lembarTema }],
+    ['Pilih tema yang disukai, atau pakai fotomu lewat Foto sendiri. Tema hanya berubah di HP ini.', '[data-v=bunga]', { dasar: 'atur', lembar: lembarTema }],
     ['Untuk foto, nama, PIN, dan akun, ketuk Profil saya.', '[data-p=profil]', { dasar: 'atur' }],
     ['Ketuk Tambah foto, lalu geser dan zoom sampai pas. Fotonya tampil di kanan atas Beranda.', '.gantiFoto', { dasar: 'atur', lembar: lembarProfil }],
     ['Ganti PIN di sini. Pakai 6 sampai 12 angka yang mudah diingat.', '[data-p=pin]', { dasar: 'atur', lembar: lembarProfil }],
@@ -1726,6 +1790,7 @@ const AKSI = {
   profil: lembarProfil, hapusFoto: hapusFoto,
   zoomFoto: function (b) { A.z += b.dataset.v * .25; letakFoto(); },
   pasangFoto: function () { kirim('simpanFoto', { foto: hasilFoto() }, function (d) { terima(d); if ($('.potong')) lembarProfil(); kabar('Foto profil tersimpan.'); }); },
+  pasangFotoTema: pasangFotoTema, hapusFotoTema: function () { simpan('fotoTema', null); simpan('warnaTema', null); pakaiTema(temaKini()); kabar('Foto tema dihapus.'); },
   panduan: function () { bukaPanduan(); }, tutupPanduan: tutupPanduan, daftarPandu: daftarPandu, topik: function (b) { mulaiTopik(b.dataset.v); },
   panduMaju: function () { majuPandu(); }, panduMundur: function () { P.putar = false; P.n--; gambarPandu(); }, panduPutar: function () { P.putar = !P.putar; gambarPandu(); },
   gantiAkun: function () { kembaliKe = D.saya.nama; tutup(); gambarMasuk(); scrollTo(0, 0); },
@@ -1771,6 +1836,7 @@ document.addEventListener('input', function (e) {
   if (i.id === 'kata') { kata = i.value; hasilCari = null; $('#hasil').innerHTML = isiRiwayat(); clearTimeout(jamCari); urutCari++; jamCari = setTimeout(cari, 400); }
 });
 document.addEventListener('change', function (e) {
+  if (e.target.id === 'fotoTema' && e.target.files[0]) { aturFoto(e.target.files[0], true); e.target.value = ''; }
   if (e.target.id === 'fotoProfil' && e.target.files[0]) { aturFoto(e.target.files[0]); e.target.value = ''; }
   if (e.target.id === 'foto' && e.target.files[0]) bacaFoto(e.target.files[0]);
   if (e.target.id === 'tanggal' && !F.form) { F.tanggal = e.target.value; const y = $('.badan').scrollTop; gambarTrx(); $('.badan').scrollTop = y; }
