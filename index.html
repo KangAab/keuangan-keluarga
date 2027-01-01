@@ -905,7 +905,7 @@ function atur() {
   };
   const kelompokDompet = function (tab) {
     return '<section><div class="baris"><h2>' + (tab ? 'Tabungan' : 'Dompet') + '</h2><button class="tautan" data-aksi="dompet" data-jenis="' + (tab ? 'Tabungan' : 'Dompet') + '">+ Tambah</button></div>' +
-      '<p class="redup">' + (tab ? 'Tidak dihitung di Total saldo dan tidak bisa dipakai membayar. ' : '') + 'Ketuk untuk ganti nama atau menyembunyikan.</p>' + D.dompet.map(function (d, i) {
+      '<p class="redup">' + (tab ? 'Tidak dihitung di Total saldo dan tidak bisa dipakai membayar. ' : '') + 'Ketuk untuk mengisi saldo awal, ganti nama, atau menyembunyikan.</p>' + D.dompet.map(function (d, i) {
         return (d.masukTotal === false) !== tab ? '' : '<button class="pilihan" data-aksi="dompet" data-i="' + i + '"><span class="ikon">' + esc(d.ikon) + '</span><span><b>' + esc(d.nama) + '</b><span class="redup">' + (d.aktif ? 'Saldo awal ' + rp(d.saldoAwal) : '🙈 Disembunyikan') +
           '</span></span><span class="angka">' + rp(d.saldo) + '</span></button>'; }).join('') + '</section>';
   };
@@ -1368,6 +1368,20 @@ const TOPIK = [
     ['Pilih Tambahkan ke Layar utama. Gulir menunya kalau belum terlihat.', '.sfTambah', { polos: '<div class="sf"><div class="sfBar atas"><span class="sfAlamat">kangaab.github.io</span><span class="sfTitik">⋮</span></div><div class="sfIsi"><b>UangKu</b><i></i><i></i><i class="p"></i></div><div class="sfMenu"><p>Tab baru</p><p>Histori</p><p>Bookmark</p><p class="sfTambah">Tambahkan ke Layar utama</p><p>Setelan</p></div></div>' }],
     ['Ketuk Instal. Di beberapa HP tulisannya Tambahkan.', '.sfOke', { polos: '<div class="sf"><div class="sfIsi redupIsi"><b>UangKu</b><i></i><i></i><i class="p"></i></div><div class="sfKotak"><b>Instal aplikasi</b><p>💜 UangKu</p><div><span>Batal</span><span class="sfOke">Instal</span></div></div></div>' }],
     ['Selesai. Kalau ikonnya belum ada di layar utama, cari di daftar semua aplikasi, lalu tahan dan geser ke layar utama.', '.sfIkon', { polos: '<div class="sf rumah"><div class="sfPetak bulat"><i></i><i></i><i></i><i></i><i></i><span class="sfIkon"><i>💜</i>UangKu</span></div></div>' }]] },
+  { k: 'saldo', ikon: '💰', judul: 'Mengisi semua saldo awal', ket: 'Langkah pertama sebelum mencatat', langkah: [
+    ['Buka Atur.', 'nav [data-q=atur]', { data: SALDO_CONTOH() }],
+    ['Mulai dari uang tunai. Ketuk Tunai.', '[data-p=dompet][data-i="0"]', { dasar: 'atur', data: SALDO_CONTOH() }],
+    ['Isi Saldo awal dengan uang yang ada sebelum kamu mulai mencatat.', '[data-id2=saldoAwal]', { dasar: 'atur', data: SALDO_CONTOH(), lembar: SALDO_ISI(0, '400.000'), ketik: true }],
+    ['Ketuk Simpan.', '.kaki .tbl', { dasar: 'atur', data: SALDO_CONTOH(), lembar: SALDO_ISI(0, '400.000') }],
+    ['Berikutnya, ketuk Rekening Bank.', '[data-p=dompet][data-i="1"]', { dasar: 'atur', data: SALDO_CONTOH(400000) }],
+    ['Isi sesuai saldo di aplikasi bankmu, lalu ketuk Simpan.', '[data-id2=saldoAwal]', { dasar: 'atur', data: SALDO_CONTOH(400000), lembar: SALDO_ISI(1, '3.000.000'), ketik: true }],
+    ['Lakukan hal yang sama untuk E-Wallet.', '[data-p=dompet][data-i="2"]', { dasar: 'atur', data: SALDO_CONTOH(400000, 3000000) }],
+    ['Punya rekening atau e-wallet lain? Ketuk Tambah, lalu isi nama dan saldo awalnya.', '[data-p=dompet][data-jenis=Dompet]', { dasar: 'atur', data: SALDO_CONTOH(400000, 3000000, 150000) }],
+    ['Sekarang tabungan. Ketuk Tabungan Umroh.', '[data-p=dompet][data-i="3"]', { dasar: 'atur', data: SALDO_CONTOH(400000, 3000000, 150000) }],
+    ['Isi tabungan yang sudah terkumpul, lalu ketuk Simpan. Kalau belum ada, biarkan kosong.', '[data-id2=saldoAwal]', { dasar: 'atur', data: SALDO_CONTOH(400000, 3000000, 150000), lembar: SALDO_ISI(3, '1.000.000'), ketik: true }],
+    ['Punya utang atau piutang lama? Buka Utang piutang di Beranda, lalu catat satu per satu.', '[data-q=utang]', { data: SALDO_CONTOH(400000, 3000000, 150000, 1000000) }],
+    ['Untuk yang lama, pilih Tanpa dompet supaya saldo yang tadi diisi tidak berubah.', pilih('kas', 'tidak'), { dasar: 'utang', data: SALDO_CONTOH(400000, 3000000, 150000, 1000000), lembar: formUtang('Catat piutang', { nama: 'Bu Rina', jumlah: 200000 }) }],
+    ['Selesai. Total saldo sudah terisi. Selanjutnya cukup catat uang masuk dan keluar.', '.sisa', { data: SALDO_CONTOH(400000, 3000000, 150000, 1000000) }]] },
   { k: 'keluar', ikon: '🛒', judul: 'Mencatat pengeluaran', ket: 'Yang paling sering dipakai', langkah: [
     ['Ketuk tombol hati untuk mulai mencatat.', '[data-p=tambah]', {}],
     ['Ketik jumlah uangnya. Titiknya muncul sendiri.', JML, { lembar: formTrx({ jumlah: 50000 }), ketik: true }],
@@ -1452,6 +1466,16 @@ const TOPIK = [
     ['Buatkan PIN, ulangi sekali lagi, lalu ketuk Tambah.', '.kaki .tbl', { dasar: 'atur', data: ADMIN_CONTOH, lembar: function () { lembarPenggunaBaru(false); ['nama', 'baru', 'ulang'].forEach(function (k, i) { $('#' + k).setAttribute('value', i ? '000000' : 'Adik'); }); } }],
     ['Kirimkan tautan aplikasi, nama, dan PIN kepada orangnya. Kalau lupa PIN, ketuk namanya di sini.', '[data-p=pengguna]', { dasar: 'atur', data: function (d) { ADMIN_CONTOH(d); d.pengguna.push({ id: 'b', nama: 'Adik', aktif: true }); }, kabar: 'Adik sudah bisa masuk.' }]] }
 ];
+/** Akun yang baru dibuat: belum ada catatan, saldo Tunai, Rekening Bank, E-Wallet, dan Tabungan Umroh diisi berurutan. */
+function SALDO_CONTOH() {
+  const isi = arguments;
+  return function (d) {
+    d.transaksi = []; d.tren.forEach(function (t) { t.masuk = t.keluar = 0; });
+    d.dompet.splice(2, 0, Object.assign({}, d.dompet[0], { nama: 'E-Wallet', ikon: '📱' }));
+    d.dompet.forEach(function (w, i) { w.saldo = w.saldoAwal = isi[i] || 0; });
+  };
+}
+function SALDO_ISI(i, nilai) { return function () { lembarDompet(D.dompet[i]); $('#saldoAwal').setAttribute('value', nilai); }; }
 function ADMIN_CONTOH(d) { d.saya = { id: 'contoh', nama: 'Rani', admin: true, pengelola: true }; d.pengguna = [{ id: 'contoh', nama: 'Rani', admin: true, aktif: true }]; }
 
 /** Alamat halaman video panduan. Kalau dikosongkan, tautannya tidak tampil. */
