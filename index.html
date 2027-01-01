@@ -299,10 +299,28 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #pesan{position:fixed;left:16px;right:16px;bottom:118px;max-width:528px;margin:auto;background:var(--ink);color:var(--bg);border-radius:26px;padding:6px 10px 6px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:20;min-height:52px;font-weight:500}
 #pesan button{color:inherit;font-weight:700;text-decoration:underline;min-height:44px;padding:0 10px}
 #muat{position:fixed;inset:0 0 auto;height:4px;background:var(--aksen);z-index:30;transform-origin:left;animation:jalan 1.2s infinite ease-in-out}
+/* Kotak candaan selama menunggu: di atas layar HP, warnanya ikut tema, tidak menghalangi ketukan. */
+.canda{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));max-width:420px;margin:0 auto;background:var(--pilih);color:var(--pilih-ink);padding:12px 18px 14px;border-radius:20px;font-weight:500;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.28);z-index:31;pointer-events:none;animation:candaMasuk .25s ease-out}
+.canda .h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:4px}
+.canda .h i{width:13px;height:13px;border:2px solid transparent;border-color:currentColor transparent currentColor currentColor;border-radius:50%;flex:none;animation:candaPutar .8s linear infinite}
+.canda.ok .h i{display:none}
+.canda .c{animation:candaGanti .3s}
+.pintu.sapaan{position:fixed;inset:0;z-index:25;min-height:0;margin:0;justify-content:center;text-align:center;animation:candaGanti .25s;transition:opacity .25s}
+.pintu.sapaan.usai{opacity:0;pointer-events:none}
+.sapaan .isi{position:relative;width:100%;max-width:420px;margin:auto}
+.sapaan h1{font-size:40px;line-height:1.12;margin:2px 0 16px;overflow-wrap:anywhere;text-wrap:balance}
+.sapaan .kata{color:var(--kepala-ink);font-size:19px;font-weight:500;line-height:1.45;text-wrap:balance}
+.sapaan .laju{width:168px;height:6px;border-radius:3px;background:var(--pil);overflow:hidden;margin:30px auto 10px}
+.sapaan .laju i{display:block;width:40%;height:100%;border-radius:3px;background:var(--pilih);animation:sapaanLaju 1.3s ease-in-out infinite alternate}
+.sapaan .tunggu{font-size:14px}
+@keyframes sapaanLaju{to{transform:translateX(150%)}}
+@keyframes candaPutar{to{transform:rotate(360deg)}}
+@keyframes candaMasuk{from{opacity:0;transform:translateY(-14px)}}
+@keyframes candaGanti{from{opacity:0}}
 @keyframes jalan{0%{transform:scaleX(0)}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 .hati{position:fixed;bottom:110px;z-index:19;width:26px;height:26px;stroke:none;pointer-events:none;animation:naik 1.5s ease-out forwards}
 @keyframes naik{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translateY(-46vh) scale(1.2);opacity:0}}
-@media (prefers-reduced-motion:reduce){#muat{animation:none}.hati{display:none}}
+@media (prefers-reduced-motion:reduce){#muat,.canda,.canda .h i,.canda .c,.pintu.sapaan,.sapaan .laju i{animation:none}.sapaan .laju i{width:100%}.hati{display:none}}
 /* Panduan interaktif */
 #tanya{position:fixed;z-index:6;right:max(16px + env(safe-area-inset-right,0px),50% - 264px);bottom:calc(98px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;background:var(--utama);color:var(--utama-ink);border:3px solid var(--kartu);font:700 26px/1 Outfit,sans-serif;text-align:center;box-shadow:0 6px 18px rgba(60,20,130,.32)}
 #nav[hidden]~#tanya{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
@@ -610,19 +628,80 @@ function gambarAlamat(salah) {
   app.innerHTML = '<div class="pintu">' + panggung() + '<form id="alamat"><h1>UangKu</h1><p>Tempel tautan aplikasi dari Apps Script (berakhiran /exec). Cukup sekali.</p>' +
     '<input class="alamat" id="tautan" type="url" autocomplete="off" aria-label="Tautan aplikasi" placeholder="https://script.google.com/…/exec" required><button class="tbl">Lanjut</button><p class="salah" role="alert">' + esc(salah) + '</p></form></div>';
 }
+/* ---------- candaan selama menunggu ----------
+   Muncul hanya bila menunggu lebih dari CANDA_MUNCUL, sekali muncul paling sedikit CANDA_MIN. Halaman tidak ikut ditahan. */
+const CANDA_MUNCUL = 600, CANDA_MIN = 2000, CANDA_GANTI = 5000;
+const CANDA = {
+  muat: ['Sebentar ya, angkanya lagi baris yang rapi 😄', 'Catatannya lagi dibuka. Halamannya lengket kena sambal 😂', 'Uangnya lagi absen satu-satu. Yang jajan belum pulang 😆', 'Dompetnya lagi dicari. Biasanya sih di tas yang satunya 👜😅',
+    'Lagi dihitung. Jangan diajak ngobrol, nanti ngulang dari satu 🤫', 'Nolnya lagi dirapikan, takut ada yang menggelinding 😁', 'Celengannya lagi digoyang dulu, ada isinya kok 🐷😄', 'Sambil nunggu, minum air putih dulu. Gratis 💧😄'],
+  masuk: ['Lagi dibukakan pintu. Kuncinya di bawah pot 🔑😂', 'PIN-nya lagi dicocokkan. Tenang, tidak diintip kok 🙈', 'Karpetnya lagi digelar dulu 😄', 'Salam dulu, baru masuk 😁'],
+  daftar: ['Buku barunya lagi disampul cokelat 📒😄', 'Lagi disiapkan dompet baru. Isinya menyusul ya 😆', 'Halaman pertama lagi ditulis, pakai tulisan paling bagus 😁'],
+  simpan: ['Lagi dicatat rapi. Tulisannya lebih bagus dari resep dokter 😆', 'Pulpennya lagi dicari. Tadi perasaan di sini 😅', 'Dicatat ya, biar tidak cuma ingat di hati 😄', 'Kalkulatornya lagi pemanasan dulu 💪😁', 'Lagi disimpan pelan-pelan, biar tidak lecek 😄', 'Dihitung dua kali, biar hati tenang 😌'],
+  transaksi: ['Uangnya ke mana? Nah, ini lagi ditulis 😂', 'Kembaliannya sudah dihitung belum? Ini lagi dicatat 😁', 'Lagi dicatat. Diskon itu hemat, kalau memang perlu 🤭', 'Cuma seribu dua ribu pun tetap dicatat 😄'],
+  utang: ['Dicatat dulu, biar tetap akrab 🤝😄', 'Janji dicatat, persahabatan selamat 😌', 'Lagi ditulis. Yang ini jangan sampai lupa ya 😁'],
+  hapus: ['Penghapusnya lagi ditiup dulu 😄', 'Lagi dihapus sampai bersih, tidak berbekas 😁'],
+  struk: ['Struknya lagi dibaca. Tulisannya kecil sekali 🤓😂', 'Lagi pakai kacamata dulu buat baca struk 👓😄', 'Belanjaannya banyak juga ya. Lagi dijumlah 😆', 'Lagi cari tulisan "Total". Biasanya paling bikin kaget 😅'],
+  foto: ['Fotonya lagi dicetak. Senyumnya sudah pas 📸😄', 'Lagi dipasangkan bingkai yang cocok 😁'],
+  sapa: ['Dompet tebal itu bonus. Hati tenang itu utama 😌', 'Semoga hari ini yang keluar cuma keringat, bukan saldo 😂', 'Sudah minum air putih? Gratis, tidak perlu dicatat 💧😄', 'Jangan lupa makan. Lapar mata tidak dihitung 🍚😆', 'Rezeki lancar, struk jangan sampai hilang 🤲😄',
+    'Niatnya beli satu, pulangnya sekantong. Yuk dicatat 😁', 'Hari baik dimulai dari catatan yang rapi 😄', 'Uang boleh jalan-jalan, asal pamit dulu di sini 😎', 'Senyum dulu, biar saldonya ikut senyum 😁', 'Menabung sedikit-sedikit, lama-lama lupa sudah banyak 🤭',
+    'Keranjang belanja online boleh penuh. Bayarnya nanti dulu 😂', 'Pelan-pelan saja, yang penting tercatat 💪😄', 'Yang seribuan juga punya perasaan. Dicatat ya 😆', 'Tanggal muda atau tua, semangatnya sama 😄'],
+  lama: ['Agak lama ya? Kayaknya mampir beli gorengan dulu 😂', 'Masih jalan kok. Jangan ditutup dulu ya 🙏😄', 'Sinyalnya lagi olahraga, naik turun 😆', 'Sedikit lagi. Sedikitnya versi internet 😁', 'Yang cepat habis itu gajian, kalau ini sabar dulu 🤭']
+};
+const jenisCanda = function (fungsi, aksi) {
+  if (fungsi !== 'api') return fungsi === 'daftar' ? 'daftar' : 'masuk';
+  return /struk$/i.test(aksi) && !/^atur|^simpan/.test(aksi) ? 'struk' : aksi === 'simpanFoto' ? 'foto' : aksi === 'simpanTransaksi' ? 'transaksi' : /^hapus/.test(aksi) ? 'hapus' : /^simpan(Utang|Bayar)/.test(aksi) ? 'utang' :
+    /^(muat|mutasi|cari)/.test(aksi) ? 'muat' : 'simpan';
+};
+const JUDUL_CANDA = { muat: 'Memuat…', masuk: 'Membuka…', daftar: 'Membuat akun…', hapus: 'Menghapus…', struk: 'Membaca struk…' };
+const SIAP_CANDA = { muat: '✓ Siap', masuk: '✓ Siap', daftar: '✓ Akun siap', hapus: '✓ Terhapus', struk: '✓ Terbaca' };
+/** Bergilir per HP: satu kalimat tidak muncul lagi sebelum kalimat lain kebagian. */
+function pilihCanda(jenis) {
+  const semua = CANDA[jenis].concat(/^(transaksi|utang)$/.test(jenis) ? CANDA.simpan : []);
+  let sudah = ambil('canda-' + jenis).split(',').filter(Boolean).map(Number), sisa = semua.map(function (_, i) { return i; }).filter(function (i) { return sudah.indexOf(i) < 0; });
+  if (!sisa.length) { const akhir = sudah.pop(); sudah = []; sisa = semua.map(function (_, i) { return i; }).filter(function (i) { return i !== akhir; }); }
+  const n = sisa[Math.floor(Math.random() * sisa.length)];
+  simpan('canda-' + jenis, sudah.concat(n).join(','));
+  return semua[n];
+}
+const tunggu = { kotak: null, jenis: '', sejak: 0, muncul: 0, ganti: 0, buang: 0 };
+function isiCanda(teks) { const c = document.createElement('div'); c.className = 'c'; c.textContent = teks; tunggu.kotak.querySelector('.c').replaceWith(c); }
+function buangCanda() { clearTimeout(tunggu.buang); if (tunggu.kotak) tunggu.kotak.remove(); tunggu.kotak = null; }
+function mulaiCanda(jenis) {
+  if ($('.sapaan')) return;   // sapaan sudah menemani
+  tunggu.jenis = jenis; clearTimeout(tunggu.buang);
+  if (tunggu.kotak) { tunggu.kotak.classList.remove('ok'); tunggu.kotak.querySelector('span').textContent = JUDUL_CANDA[jenis] || 'Menyimpan…'; }
+  clearTimeout(tunggu.muncul); clearInterval(tunggu.ganti);
+  const gantian = function () { tunggu.ganti = setInterval(function () { isiCanda(pilihCanda('lama')); }, CANDA_GANTI); };
+  if (tunggu.kotak) return gantian();
+  tunggu.muncul = setTimeout(function () {
+    const k = tunggu.kotak = document.createElement('div');
+    k.className = 'canda'; k.setAttribute('role', 'status');
+    k.innerHTML = '<div class="h"><i></i><span>' + (JUDUL_CANDA[tunggu.jenis] || 'Menyimpan…') + '</span></div><div class="c"></div>';
+    document.body.appendChild(k); isiCanda(pilihCanda(tunggu.jenis)); tunggu.sejak = Date.now(); gantian();
+  }, CANDA_MUNCUL);
+}
+function henti(berhasil) {
+  clearTimeout(tunggu.muncul); clearInterval(tunggu.ganti);
+  if (!tunggu.kotak) return;
+  if (!berhasil) return buangCanda();   // pesan galatnya yang harus terbaca
+  tunggu.kotak.classList.add('ok'); tunggu.kotak.querySelector('span').textContent = SIAP_CANDA[tunggu.jenis] || '✓ Tersimpan';
+  clearTimeout(tunggu.buang); tunggu.buang = setTimeout(buangCanda, Math.max(900, CANDA_MIN - (Date.now() - tunggu.sejak)));
+}
 function server(fungsi) {
   const arg = [].slice.call(arguments, 1);
+  let berhasil = false;
+  if (!sibuk) mulaiCanda(jenisCanda(fungsi, arg[1]));
   sibuk++; $('#muat').hidden = false;
   return new Promise(function (ok, gagal) {
     if (DI_APPSCRIPT) {
       const r = google.script.run.withSuccessHandler(ok).withFailureHandler(gagal);
       r[fungsi].apply(r, arg);
     } else kirimJauh(fungsi, arg).then(ok, gagal);
-  }).catch(function (e) {
+  }).then(function (r) { berhasil = true; return r; }).catch(function (e) {
     const p = String(e && e.message || e).replace(/^(Error|Exception): /, '');
     if (p.indexOf('PERLU_MASUK') >= 0) { simpan('token', null); tutup(); gambarMasuk(); throw new Error('Silakan masuk lagi.'); }
     throw new Error(/NetworkError|HTTP|connection/i.test(p) ? 'Tidak tersambung. Periksa internet lalu coba lagi.' : p);
-  }).finally(function () { if (!--sibuk) $('#muat').hidden = true; });
+  }).finally(function () { if (!--sibuk) { $('#muat').hidden = true; henti(berhasil); } });
 }
 const api = function (aksi, data) { return server('api', ambil('token'), aksi, Object.assign({ bulan: bulan }, data)); };
 
@@ -905,7 +984,7 @@ function atur() {
   };
   const kelompokDompet = function (tab) {
     return '<section><div class="baris"><h2>' + (tab ? 'Tabungan' : 'Dompet') + '</h2><button class="tautan" data-aksi="dompet" data-jenis="' + (tab ? 'Tabungan' : 'Dompet') + '">+ Tambah</button></div>' +
-      '<p class="redup">' + (tab ? 'Tidak dihitung di Total saldo dan tidak bisa dipakai membayar. ' : '') + 'Ketuk untuk mengisi saldo awal, ganti nama, atau menyembunyikan.</p>' + D.dompet.map(function (d, i) {
+      '<p class="redup">' + (tab ? 'Tidak dihitung di Total saldo dan tidak bisa dipakai membayar. ' : '') + 'Ketuk untuk mengisi saldo awal, ganti nama, atau menyembunyikan.' + (tab ? '' : '<br>Punya lebih dari satu rekening bank atau e-wallet? Ketuk <b>+ Tambah</b> untuk tiap rekening.') + '</p>' + D.dompet.map(function (d, i) {
         return (d.masukTotal === false) !== tab ? '' : '<button class="pilihan" data-aksi="dompet" data-i="' + i + '"><span class="ikon">' + esc(d.ikon) + '</span><span><b>' + esc(d.nama) + '</b><span class="redup">' + (d.aktif ? 'Saldo awal ' + rp(d.saldoAwal) : '🙈 Disembunyikan') +
           '</span></span><span class="angka">' + rp(d.saldo) + '</span></button>'; }).join('') + '</section>';
   };
@@ -942,7 +1021,22 @@ function gambarDaftar() {
   scrollTo(0, 0);
 }
 /** Setelah masuk atau mendaftar: simpan tanda masuk, lalu buka Beranda. */
-function bukaAkun(r) { layar = 'beranda'; kembaliKe = ''; simpan('nama', r.nama); simpan('token', r.token); app.innerHTML = '<section><p class="redup">Membuka catatan…</p></section>'; return muat(); }
+function bukaAkun(r) { layar = 'beranda'; kembaliKe = ''; simpan('nama', r.nama); simpan('token', r.token); app.innerHTML = '<section><p class="redup">Membuka catatan…</p></section>'; return sapaan(r.nama, muat); }
+/** Sapaan sesudah masuk, selama Beranda disiapkan. Paling sedikit SAPA_MIN, atau ketuk bila data sudah siap. Gagal memuat = langsung hilang. */
+const SAPA_MIN = 4000;
+function sapaan(nama, kerja) {
+  const s = document.createElement('div'), sejak = Date.now();
+  buangCanda();
+  s.className = 'pintu sapaan'; s.setAttribute('role', 'status');
+  s.innerHTML = panggung() + '<div class="isi"><p>Selamat datang</p><h1>' + esc(nama) + '</h1><p class="kata">' + esc(pilihCanda('sapa')) + '</p><div class="laju"><i></i></div><p class="tunggu">Menyiapkan catatanmu…</p></div>';
+  document.body.appendChild(s);
+  const usai = function () { s.classList.add('usai'); setTimeout(function () { s.remove(); }, 260); };
+  return kerja().then(function () {
+    if (!D) return s.remove();
+    s.querySelector('.tunggu').textContent = 'Siap! Ketuk untuk mulai';
+    s.onclick = usai; setTimeout(usai, Math.max(600, SAPA_MIN - (Date.now() - sejak)));
+  });
+}
 function kirimDaftar(form) {
   const tombol = form.querySelector('.tbl'), gagal = function (p) { form.querySelector('.salah').textContent = p; }, nama = nilai('namaDaftar').trim(), wa = nilai('waDaftar').trim(), pin = nilai('pinDaftar');
   if (tombol.disabled) return;
@@ -1376,7 +1470,7 @@ const TOPIK = [
     ['Berikutnya, ketuk Rekening Bank.', '[data-p=dompet][data-i="1"]', { dasar: 'atur', data: SALDO_CONTOH(400000) }],
     ['Isi sesuai saldo di aplikasi bankmu, lalu ketuk Simpan.', '[data-id2=saldoAwal]', { dasar: 'atur', data: SALDO_CONTOH(400000), lembar: SALDO_ISI(1, '3.000.000'), ketik: true }],
     ['Lakukan hal yang sama untuk E-Wallet.', '[data-p=dompet][data-i="2"]', { dasar: 'atur', data: SALDO_CONTOH(400000, 3000000) }],
-    ['Punya rekening atau e-wallet lain? Ketuk Tambah, lalu isi nama dan saldo awalnya.', '[data-p=dompet][data-jenis=Dompet]', { dasar: 'atur', data: SALDO_CONTOH(400000, 3000000, 150000) }],
+    ['Punya lebih dari satu rekening bank? Ketuk Tambah untuk tiap rekening, misalnya BCA dan Mandiri, lalu isi saldo awalnya masing-masing.', '[data-p=dompet][data-jenis=Dompet]', { dasar: 'atur', data: SALDO_CONTOH(400000, 3000000, 150000) }],
     ['Sekarang tabungan. Ketuk Tabungan Umroh.', '[data-p=dompet][data-i="3"]', { dasar: 'atur', data: SALDO_CONTOH(400000, 3000000, 150000) }],
     ['Isi tabungan yang sudah terkumpul, lalu ketuk Simpan. Kalau belum ada, biarkan kosong.', '[data-id2=saldoAwal]', { dasar: 'atur', data: SALDO_CONTOH(400000, 3000000, 150000), lembar: SALDO_ISI(3, '1.000.000'), ketik: true }],
     ['Punya utang atau piutang lama? Buka Utang piutang di Beranda, lalu catat satu per satu.', '[data-q=utang]', { data: SALDO_CONTOH(400000, 3000000, 150000, 1000000) }],
