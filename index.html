@@ -699,10 +699,19 @@ function server(fungsi) {
     } else kirimJauh(fungsi, arg).then(ok, gagal);
   }).then(function (r) { berhasil = true; return r; }).catch(function (e) {
     const p = String(e && e.message || e).replace(/^(Error|Exception): /, '');
-    if (p.indexOf('PERLU_MASUK') >= 0) { simpan('token', null); tutup(); gambarMasuk(); throw new Error('Silakan masuk lagi.'); }
+    if (p.indexOf('PERLU_MASUK') >= 0) { const ganti = hariGanti(); simpan('token', null); tutup(); gambarMasuk(ganti ? GANTI_HARI : ''); throw new Error('Silakan masuk lagi.'); }
     throw new Error(/NetworkError|HTTP|connection/i.test(p) ? 'Tidak tersambung. Periksa internet lalu coba lagi.' : p);
   }).finally(function () { if (!--sibuk) { $('#muat').hidden = true; henti(berhasil); } });
 }
+/** Masuk berlaku sampai jam 00.00 (waktunya ditentukan server). Yang sedang mengisi atau membaca panduan tidak diputus di tengah jalan. */
+const GANTI_HARI = 'Hari sudah berganti. Masuk lagi, ya.';
+const hariGanti = function () { const b = String(ambil('token') || '').split('.'); return b.length === 3 && +b[1] <= Date.now(); };
+function cekHari() {
+  if (!D || sibuk || !tirai.hidden || $('#panduan') || $('.sapaan') || !hariGanti()) return;
+  simpan('token', null); gambarMasuk(GANTI_HARI); scrollTo(0, 0);
+}
+setInterval(cekHari, 20000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) cekHari(); });
 const api = function (aksi, data) { return server('api', ambil('token'), aksi, Object.assign({ bulan: bulan }, data)); };
 
 function muat(b) {
@@ -1004,10 +1013,10 @@ function gambarMasuk(salah) {
   // Jawaban untuk orang sebelumnya yang datang terlambat tidak boleh muncul di akun berikutnya.
   D = null; urutMuat++; urutCari++; filter = ''; kata = ''; hasilCari = null; mutasiKini = null; jenisUtang = PIUTANG; bulan = hariIni().slice(0, 7); pesan.hidden = true;
   $('#nav').hidden = true;
-  app.innerHTML = '<div class="pintu">' + panggung() + '<form id="masuk"><h1>UangKu</h1><p>Masuk untuk membuka catatanmu. ' + hatiTema() + '</p>' +
+  app.innerHTML = '<div class="pintu">' + panggung() + '<form id="masuk"><h1>UangKu</h1><p role="status">' + (salah === GANTI_HARI ? '<b>Hari sudah berganti.</b> Masuk lagi dengan PIN, ya. ' : 'Masuk untuk membuka catatanmu. ') + hatiTema() + '</p>' +
     '<input id="namaMasuk" class="nama" autocomplete="username" autocapitalize="words" maxlength="40" aria-label="Nama" placeholder="Nama" value="' + esc(kembaliKe ? '' : ambil('nama') || '') + '" required>' +
     '<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" aria-label="PIN" placeholder="PIN" required>' +
-    '<button class="tbl">Buka</button>' + (kembaliKe ? '<button type="button" class="tautan" data-aksi="batalGanti">Kembali ke akun ' + esc(kembaliKe) + '</button>' : '') + '<p class="daftar">Belum punya akun? <button type="button" data-aksi="daftar">Daftar di sini</button></p>' + (PLAYLIST ? '<a class="tautan videoMasuk" href="' + esc(PLAYLIST) + '">▶ Tonton video panduan</a>' : '') + (DI_APPSCRIPT ? '' : '<button type="button" class="tautan" data-aksi="gantiAlamat">Ganti alamat</button>') + '<p class="salah" role="alert">' + esc(salah) + '</p></form></div>';
+    '<button class="tbl">Buka</button>' + (kembaliKe ? '<button type="button" class="tautan" data-aksi="batalGanti">Kembali ke akun ' + esc(kembaliKe) + '</button>' : '') + '<p class="daftar">Belum punya akun? <button type="button" data-aksi="daftar">Daftar di sini</button></p>' + (PLAYLIST ? '<a class="tautan videoMasuk" href="' + esc(PLAYLIST) + '">▶ Tonton video panduan</a>' : '') + (DI_APPSCRIPT ? '' : '<button type="button" class="tautan" data-aksi="gantiAlamat">Ganti alamat</button>') + '<p class="salah" role="alert">' + esc(salah === GANTI_HARI ? '' : salah) + '</p></form></div>';
 }
 
 /** Mendaftar sendiri. Akunnya langsung aktif dan langsung masuk. */
@@ -1769,7 +1778,7 @@ document.addEventListener('change', function (e) {
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && P) return P.topik ? daftarPandu() : P.tetap ? undefined : tutupPanduan(); if (e.key === 'Escape' && !tirai.hidden && !tirai.dataset.kunci) tutup(); });
 
 terapkanTema();
-if (ambil('token') && (DI_APPSCRIPT || ambil('server'))) { app.innerHTML = '<section><p class="redup">Membuka catatan…</p></section>'; muat(); } else gambarMasuk();
+if (hariGanti()) { simpan('token', null); gambarMasuk(GANTI_HARI); } else if (ambil('token') && (DI_APPSCRIPT || ambil('server'))) { app.innerHTML = '<section><p class="redup">Membuka catatan…</p></section>'; muat(); } else gambarMasuk();
 })();
 </script>
 </body>
